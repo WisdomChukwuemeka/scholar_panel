@@ -1,122 +1,186 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Rubik:wght@300;400;500;600;700&display=swap");
 @import "tailwindcss";
 @import "bootstrap-icons/font/bootstrap-icons.css";
 
+/*
+  Journivo — Futuristic Academic design system
+  ------------------------------------------------
+  Palette: deep navy / indigo base, teal-cyan accent, warm paper white.
+  Fonts: Fraunces (display serif, headings) + Inter (body / UI),
+  loaded in app/layout.js via next/font and exposed as CSS variables.
+  The old mismatched serif stack (Merriweather / Lora / Playfair /
+  Cormorant / Libre Baskerville / Roboto Slab / EB Garamond) is removed.
+*/
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-html{
-  scroll-behavior: smooth;
+  --background: #f7f9fc;
+  --foreground: #0f172a;
+  --navy-950: #060d24;
+  --navy-900: #0a1633;
+  --navy-800: #0e2049;
+  --navy-700: #16295c;
+  --indigo-600: #2e3fa3;
+  --accent-500: #0ea5a4;
+  --accent-400: #14b8a6;
+  --accent-300: #2dd4bf;
+  --cyan-400: #22d3ee;
+  --gold-500: #c9a227;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-navy-950: var(--navy-950);
+  --color-navy-900: var(--navy-900);
+  --color-navy-800: var(--navy-800);
+  --color-navy-700: var(--navy-700);
+  --color-accent-500: var(--accent-500);
+  --color-accent-400: var(--accent-400);
+  --color-accent-300: var(--accent-300);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ffffff;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  font-family: "Merriweather", "Lora", "Playfair Display", "Cormorant Garamond",
-    "Libre Baskerville", "Roboto Slab", "EB Garamond", "Source Serif 4",
-    Georgia, "Times New Roman", serif;
-  background: rgb(240, 240, 240);
-  color: var(--background);
-  height: 100%;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  background:
+    radial-gradient(1200px 500px at 85% -10%, rgba(34, 211, 238, 0.12), transparent 60%),
+    radial-gradient(900px 480px at -10% 0%, rgba(46, 63, 163, 0.14), transparent 55%),
+    #f7f9fc;
+  color: #0f172a;
+  min-height: 100vh;
   margin: 0;
   padding: 0;
-  min-height: 100vh;
   display: flex;
   flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
-
 
 #__next {
   height: 100%;
 }
 
+h1, h2, h3, .font-display {
+  font-family: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  letter-spacing: -0.01em;
+}
 
+::selection {
+  background: rgba(20, 184, 166, 0.28);
+}
+
+/* ---------- Shared utilities ---------- */
 
 @layer utilities {
-  .text{
+  .text {
     @apply text-base md:text-lg lg:text-xl;
   }
-  .btn{
-    @apply w-fit h-fit p-1.5 rounded-[8px]
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 w-fit h-fit px-4 py-2.5 rounded-full font-semibold transition-all duration-300;
   }
-  .li-hover{
-    @apply relative cursor-pointer after:content-['']
-          after:absolute after:h-[2px] after:w-0
-          after:left-0 after:bottom-0 after:transition-all
-          after:duration-500 after:bg-blue-500 hover:after:w-full
+
+  .btn-primary {
+    @apply bg-teal-600 text-white shadow-lg shadow-teal-600/25 hover:bg-teal-500 hover:shadow-teal-500/30 hover:-translate-y-0.5;
+  }
+
+  .btn-navy {
+    @apply bg-[#0a1633] text-white shadow-lg shadow-[#0a1633]/25 hover:bg-[#16295c] hover:-translate-y-0.5;
+  }
+
+  .btn-ghost-light {
+    @apply border border-white/40 bg-white/10 text-white backdrop-blur hover:bg-white/20 hover:border-white/60;
+  }
+
+  .glass-card {
+    @apply rounded-3xl border border-white/60 bg-white/80 shadow-xl shadow-slate-900/5 backdrop-blur;
+  }
+
+  .glass-dark {
+    @apply rounded-3xl border border-white/10 bg-white/5 backdrop-blur;
+  }
+
+  .gradient-text {
+    background: linear-gradient(92deg, #2dd4bf 0%, #22d3ee 55%, #a5b4fc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-teal-500/30 bg-teal-500/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-teal-700;
+  }
+
+  .li-hover {
+    @apply relative cursor-pointer after:content-[''] after:absolute after:h-[2px] after:w-0 after:left-0 after:-bottom-1 after:rounded-full after:bg-teal-500 after:transition-all after:duration-300 hover:after:w-full;
   }
 }
 
-
 @keyframes marquee {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
 }
 
 .marquee {
   display: flex;
-  animation: marquee 40s linear infinite;
-  width: max-content; /* ensures flex items don't shrink */
+  animation: marquee 45s linear infinite;
+  width: max-content;
+}
+.marquee:hover {
+  animation-play-state: paused;
 }
 
- 
-
-@media (min-width: 320px) { /* sm */
-  .container { max-width: 100%; }
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
 }
-@media (min-width: 640px) { /* sm */
-  .container { max-width: 100%; }
-}
-@media (min-width: 768px) { /* md */
-  .container { max-width: 100%; }
-}
-@media (min-width: 1024px) { /* lg */
-  .container { max-width: 100%; }
-}
-@media (min-width: 1280px) { /* xl */
-  .container { max-width: 100%; 
-  margin-left: auto;
-  margin-right: auto;
-  width: 100%;
-  }
-}
-@media (min-width: 1536px) { /* 2xl */
-  .container { max-width: 100%; 
-  margin-left: auto;
-  margin-right: auto;
-  width: 100%;
-  }
-}
-@media (min-width: 3840px) {
-  .container {
-  max-width: 1920px; /* keeps content from stretching too far */
-  margin-left: auto;
-  margin-right: auto;
-  width: 100%;
-  }
+.float-slow {
+  animation: float-slow 6s ease-in-out infinite;
 }
 
-  @media (min-width: 5120px) {
-  .container {
-    max-width: 1536px; /* keeps content from stretching too far */
-  }
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.glow-pulse {
+  animation: glow-pulse 5s ease-in-out infinite;
+}
+
+/* Images: always fit their frame, never stretch or overflow */
+img, video {
+  max-width: 100%;
+}
+.img-cover {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+
+/* Accessible focus state, site-wide */
+a:focus-visible, button:focus-visible, input:focus-visible,
+textarea:focus-visible, select:focus-visible {
+  outline: 3px solid rgba(20, 184, 166, 0.65);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Guided-tour highlight — applied by JournivoGuide to the real element
+   being pointed at, then removed when the tour moves on. */
+.journivo-tour-highlight {
+  outline: 3px solid #14b8a6 !important;
+  outline-offset: 6px;
+  border-radius: 16px;
+  box-shadow: 0 0 0 6px rgba(20, 184, 166, 0.22), 0 20px 45px rgba(10, 22, 51, 0.25);
+  position: relative;
+  z-index: 70;
+  transition: box-shadow 0.3s ease, outline 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee, .float-slow, .glow-pulse { animation: none; }
 }

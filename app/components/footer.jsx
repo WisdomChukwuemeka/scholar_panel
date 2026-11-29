@@ -5,8 +5,10 @@ import Image from "next/image";
 export const Footer = () => {
   return (
     <>
-      <footer className="relative bg-blue-900 text-gray-300 pt-4 pb-4">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+      <footer className="relative overflow-hidden bg-[#0a1633] text-slate-300">
+        <div className="pointer-events-none absolute -top-32 right-0 h-64 w-64 rounded-full bg-teal-400/15 blur-3xl" />
+        <div className="pointer-events-none absolute bottom-0 left-0 h-48 w-48 rounded-full bg-indigo-500/20 blur-3xl" />
+        <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 pb-8 pt-14 md:grid-cols-3 md:px-12">
           {/* Column 1: Logo + Mission */}
           <div>
             <div>
@@ -16,10 +18,10 @@ export const Footer = () => {
                             width={150}
                             height={100}
                             priority
-                            className="max-w-4xl"
+                            className="h-12 w-auto object-contain"
                           />
             </div>
-            <p className="text-xs leading-relaxed">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
               Breaking barriers in academic publishing. Scippra is dedicated to
               making research accessible, afforadable, transparent, and globally impactful.
             </p>
@@ -27,35 +29,38 @@ export const Footer = () => {
 
           {/* Column 2: Quick Links */}
           <div>
-            <h3 className="text-md font-semibold text-white mb-2">Quick Links</h3>
-            <ul className="space-y-1 text-sm grid grid-cols-3 md:grid-cols-2">
-              <li><a href="#" className="hover:text-cyan-400 transition">About Us</a></li>
-              <li><a href="#" className="hover:text-cyan-400 transition">Journals</a></li>
-              <li><a href="#" className="hover:text-cyan-400 transition">Conferences</a></li>
-              <li><a href="#" className="hover:text-cyan-400 transition">Guidelines</a></li>
-              <li><a href="#" className="hover:text-cyan-400 transition">Services</a></li>
-              <li><a href="#" className="hover:text-cyan-400 transition">Contact</a></li>
+            <h3 className="mb-4 font-display text-lg font-semibold text-white">Quick Links</h3>
+            {/* All links verified against real routes in the repo. */}
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+              <li><a href="/about" className="transition hover:text-teal-300">About Us</a></li>
+              <li><a href="/publications/list" className="transition hover:text-teal-300">Journals</a></li>
+              <li><a href="/conference/upcoming" className="transition hover:text-teal-300">Conferences</a></li>
+              <li><a href="/guidelines/author" className="transition hover:text-teal-300">Guidelines</a></li>
+              <li><a href="/our-services" className="transition hover:text-teal-300">Services</a></li>
+              <li><a href="/contact" className="transition hover:text-teal-300">Contact</a></li>
+              <li><a href="/authorspage" className="transition hover:text-teal-300">Authors</a></li>
+              <li><a href="/terms" className="transition hover:text-teal-300">Terms</a></li>
             </ul>
           </div>
 
           {/* Column 3: Contact + Socials */}
           <div>
-            <h3 className="text-md font-semibold text-white mb-2">Get in Touch</h3>
-            <p className="text-xs">📍 Port Harcourt, Rivers State, Nigeria</p>
-            <p className="text-xs">✉️ contact@Scippra.org</p>
-            <p className="text-xs mb-2">📞 +234 800 123 4567</p>
+            <h3 className="mb-4 font-display text-lg font-semibold text-white">Get in Touch</h3>
+            <p className="text-sm">📍 Port Harcourt, Rivers State, Nigeria</p>
+            <p className="mt-1 text-sm">✉️ contact@Scippra.org</p>
+            <p className="mb-4 mt-1 text-sm">📞 +234 800 123 4567</p>
 
-            <div className="flex space-x-3 mt-1">
-              <a href="#" className="hover:text-cyan-400 transition"><i className="bi bi-facebook text-lg"></i></a>
-              <a href="#" className="hover:text-cyan-400 transition"><i className="bi bi-twitter text-lg"></i></a>
-              <a href="#" className="hover:text-cyan-400 transition"><i className="bi bi-linkedin text-lg"></i></a>
-              <a href="#" className="hover:text-cyan-400 transition"><i className="bi bi-instagram text-lg"></i></a>
+            <div className="mt-1 flex space-x-3">
+              <a href="#" aria-label="Facebook" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 transition hover:border-teal-400/50 hover:bg-teal-500/20 hover:text-teal-300"><i className="bi bi-facebook text-lg"></i></a>
+              <a href="#" aria-label="Twitter" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 transition hover:border-teal-400/50 hover:bg-teal-500/20 hover:text-teal-300"><i className="bi bi-twitter text-lg"></i></a>
+              <a href="#" aria-label="LinkedIn" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 transition hover:border-teal-400/50 hover:bg-teal-500/20 hover:text-teal-300"><i className="bi bi-linkedin text-lg"></i></a>
+              <a href="#" aria-label="Instagram" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 transition hover:border-teal-400/50 hover:bg-teal-500/20 hover:text-teal-300"><i className="bi bi-instagram text-lg"></i></a>
             </div>
           </div>
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-6 border-t border-white/20 py-3 text-center text-xs text-gray-400">
+        <div className="relative border-t border-white/10 py-4 text-center text-xs text-slate-400">
           © {new Date().getFullYear()} Scippra. All Rights Reserved.
         </div>
       </footer>

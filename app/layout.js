@@ -1,4 +1,4 @@
-import { Fraunces, Inter } from "next/font/google";
+import { Playfair_Display, Inter } from "next/font/google";
 import "./globals.css";
 import { Header } from "./components/header";
 import { Footer } from "./components/footer";
@@ -8,15 +8,14 @@ import Providers from "./providers";
 // import ProtectedRoute from "./components/protectedRoute"; // Keep commented if not using client-side fallback
 
 /*
-  Journivo — professional academic typography
-  Fraunces: elegant display serif for headings — scholarly, confident,
-  modern. Inter: clean, highly legible sans for body and UI.
-  (Replaces Geist, which clashed with the old serif body stack.)
+  Journivo — Kimpact-style typography (style inspiration only)
+  Playfair Display: high-contrast Didone-style serif for headings.
+  Inter: clean humanist sans for body and UI.
 */
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800", "900"],
   display: "swap",
 });
 
@@ -90,7 +89,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body
-        className={`flex w-full flex-col min-h-screen bg-[#f7f9fc] text-slate-900 ${fraunces.variable} ${inter.variable} antialiased`}
+        className={`flex w-full flex-col min-h-screen bg-white text-[#0A2458] ${playfair.variable} ${inter.variable} antialiased`}
       >
         <Providers>
           {/* Header */}

@@ -2,28 +2,31 @@
 @import "bootstrap-icons/font/bootstrap-icons.css";
 
 /*
-  Journivo — Futuristic Academic design system
+  Journivo — Kimpact-style editorial design system
   ------------------------------------------------
-  Palette: deep navy / indigo base, teal-cyan accent, warm paper white.
-  Fonts: Fraunces (display serif, headings) + Inter (body / UI),
-  loaded in app/layout.js via next/font and exposed as CSS variables.
-  The old mismatched serif stack (Merriweather / Lora / Playfair /
-  Cormorant / Libre Baskerville / Roboto Slab / EB Garamond) is removed.
+  Palette (style inspiration only, from kimpact.org.ng — no content,
+  images or logo copied): bright royal blue #0E64CC, mid blue #00549F,
+  dark navy #063B73, logo navy #0A2458, pale blue-grey #DBE9F5,
+  white, gold accent #EDBE87, brick red #A52A2A for tiny LEARN MORE links.
+  Fonts: Playfair Display (high-contrast Didone-style serif, headings)
+  + Inter (clean sans, body / UI), loaded in app/layout.js via next/font.
+  Buttons are flat fully-rounded pills; cards are flat, square-cornered,
+  with a thin gold left border; sections are flat solid colour blocks.
 */
 
 :root {
-  --background: #f7f9fc;
-  --foreground: #0f172a;
-  --navy-950: #060d24;
-  --navy-900: #0a1633;
-  --navy-800: #0e2049;
-  --navy-700: #16295c;
-  --indigo-600: #2e3fa3;
-  --accent-500: #0ea5a4;
-  --accent-400: #14b8a6;
-  --accent-300: #2dd4bf;
-  --cyan-400: #22d3ee;
-  --gold-500: #c9a227;
+  --background: #ffffff;
+  --foreground: #0A2458;
+  --navy-950: #0A2458;
+  --navy-900: #063B73;
+  --navy-800: #063B73;
+  --navy-700: #00549F;
+  --blue-600: #0E64CC;
+  --accent-500: #0E64CC;
+  --accent-400: #0E64CC;
+  --accent-300: #00549F;
+  --blue-400: #0E64CC;
+  --gold-500: #EDBE87;
 }
 
 @theme inline {
@@ -37,7 +40,7 @@
   --color-accent-400: var(--accent-400);
   --color-accent-300: var(--accent-300);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-playfair), Georgia, "Times New Roman", serif;
 }
 
 html {
@@ -46,11 +49,8 @@ html {
 
 body {
   font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  background:
-    radial-gradient(1200px 500px at 85% -10%, rgba(34, 211, 238, 0.12), transparent 60%),
-    radial-gradient(900px 480px at -10% 0%, rgba(46, 63, 163, 0.14), transparent 55%),
-    #f7f9fc;
-  color: #0f172a;
+  background: #ffffff;
+  color: #0A2458;
   min-height: 100vh;
   margin: 0;
   padding: 0;
@@ -65,12 +65,12 @@ body {
 }
 
 h1, h2, h3, .font-display {
-  font-family: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  font-family: var(--font-playfair), Georgia, "Times New Roman", serif;
   letter-spacing: -0.01em;
 }
 
 ::selection {
-  background: rgba(20, 184, 166, 0.28);
+  background: rgba(14, 100, 204, 0.25);
 }
 
 /* ---------- Shared utilities ---------- */
@@ -85,11 +85,11 @@ h1, h2, h3, .font-display {
   }
 
   .btn-primary {
-    @apply bg-teal-600 text-white shadow-lg shadow-teal-600/25 hover:bg-teal-500 hover:shadow-teal-500/30 hover:-translate-y-0.5;
+    @apply bg-[#0E64CC] text-white hover:bg-[#00549F];
   }
 
   .btn-navy {
-    @apply bg-[#0a1633] text-white shadow-lg shadow-[#0a1633]/25 hover:bg-[#16295c] hover:-translate-y-0.5;
+    @apply bg-[#063B73] text-white hover:bg-[#00549F];
   }
 
   .btn-ghost-light {
@@ -97,26 +97,36 @@ h1, h2, h3, .font-display {
   }
 
   .glass-card {
-    @apply rounded-3xl border border-white/60 bg-white/80 shadow-xl shadow-slate-900/5 backdrop-blur;
+    @apply border border-slate-900/10 border-l-4 border-l-[#EDBE87] bg-white;
   }
 
   .glass-dark {
-    @apply rounded-3xl border border-white/10 bg-white/5 backdrop-blur;
+    @apply border border-white/10 bg-white/5 backdrop-blur;
+  }
+
+  /* Kimpact-style flat gold-edged card */
+  .gold-card {
+    @apply border border-slate-900/10 border-l-4 border-l-[#EDBE87] bg-white;
+  }
+
+  /* Small-caps letter-spaced sans section label, Kimpact style */
+  .section-label {
+    @apply text-[13px] font-bold uppercase tracking-[0.22em] text-[#00549F];
   }
 
   .gradient-text {
-    background: linear-gradient(92deg, #2dd4bf 0%, #22d3ee 55%, #a5b4fc 100%);
+    background: linear-gradient(92deg, #00549F 0%, #0E64CC 55%, #063B73 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
   .eyebrow {
-    @apply inline-flex items-center gap-2 rounded-full border border-teal-500/30 bg-teal-500/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-teal-700;
+    @apply inline-flex items-center gap-2 rounded-full border border-[#0E64CC]/30 bg-[#DBE9F5] px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#00549F];
   }
 
   .li-hover {
-    @apply relative cursor-pointer after:content-[''] after:absolute after:h-[2px] after:w-0 after:left-0 after:-bottom-1 after:rounded-full after:bg-teal-500 after:transition-all after:duration-300 hover:after:w-full;
+    @apply relative cursor-pointer after:content-[''] after:absolute after:h-[2px] after:w-0 after:left-0 after:-bottom-1 after:rounded-full after:bg-[#EDBE87] after:transition-all after:duration-300 hover:after:w-full;
   }
 }
 
@@ -163,7 +173,7 @@ img, video {
 /* Accessible focus state, site-wide */
 a:focus-visible, button:focus-visible, input:focus-visible,
 textarea:focus-visible, select:focus-visible {
-  outline: 3px solid rgba(20, 184, 166, 0.65);
+  outline: 3px solid rgba(14, 100, 204, 0.65);
   outline-offset: 2px;
   border-radius: 6px;
 }
@@ -171,10 +181,10 @@ textarea:focus-visible, select:focus-visible {
 /* Guided-tour highlight — applied by JournivoGuide to the real element
    being pointed at, then removed when the tour moves on. */
 .journivo-tour-highlight {
-  outline: 3px solid #14b8a6 !important;
+  outline: 3px solid #0E64CC !important;
   outline-offset: 6px;
   border-radius: 16px;
-  box-shadow: 0 0 0 6px rgba(20, 184, 166, 0.22), 0 20px 45px rgba(10, 22, 51, 0.25);
+  box-shadow: 0 0 0 6px rgba(14, 100, 204, 0.22), 0 20px 45px rgba(10, 22, 51, 0.25);
   position: relative;
   z-index: 70;
   transition: box-shadow 0.3s ease, outline 0.3s ease;

@@ -210,12 +210,12 @@ export default function JournivoGuide() {
       <div className="fixed bottom-5 right-5 z-[90] flex flex-col items-end gap-3">
         {open && (
           <div className="flex h-[480px] w-[calc(100vw-2.5rem)] max-w-sm flex-col overflow-hidden rounded-3xl bg-white shadow-2xl shadow-slate-900/25 ring-1 ring-slate-900/10">
-            <div className="bg-[#0a1633] px-4 py-3 text-white">
+            <div className="bg-[#063B73] px-4 py-3 text-white">
               <div className="flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-teal-500 text-lg font-bold">J</span>
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0E64CC] text-lg font-bold">J</span>
                 <div className="min-w-0 flex-1">
                   <p className="font-display text-base font-semibold leading-tight">Journivo Guide</p>
-                  <p className="truncate text-[11px] text-teal-200">{GUIDE_LABEL}</p>
+                  <p className="truncate text-[11px] text-[#DBE9F5]">{GUIDE_LABEL}</p>
                 </div>
                 <button onClick={() => setOpen(false)} aria-label="Close guide" className="rounded-full px-2 py-1 text-slate-300 hover:bg-white/10 hover:text-white">✕</button>
               </div>
@@ -224,12 +224,12 @@ export default function JournivoGuide() {
             <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4 text-sm">
               {messages.map((m, i) => (
                 <div key={i} className={m.from === "user" ? "flex justify-end" : "flex justify-start"}>
-                  <div className={m.from === "user" ? "max-w-[85%] rounded-2xl rounded-br-sm bg-teal-600 px-3.5 py-2.5 text-white" : "max-w-[85%] rounded-2xl rounded-bl-sm bg-slate-100 px-3.5 py-2.5 text-slate-800"}>
+                  <div className={m.from === "user" ? "max-w-[85%] rounded-2xl rounded-br-sm bg-[#0E64CC] px-3.5 py-2.5 text-white" : "max-w-[85%] rounded-2xl rounded-bl-sm bg-slate-100 px-3.5 py-2.5 text-slate-800"}>
                     <p className="leading-relaxed">{m.text}</p>
                     {m.links?.length > 0 && (
                       <div className="mt-2 flex flex-wrap gap-2">
                         {m.links.map((l) => (
-                          <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-teal-700 ring-1 ring-teal-600/30 hover:bg-teal-50">
+                          <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#00549F] ring-1 ring-[#0E64CC]/30 hover:bg-[#DBE9F5]">
                             {l.label} →
                           </Link>
                         ))}
@@ -245,7 +245,7 @@ export default function JournivoGuide() {
             <div className="border-t border-slate-100 px-3 pb-2 pt-3">
               <div className="mb-2 flex flex-wrap gap-1.5">
                 {QUICK_REPLIES.map((q) => (
-                  <button key={q} onClick={() => send(q)} className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-teal-50 hover:text-teal-700">
+                  <button key={q} onClick={() => send(q)} className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-[#DBE9F5] hover:text-[#00549F]">
                     {q}
                   </button>
                 ))}
@@ -259,12 +259,12 @@ export default function JournivoGuide() {
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Ask about publishing, authors…"
                   aria-label="Ask the Journivo Guide"
-                  className="min-w-0 flex-1 rounded-full border border-slate-200 px-3.5 py-2 text-sm outline-none focus:border-teal-500"
+                  className="min-w-0 flex-1 rounded-full border border-slate-200 px-3.5 py-2 text-sm outline-none focus:border-[#0E64CC]"
                 />
-                <button type="submit" className="shrink-0 rounded-full bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-500">Send</button>
+                <button type="submit" className="shrink-0 rounded-full bg-[#0E64CC] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0E64CC]">Send</button>
               </form>
               <div className="mt-2 flex items-center justify-between">
-                <button onClick={startTour} className="text-xs font-semibold text-teal-700 hover:underline">
+                <button onClick={startTour} className="text-xs font-semibold text-[#00549F] hover:underline">
                   {tourDone ? "Take the tour again" : "Take the guided tour"}
                 </button>
                 <span className="text-[10px] text-slate-400">Rule-based guide · no live AI yet</span>
@@ -276,7 +276,7 @@ export default function JournivoGuide() {
         <button
           onClick={() => setOpen((o) => !o)}
           aria-label="Open the Journivo Guide"
-          className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#0a1633] to-teal-600 text-2xl text-white shadow-xl shadow-teal-600/30 transition hover:scale-105"
+          className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#063B73] to-[#0E64CC] text-2xl text-white shadow-xl shadow-[#0E64CC]/30 transition hover:scale-105"
         >
           {open ? "✕" : "💬"}
         </button>
@@ -286,16 +286,16 @@ export default function JournivoGuide() {
       {step && (
         <div className="pointer-events-none fixed inset-0 z-[80]">
           <div className="pointer-events-auto absolute bottom-24 left-1/2 w-[calc(100vw-2rem)] max-w-md -translate-x-1/2 rounded-3xl bg-white p-5 shadow-2xl shadow-slate-900/25 ring-1 ring-slate-900/10">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-700">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#00549F]">
               Guided tour · Step {tourStep + 1} of {TOUR_STEPS.length}
             </p>
-            <h3 className="mt-1 font-display text-xl font-semibold text-[#0a1633]">{step.title}</h3>
+            <h3 className="mt-1 font-display text-xl font-semibold text-[#063B73]">{step.title}</h3>
             <p className="mt-1 text-sm leading-relaxed text-slate-600">{step.text}</p>
             <div className="mt-4 flex items-center justify-between">
               <button onClick={endTour} className="text-sm font-medium text-slate-500 hover:underline">Skip tour</button>
               <button
                 onClick={() => (tourStep + 1 < TOUR_STEPS.length ? setTourStep(tourStep + 1) : endTour())}
-                className="rounded-full bg-teal-600 px-5 py-2 text-sm font-semibold text-white hover:bg-teal-500"
+                className="rounded-full bg-[#0E64CC] px-5 py-2 text-sm font-semibold text-white hover:bg-[#0E64CC]"
               >
                 {tourStep + 1 < TOUR_STEPS.length ? "Next →" : "Finish"}
               </button>

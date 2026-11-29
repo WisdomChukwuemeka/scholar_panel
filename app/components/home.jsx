@@ -50,58 +50,66 @@ export default function HomePage () {
 
   return (
     <>
-      {/* First Section — captivating photo hero.
-          Photography: /hero/hero-researchers.jpg — generated for Journivo:
-          diverse polished researchers in a bright futuristic library.
-          The old /logo/book.png background did not show people. */}
-      <section id="hero" data-tour="hero" className="relative overflow-hidden bg-[#0a1633] text-white">
-        <div className="absolute inset-0">
-          <Image
-            src="/hero/hero-researchers.jpg"
-            alt="Diverse researchers collaborating in a bright modern library"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#060d24]/95 via-[#0a1633]/75 to-[#0a1633]/25" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0a1633] via-transparent to-[#0a1633]/30" />
+      {/* First Section — Kimpact-style split hero: bright-blue text panel
+          left (~38%), full-height Journivo photo right, with a white intro
+          card overlapping the bottom. Journivo content, name and photo kept. */}
+      <section id="hero" data-tour="hero" className="relative overflow-hidden bg-white">
+        <div className="mx-auto grid max-w-7xl lg:grid-cols-[38%_62%]">
+          <div className="flex flex-col justify-center bg-[#0E64CC] px-6 py-16 text-white md:px-12 md:py-20">
+            <motion.div variants={fadeUp} initial="hidden" animate="visible">
+              <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/40 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-white backdrop-blur">
+                Open Access &bull; Peer-Reviewed &bull; Global
+              </span>
+              <h1 className="mt-6 text-5xl font-bold leading-[1.05] md:text-6xl">
+                Publications, reimagined
+                <br />
+                for the future of research.
+              </h1>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-white/90 md:text-lg">
+                We make publishing your work super easy from the comfort of your home.
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <Link href="/publications/create" id="tour-submit">
+                  <span className="btn btn-navy px-6 py-3 text-base">
+                    Submit Article
+                  </span>
+                </Link>
+                <Link href="/publications/list" id="tour-publications">
+                  <span className="btn bg-white px-6 py-3 text-base font-semibold text-[#0E64CC] hover:bg-[#DBE9F5]">
+                    View All Publications
+                  </span>
+                </Link>
+              </div>
+              <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-white/90">
+                <span className="flex items-center gap-2"><i className="bi bi-patch-check" /> Rigorous peer review</span>
+                <span className="flex items-center gap-2"><i className="bi bi-globe" /> Open to the world</span>
+                <span className="flex items-center gap-2"><i className="bi bi-lightning-charge" /> Prompt publishing</span>
+              </div>
+            </motion.div>
+          </div>
+          <div className="relative min-h-[420px] lg:min-h-[620px]">
+            <Image
+              src="/hero/hero-researchers.jpg"
+              alt="Diverse researchers collaborating in a bright modern library"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 62vw"
+              className="object-cover object-center"
+            />
+          </div>
         </div>
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          className="relative mx-auto flex min-h-[560px] max-w-7xl flex-col justify-center px-6 py-20 md:min-h-[640px] md:py-28"
-        >
-          <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-teal-200 backdrop-blur">
-            Open Access &bull; Peer-Reviewed &bull; Global
-          </span>
-          <h1 className="mt-6 max-w-3xl text-5xl font-semibold leading-[1.05] md:text-7xl">
-            Publications, <span className="gradient-text">reimagined</span>
-            <br />
-            for the future of research.
-          </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-200 md:text-xl">
-            We make publishing your work super easy from the comfort of your home.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Link href="/publications/create" id="tour-submit">
-              <span className="btn btn-primary px-6 py-3 text-base">
-                Submit Article
-              </span>
-            </Link>
-            <Link href="/publications/list" id="tour-publications">
-              <span className="btn btn-ghost-light px-6 py-3 text-base">
-                View All Publications
-              </span>
+        {/* Overlapping white intro card, Kimpact style: gold left border,
+            large navy serif headline left, red LEARN MORE at far right. */}
+        <div className="relative z-10 mx-auto max-w-7xl px-6 md:px-12">
+          <div className="flex flex-wrap items-center justify-between gap-6 border-l-4 border-l-[#EDBE87] bg-white px-6 py-8 shadow-lg shadow-slate-900/5 md:-mt-16 md:px-10">
+            <p className="max-w-3xl font-display text-3xl font-bold leading-tight text-[#063B73] md:text-5xl">
+              Research, reviewed with care — and shared with the world.
+            </p>
+            <Link href="/publications/list" className="whitespace-nowrap text-sm font-bold uppercase tracking-[0.14em] text-[#A52A2A] underline underline-offset-4 hover:text-[#0E64CC]">
+              Learn more
             </Link>
           </div>
-          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-slate-200">
-            <span className="flex items-center gap-2"><i className="bi bi-patch-check text-teal-300" /> Rigorous peer review</span>
-            <span className="flex items-center gap-2"><i className="bi bi-globe text-teal-300" /> Open to the world</span>
-            <span className="flex items-center gap-2"><i className="bi bi-lightning-charge text-teal-300" /> Prompt publishing</span>
-          </div>
-        </motion.div>
+        </div>
       </section>
 
       {/* Second Section */}
@@ -114,7 +122,7 @@ export default function HomePage () {
           viewport={{ once: true, margin: "-80px" }}
           className="grid grid-cols-2 gap-4"
         >
-          <div className="col-span-2 overflow-hidden rounded-3xl shadow-xl shadow-slate-900/10 ring-1 ring-slate-900/5">
+          <div className="col-span-2 overflow-hidden border border-slate-900/10 border-l-4 border-l-[#EDBE87] bg-white">
             <Image
               src="/library/bookfour.png"
               alt="Open Book"
@@ -123,7 +131,7 @@ export default function HomePage () {
               className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-105"
             />
           </div>
-          <div className="overflow-hidden rounded-3xl shadow-lg shadow-slate-900/10 ring-1 ring-slate-900/5">
+          <div className="overflow-hidden border border-slate-900/10 border-l-4 border-l-[#EDBE87] bg-white">
             <Image
               src="/library/booktwo.png"
               alt="Lab Experiment"
@@ -132,7 +140,7 @@ export default function HomePage () {
               className="aspect-square w-full object-cover transition-transform duration-700 hover:scale-105"
             />
           </div>
-          <div className="overflow-hidden rounded-3xl shadow-lg shadow-slate-900/10 ring-1 ring-slate-900/5">
+          <div className="overflow-hidden border border-slate-900/10 border-l-4 border-l-[#EDBE87] bg-white">
             <Image
               src="/library/bookthree.png"
               alt="Molecular Research"
@@ -156,7 +164,7 @@ export default function HomePage () {
                 className="mb-10 flex w-full flex-col items-center justify-center space-y-4 pb-5 text-center"
               >
                 <span className="eyebrow">Why Journivo</span>
-                <h2 className="text-3xl font-semibold text-[#0a1633] md:text-4xl">
+                <h2 className="text-4xl font-bold text-[#063B73] md:text-6xl">
                 {highlights[currentIndex].title}
                 </h2>
                 <p className="max-w-xl leading-relaxed text-slate-600">
@@ -174,7 +182,7 @@ export default function HomePage () {
             </Link>
         
             <Link href="/publications/list">
-            <span className="btn border border-teal-600 px-4 py-2.5 text-sm text-teal-700 transition hover:bg-teal-600 hover:text-white md:text-base">
+            <span className="btn border border-[#0E64CC] px-4 py-2.5 text-sm text-[#00549F] transition hover:bg-[#0E64CC] hover:text-white md:text-base">
               View All Publications
             </span>
             </Link>
@@ -185,7 +193,7 @@ export default function HomePage () {
 
       {/* Photo feature — researchers at work (generated for Journivo) */}
       <section className="relative mx-auto max-w-7xl px-6 pb-4 md:px-12">
-        <div className="relative h-64 overflow-hidden rounded-3xl shadow-xl shadow-slate-900/10 ring-1 ring-slate-900/5 md:h-80">
+        <div className="relative h-64 overflow-hidden border border-slate-900/10 border-l-4 border-l-[#EDBE87] bg-white md:h-80">
           <Image
             src="/hero/lab-collaboration.jpg"
             alt="Two researchers reviewing a paper together in a bright modern study space"
@@ -193,7 +201,7 @@ export default function HomePage () {
             sizes="(max-width: 768px) 100vw, 1200px"
             className="object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0a1633]/80 via-[#0a1633]/30 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#063B73]/80 via-[#063B73]/30 to-transparent" />
           <div className="absolute bottom-0 left-0 max-w-xl p-6 md:p-8">
             <p className="font-display text-2xl font-semibold leading-snug text-white md:text-3xl">
               Research, reviewed with care — and shared with the world.
@@ -215,11 +223,11 @@ export default function HomePage () {
         >
           <div>
             <span className="eyebrow">Latest research</span>
-            <h2 className="mt-3 text-3xl font-semibold text-[#0a1633] md:text-4xl">
+            <h2 className="mt-3 text-4xl font-bold text-[#063B73] md:text-6xl">
               Recent Articles
             </h2>
           </div>
-          <div className="flex items-center gap-6 text-sm font-medium text-teal-700">
+          <div className="flex items-center gap-6 text-sm font-medium text-[#00549F]">
             <button className="flex items-center gap-1 hover:underline">
               <i className="bi bi-arrow-left"></i> Previous
             </button>
@@ -241,7 +249,7 @@ export default function HomePage () {
               viewport={{ once: true, margin: "-60px" }}
               whileHover="hover"
               transition={{ delay: (index % 3) * 0.12 }}
-              className="group overflow-hidden rounded-3xl bg-white shadow-lg shadow-slate-900/5 ring-1 ring-slate-900/5 transition-shadow hover:shadow-2xl hover:shadow-teal-600/10"
+              className="group overflow-hidden border border-slate-900/10 border-l-4 border-l-[#EDBE87] bg-white"
             >
               {/* Thumbnail — fixed height, object-cover */}
               <div className="relative h-52 w-full overflow-hidden bg-slate-100">
@@ -252,20 +260,20 @@ export default function HomePage () {
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <span className="absolute left-4 top-4 rounded-full bg-[#0a1633]/85 px-3 py-1 text-xs font-semibold text-teal-200 backdrop-blur">
+                <span className="absolute left-4 top-4 rounded-full bg-[#063B73]/85 px-3 py-1 text-xs font-semibold text-[#DBE9F5] backdrop-blur">
                   Peer-reviewed
                 </span>
               </div>
 
               {/* Content */}
               <div className="flex flex-col justify-between p-6">
-                <h3 className="mb-3 font-display text-lg font-semibold leading-snug text-[#0a1633]">
+                <h3 className="mb-3 font-display text-lg font-semibold leading-snug text-[#063B73]">
                   {article.title}
                 </h3>
                 <p className="mb-5 font-medium text-slate-600">
                   {article.author}
                 </p>
-                <button className="self-start rounded-full border border-teal-600 px-4 py-2 text-sm font-semibold text-teal-700 transition hover:bg-teal-600 hover:text-white">
+                <button className="self-start rounded-full border border-[#0E64CC] px-4 py-2 text-sm font-semibold text-[#00549F] transition hover:bg-[#0E64CC] hover:text-white">
                   VIEW FULL ARTICLE
                 </button>
               </div>
@@ -286,7 +294,7 @@ export default function HomePage () {
         className="mb-10 text-center"
       >
         <span className="eyebrow">Our promise</span>
-        <h2 className="mt-3 text-3xl font-semibold text-[#0a1633] md:text-4xl">
+        <h2 className="mt-3 text-4xl font-bold text-[#063B73] md:text-6xl">
           Our Publishing Commitments
         </h2>
       </motion.div>
@@ -301,14 +309,14 @@ export default function HomePage () {
             whileInView="visible"
             viewport={{ once: true, margin: "-60px" }}
             transition={{ delay: (index % 3) * 0.1 }}
-            className="group flex flex-col items-start rounded-3xl border border-slate-900/5 bg-white p-6 shadow-lg shadow-slate-900/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-teal-600/10"
+            className="group flex flex-col items-start border border-slate-900/10 border-l-4 border-l-[#EDBE87] bg-white p-6 transition-all duration-300 hover:-translate-y-1"
           >
-            <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0a1633] to-teal-600 text-white shadow-lg shadow-teal-600/25">
+            <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0E64CC] text-white">
               <i
                 className={`${section.icon} text-xl`}
               ></i>
             </span>
-            <h3 className="mb-2 font-display text-lg font-semibold leading-tight text-[#0a1633]">
+            <h3 className="mb-2 font-display text-lg font-semibold leading-tight text-[#063B73]">
               {section.title}
             </h3>
             <p className="grow text-sm leading-relaxed text-slate-600">
@@ -321,10 +329,10 @@ export default function HomePage () {
 </section>
 
 
-<section id="tour-authors" data-tour="authors" className="overflow-hidden bg-[#0a1633] py-16 text-white">
+<section id="tour-authors" data-tour="authors" className="overflow-hidden bg-[#063B73] py-16 text-white">
       
           <div className="mb-10 flex flex-col items-center gap-4 px-6 text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-teal-200">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#DBE9F5]">
               Editorial board
             </span>
             <h2 className="text-3xl font-semibold md:text-4xl">
@@ -345,16 +353,16 @@ export default function HomePage () {
           {[...editorialBoard, ...editorialBoard].map((member, idx) => (
             <div
               key={idx}
-              className="flex min-w-[260px] flex-col items-center rounded-3xl border border-white/10 bg-white/5 p-6 text-center backdrop-blur transition hover:border-teal-400/40 hover:bg-white/10"
+              className="flex min-w-[260px] flex-col items-center border border-white/10 border-l-4 border-l-[#EDBE87] bg-white/5 p-6 text-center backdrop-blur transition hover:bg-white/10"
             >
               <img
                 src={member.image}
                 alt={member.name}
                 loading="eager"            // Forces browser to load these immediately
                 decoding="async"           // Decodes images asynchronously (non-blocking
-                className="mb-4 h-28 w-28 rounded-full object-cover ring-4 ring-teal-400/30"
+                className="mb-4 h-28 w-28 rounded-full object-cover ring-4 ring-[#0E64CC]/30"
               />
-              <h3 className="font-semibold text-teal-200">{member.name}</h3>
+              <h3 className="font-semibold text-[#DBE9F5]">{member.name}</h3>
               <p className="font-bold text-white">{member.title}</p>
               <p className="mt-2 text-sm text-slate-300">
                 {member.description}

@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 
 /*
   About — Journivo / Scippra
-  Restyled in the futuristic navy/teal system (Fraunces + Inter).
+  Restyled in the Kimpact style (Playfair Display + Inter, blues #0E64CC/#00549F/#063B73).
   All mission / vision / values copy below is the original text from
   the repo's About page, kept verbatim. "What we publish" and
   "How it works" use only what the site itself states: journals,
@@ -23,7 +23,7 @@ export default function About() {
   return (
     <div>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-[#0a1633] text-white">
+      <section className="relative overflow-hidden bg-[#063B73] text-white">
         <div className="absolute inset-0">
           <Image
             src="/about/about-scholars.jpg"
@@ -33,7 +33,7 @@ export default function About() {
             sizes="100vw"
             className="object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#060d24]/95 via-[#0a1633]/80 to-[#0a1633]/30" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0A2458]/95 via-[#063B73]/80 to-[#063B73]/30" />
         </div>
         <motion.div
           variants={fadeUp}
@@ -41,7 +41,7 @@ export default function About() {
           animate="visible"
           className="relative mx-auto max-w-7xl px-6 py-20 md:py-28"
         >
-          <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-teal-200 backdrop-blur">
+          <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#DBE9F5] backdrop-blur">
             About Scippra
           </span>
           <motion.h1 className="mt-6 max-w-3xl text-5xl font-semibold leading-[1.05] md:text-6xl">
@@ -60,7 +60,7 @@ export default function About() {
         {/* What we publish */}
         <motion.section variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }}>
           <span className="eyebrow">What we publish</span>
-          <h2 className="mt-3 text-3xl font-semibold text-[#0a1633] md:text-4xl">Journals, articles &amp; books</h2>
+          <h2 className="mt-3 text-4xl font-bold text-[#063B73] md:text-6xl">Journals, articles &amp; books</h2>
           <p className="mt-3 max-w-3xl leading-relaxed text-slate-600">
             Publish your journal, article, or book from the comfort of your home —
             and make it freely available to readers, students and researchers
@@ -72,11 +72,11 @@ export default function About() {
               { icon: "bi-file-earmark-text", title: "Articles", text: "Research articles, reviewed thoroughly for scientific accuracy and logical outcomes." },
               { icon: "bi-book", title: "Books", text: "Books and longer works from authors and editors, shared without barriers to readers." },
             ].map((c) => (
-              <div key={c.title} className="rounded-3xl border border-slate-900/5 bg-white p-6 shadow-lg shadow-slate-900/5 transition hover:-translate-y-1 hover:shadow-xl">
-                <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0a1633] to-teal-600 text-white shadow-lg shadow-teal-600/25">
+              <div key={c.title} className="border border-slate-900/10 border-l-4 border-l-[#EDBE87] bg-white p-6 transition hover:-translate-y-1">
+                <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0E64CC] text-white">
                   <i className={`${c.icon} text-xl`}></i>
                 </span>
-                <h3 className="font-display text-lg font-semibold text-[#0a1633]">{c.title}</h3>
+                <h3 className="font-display text-lg font-semibold text-[#063B73]">{c.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">{c.text}</p>
               </div>
             ))}
@@ -86,7 +86,7 @@ export default function About() {
         {/* How it works */}
         <motion.section variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} className="mt-20">
           <span className="eyebrow">How it works</span>
-          <h2 className="mt-3 text-3xl font-semibold text-[#0a1633] md:text-4xl">From manuscript to the world</h2>
+          <h2 className="mt-3 text-4xl font-bold text-[#063B73] md:text-6xl">From manuscript to the world</h2>
           <div className="mt-8 grid gap-6 md:grid-cols-4">
             {[
               { n: "01", title: "Submit", text: "Send your work through the submission form, with the author guidelines to help you prepare it." },
@@ -94,8 +94,8 @@ export default function About() {
               { n: "03", title: "Publish", text: "Accepted work is published promptly, so research reaches readers without long delays." },
               { n: "04", title: "Share openly", text: "Published work is open access — readers anywhere can find, read and build on it." },
             ].map((s) => (
-              <div key={s.n} className="rounded-3xl bg-[#0a1633] p-6 text-white shadow-lg shadow-slate-900/10">
-                <p className="font-display text-3xl font-semibold text-teal-300">{s.n}</p>
+              <div key={s.n} className="bg-[#00549F] p-6 text-white">
+                <p className="font-display text-3xl font-semibold text-[#DBE9F5]">{s.n}</p>
                 <h3 className="mt-2 font-display text-lg font-semibold">{s.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-300">{s.text}</p>
               </div>
@@ -103,14 +103,14 @@ export default function About() {
           </div>
           <div className="mt-6 flex flex-wrap gap-4">
             <Link href="/publications/create"><span className="btn btn-primary px-5 py-2.5">Submit an article</span></Link>
-            <Link href="/guidelines/author"><span className="btn border border-teal-600 px-5 py-2.5 text-teal-700 hover:bg-teal-600 hover:text-white">Read author guidelines</span></Link>
+            <Link href="/guidelines/author"><span className="btn border border-[#0E64CC] px-5 py-2.5 text-[#00549F] hover:bg-[#0E64CC] hover:text-white">Read author guidelines</span></Link>
           </div>
         </motion.section>
 
         {/* Mission & Vision — original copy, kept verbatim */}
         <div className="mt-20 grid gap-8 md:grid-cols-2">
-          <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} className="rounded-3xl border border-slate-900/5 bg-white p-8 shadow-lg shadow-slate-900/5">
-            <h2 className="font-display text-2xl font-semibold text-[#0a1633]">Our Mission</h2>
+          <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} className="border border-slate-900/10 border-l-4 border-l-[#EDBE87] bg-white p-8">
+            <h2 className="font-display text-2xl font-semibold text-[#063B73]">Our Mission</h2>
             <p className="mt-3 leading-relaxed text-slate-600">
               To advance global scholarship by providing authors, reviewers, and
               editors with a fair, fast, and inclusive publishing experience.
@@ -118,8 +118,8 @@ export default function About() {
               through open access and academic excellence.
             </p>
           </motion.div>
-          <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} className="rounded-3xl border border-slate-900/5 bg-white p-8 shadow-lg shadow-slate-900/5">
-            <h2 className="font-display text-2xl font-semibold text-[#0a1633]">Our Vision</h2>
+          <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} className="border border-slate-900/10 border-l-4 border-l-[#EDBE87] bg-white p-8">
+            <h2 className="font-display text-2xl font-semibold text-[#063B73]">Our Vision</h2>
             <p className="mt-3 leading-relaxed text-slate-600">
               To become a trusted hub for knowledge dissemination, where
               high-quality research is freely accessible and scholars worldwide
@@ -130,24 +130,24 @@ export default function About() {
 
         {/* Core Values — original copy, kept verbatim */}
         <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} className="mt-20">
-          <h2 className="text-center text-3xl font-semibold text-[#0a1633] md:text-4xl">Our Core Values</h2>
+          <h2 className="text-center text-4xl font-bold text-[#063B73] md:text-6xl">Our Core Values</h2>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
-            <div className="rounded-3xl border border-slate-900/5 bg-white p-6 text-center shadow-lg shadow-slate-900/5">
-              <h3 className="font-display text-xl font-semibold text-[#0a1633]">Integrity</h3>
+            <div className="border border-slate-900/10 border-l-4 border-l-[#EDBE87] bg-white p-6 text-center">
+              <h3 className="font-display text-xl font-semibold text-[#063B73]">Integrity</h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
                 We uphold the highest standards of ethics, transparency, and
                 accountability in research publishing.
               </p>
             </div>
-            <div className="rounded-3xl border border-slate-900/5 bg-white p-6 text-center shadow-lg shadow-slate-900/5">
-              <h3 className="font-display text-xl font-semibold text-[#0a1633]">Collaboration</h3>
+            <div className="border border-slate-900/10 border-l-4 border-l-[#EDBE87] bg-white p-6 text-center">
+              <h3 className="font-display text-xl font-semibold text-[#063B73]">Collaboration</h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
                 We foster partnerships between authors, reviewers, and editors to
                 strengthen knowledge exchange.
               </p>
             </div>
-            <div className="rounded-3xl border border-slate-900/5 bg-white p-6 text-center shadow-lg shadow-slate-900/5">
-              <h3 className="font-display text-xl font-semibold text-[#0a1633]">Accessibility</h3>
+            <div className="border border-slate-900/10 border-l-4 border-l-[#EDBE87] bg-white p-6 text-center">
+              <h3 className="font-display text-xl font-semibold text-[#063B73]">Accessibility</h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
                 We believe knowledge should be open and accessible to all,
                 regardless of geography or institution.
@@ -157,7 +157,7 @@ export default function About() {
         </motion.div>
 
         {/* Closing — original copy, kept verbatim */}
-        <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} className="mt-20 rounded-3xl bg-[#0a1633] px-6 py-12 text-center text-white md:px-12">
+        <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} className="mt-20 bg-[#063B73] px-6 py-12 text-center text-white md:px-12">
           <p className="mx-auto max-w-3xl text-lg leading-relaxed">
             At Scippra, we are not just a platform—we are a community committed
             to advancing scholarship and shaping the future of academic

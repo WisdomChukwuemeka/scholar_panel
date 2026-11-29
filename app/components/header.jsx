@@ -191,23 +191,33 @@ useEffect(() => {
   if (!hydrated) return null;
 
   return (
-    <section className="mb-1 shadow-md">
-      <header className="sticky top-0 z-50 bg-white/85 backdrop-blur shadow-md">
-        <nav className="container mx-auto flex items-center justify-between px-2 py-2">
-          {/* Logo */}
-          <Link href="/">
-            <Image
-              src="/logo/logo.png"
-              alt="Logo"
-              width={150}
-              height={100}
-              priority
-              className="max-w-4xl"
-            />
-          </Link>
-
+    <section className="mb-1">
+      {/* Kimpact-style two-row header: white top bar (logo, contact, auth)
+          + bright-blue nav bar below. Top bar stays sticky, frosted pale blue. */}
+      <header className="sticky top-0 z-50 bg-[#DBE9F5]/90 backdrop-blur shadow-md">
+        <div className="border-b border-slate-900/10 bg-white">
+          <div className="container mx-auto flex items-center justify-between gap-4 px-4 py-2">
+            <Link href="/">
+              <Image src="/logo/logo.png" alt="Logo" width={150} height={100} priority className="max-w-4xl" />
+            </Link>
+            <div className="hidden text-center text-sm font-bold text-[#063B73] md:block">
+              <a href="mailto:wisdomchukwuemeka97@gmail.com" className="hover:text-[#0E64CC]">wisdomchukwuemeka97@gmail.com</a>
+              <span className="mx-3 text-slate-300">|</span>
+              <a href="tel:+2349059987650" className="hover:text-[#0E64CC]">+234 905 998 7650</a>
+            </div>
+            <div className="flex items-center gap-3">
+              {isLoggin ? (
+                <button className="btn bg-[#0E64CC] px-4 py-2 text-sm font-semibold text-white hover:bg-[#00549F]" onClick={handleLogout}>Logout</button>
+              ) : (
+                <Link href="/login"><button className="btn bg-[#0E64CC] px-4 py-2 text-sm font-semibold text-white hover:bg-[#00549F]">Login</button></Link>
+              )}
+            </div>
+          </div>
+        </div>
+        <nav className="bg-[#0E64CC] text-white">
+          <div className="container mx-auto flex items-center justify-between px-4 py-3">
           {/* Desktop Nav */}
-          <ul className="hidden xl:flex space-x-6 text-one">
+          <ul className="hidden xl:flex flex-1 justify-center space-x-6 text-white">
             <Link href="/"><li className="li-hover">Home</li></Link>
             <Link href="/about"><li className="li-hover">About</li></Link>
             <Link href="/publications/list"><li className="li-hover">Publications</li></Link>
@@ -320,7 +330,7 @@ useEffect(() => {
               className="relative flex items-center cursor-pointer"
               onClick={toggleNotifications}
             >
-              <i className="bi bi-bell text-2xl"></i>
+              <i className="bi bi-bell text-2xl text-white"></i>
 
               <AnimatePresence>
                 {unreadCount > 0 && (
@@ -338,45 +348,30 @@ useEffect(() => {
               </AnimatePresence>
             </div>
 
-            {/* Auth Buttons */}
-            {isLoggin ? (
-              <button
-                className="flex bg-[#0a1633] text-white btn hover:bg-teal-600 duration-500 cursor-pointer"
-                onClick={handleLogout}
-              >
-                Logout
-              </button>
-            ) : (
-              <Link href="/login">
-                <button className="flex bg-[#0a1633] text-white btn hover:bg-teal-600 duration-500 cursor-pointer">
-                  Login
-                </button>
-              </Link>
-            )}
-
             {/* Role-specific Buttons */}
             {role === "editor" ? (
               <Link href="/dashboard">
-                <button className="hidden xl:flex bg-[#0a1633] text-white btn hover:bg-teal-600 duration-500 px-4 py-2 rounded-md cursor-pointer">
+                <button className="hidden xl:flex bg-white text-[#0E64CC] btn hover:bg-[#DBE9F5] duration-500 px-4 py-2 cursor-pointer">
                   Dashboard
                 </button>
               </Link>
             ) : (
               <Link href="/publications/create">
-                <button className="hidden xl:flex bg-teal-600 text-white btn hover:bg-teal-500 duration-500 cursor-pointer">
+                <button className="hidden xl:flex bg-white text-[#0E64CC] btn hover:bg-[#DBE9F5] duration-500 px-4 py-2 cursor-pointer">
                   Submit Article
                 </button>
               </Link>
             )}
 
             {/* Mobile Menu Toggle */}
-            <div className="cursor-pointer text-black" onClick={toggleMenu}>
+            <div className="cursor-pointer text-white" onClick={toggleMenu}>
               {isMenuOpen ? (
                 <i className="bi bi-x-lg text-2xl md:text-3xl xl:hidden"></i>
               ) : (
                 <i className="bi bi-list text-2xl md:text-3xl xl:hidden"></i>
               )}
             </div>
+          </div>
           </div>
         </nav>
 
@@ -529,13 +524,13 @@ useEffect(() => {
             <div className="col-span-3 flex justify-center">
             {role === "editor" ? (
               <Link href="/dashboard" className="flex justify-center">
-                <button className="bg-[#0a1633] text-white btn hover:bg-teal-600 duration-500 px-4 py-2 rounded-md cursor-pointer">
+                <button className="bg-white text-[#0E64CC] btn hover:bg-[#DBE9F5] duration-500 px-4 py-2 cursor-pointer">
                   Dashboard
                 </button>
               </Link>
             ) : (
               <Link href="/publications/create" className="flex justify-center">
-                <button className="bg-teal-600 text-white btn hover:bg-teal-500 duration-500 px-4 py-2 rounded-md cursor-pointer">
+                <button className="bg-[#0E64CC] text-white btn hover:bg-[#0E64CC] duration-500 px-4 py-2 rounded-md cursor-pointer">
                   Submit Article
                 </button>
               </Link>

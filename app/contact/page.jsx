@@ -9,7 +9,7 @@ import { motion } from 'framer-motion'
 
 /*
   Contact — Journivo / Scippra
-  Restyled in the futuristic navy/teal system (Fraunces + Inter).
+  Restyled in the Kimpact style (Playfair Display + Inter, blues #0E64CC/#00549F/#063B73).
   Contact details below are the ones already in this repo (CEO card):
   wisdomchukwuemeka97@gmail.com and +234 905 998 7650 — nothing new
   was invented.
@@ -87,14 +87,14 @@ export default function ContactPage() {
   };
 
   const inputClass = (hasError) =>
-    `w-full rounded-xl border bg-white p-3 shadow-sm outline-none transition focus:ring-2 focus:ring-teal-500 ${hasError ? "border-red-500" : "border-slate-200"}`;
+    `w-full rounded-xl border bg-white p-3 shadow-sm outline-none transition focus:ring-2 focus:ring-[#0E64CC] ${hasError ? "border-red-500" : "border-slate-200"}`;
 
   return (
     <div>
       {/* Hero */}
-      <section className="bg-[#0a1633] px-6 py-16 text-white md:py-20">
+      <section className="bg-[#063B73] px-6 py-16 text-white md:py-20">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="mx-auto max-w-7xl">
-          <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-teal-200">
+          <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#DBE9F5]">
             Contact
           </span>
           <h1 className="mt-4 text-4xl font-semibold md:text-5xl">Contact Us</h1>
@@ -117,26 +117,26 @@ export default function ContactPage() {
                   alt="CEO - Chukwuemeka Wisdom Chinagorom"
                   width={200}
                   height={200}
-                  className="h-44 w-44 rounded-full object-cover ring-4 ring-teal-500/30"
+                  className="h-44 w-44 rounded-full object-cover ring-4 ring-[#0E64CC]/30"
                 />
-                <h2 className="mt-5 font-display text-2xl font-semibold text-[#0a1633]">Editor in Chief</h2>
+                <h2 className="mt-5 font-display text-2xl font-semibold text-[#063B73]">Editor in Chief</h2>
                 <p className="text-slate-500">Founder & CEO, Scippra</p>
               </div>
               <ul className="mt-6 space-y-3 text-sm">
                 <li>
-                  <strong className="text-[#0a1633]">Email:</strong>{" "}
-                  <a href="mailto:wisdomchukwuemeka97@gmail.com" className="text-teal-700 hover:underline">
+                  <strong className="text-[#063B73]">Email:</strong>{" "}
+                  <a href="mailto:wisdomchukwuemeka97@gmail.com" className="text-[#00549F] hover:underline">
                     wisdomchukwuemeka97@gmail.com
                   </a>
                 </li>
                 <li>
-                  <strong className="text-[#0a1633]">Phone:</strong>{" "}
-                  <a href="tel:+2349059987650" className="text-teal-700 hover:underline">
+                  <strong className="text-[#063B73]">Phone:</strong>{" "}
+                  <a href="tel:+2349059987650" className="text-[#00549F] hover:underline">
                     +234 905 998 7650
                   </a>
                 </li>
               </ul>
-              <p className="mt-6 rounded-2xl bg-teal-50 p-4 text-xs leading-relaxed text-slate-600">
+              <p className="mt-6 border-l-4 border-l-[#EDBE87] bg-[#DBE9F5] p-4 text-xs leading-relaxed text-slate-600">
                 Prefer email? Write to the address above and mention whether
                 your message is about publishing, reviewing, or a partnership.
               </p>
@@ -146,12 +146,12 @@ export default function ContactPage() {
           {/* General Contact Form */}
           <div className="lg:col-span-3">
             <div className="rounded-3xl bg-white p-8 shadow-xl shadow-slate-900/5 ring-1 ring-slate-900/5">
-              <h2 className="font-display text-2xl font-semibold text-[#0a1633]">Send Us a Message</h2>
+              <h2 className="font-display text-2xl font-semibold text-[#063B73]">Send Us a Message</h2>
 
               {sent ? (
-                <div className="mt-6 rounded-2xl bg-teal-50 p-6 text-center">
+                <div className="mt-6 border-l-4 border-l-[#EDBE87] bg-[#DBE9F5] p-6 text-center">
                   <p className="text-4xl">✅</p>
-                  <h3 className="mt-2 font-display text-xl font-semibold text-[#0a1633]">Message sent — thank you!</h3>
+                  <h3 className="mt-2 font-display text-xl font-semibold text-[#063B73]">Message sent — thank you!</h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-600">
                     Your message was received. The team will get back to you at the email address you provided.
                   </p>
@@ -201,7 +201,7 @@ export default function ContactPage() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className={`${isSubmitting ? "bg-slate-400" : "bg-teal-600 hover:bg-teal-500"} rounded-full px-6 py-3 font-semibold text-white shadow-lg shadow-teal-600/25 transition`}
+                    className={`${isSubmitting ? "bg-slate-400" : "bg-[#0E64CC] hover:bg-[#0E64CC]"} rounded-full px-6 py-3 font-semibold text-white shadow-lg shadow-[#0E64CC]/25 transition`}
                   >
                     {isSubmitting ? "Sending..." : "Send Message"}
                   </button>

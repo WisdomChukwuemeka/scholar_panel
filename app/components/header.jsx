@@ -192,7 +192,7 @@ useEffect(() => {
 
   return (
     <section className="mb-1 shadow-md">
-      <header className="relative bg-white shadow-md">
+      <header className="sticky top-0 z-50 bg-white/85 backdrop-blur shadow-md">
         <nav className="container mx-auto flex items-center justify-between px-2 py-2">
           {/* Logo */}
           <Link href="/">
@@ -226,7 +226,7 @@ useEffect(() => {
               <AnimatePresence>
                 {isConferencesOpen && (
                   <motion.div
-                    className="absolute top-full left-0 mt-2 w-48 bg-white border border-gray-200 shadow-lg z-10"
+                    className="absolute top-full left-0 mt-2 w-48 bg-white/95 backdrop-blur rounded-2xl border border-slate-200 shadow-lg z-10"
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
@@ -266,7 +266,7 @@ useEffect(() => {
               <AnimatePresence>
                 {isGuidelinesOpen && (
                   <motion.div
-                    className="absolute top-full left-0 mt-2 w-48 bg-white border border-gray-200 shadow-lg z-10"
+                    className="absolute top-full left-0 mt-2 w-48 bg-white/95 backdrop-blur rounded-2xl border border-slate-200 shadow-lg z-10"
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
@@ -341,14 +341,14 @@ useEffect(() => {
             {/* Auth Buttons */}
             {isLoggin ? (
               <button
-                className="flex bg-blue-600 text-white btn hover:bg-blue-800 duration-500 cursor-pointer"
+                className="flex bg-[#0a1633] text-white btn hover:bg-teal-600 duration-500 cursor-pointer"
                 onClick={handleLogout}
               >
                 Logout
               </button>
             ) : (
               <Link href="/login">
-                <button className="flex bg-blue-600 text-white btn hover:bg-blue-800 duration-500 cursor-pointer">
+                <button className="flex bg-[#0a1633] text-white btn hover:bg-teal-600 duration-500 cursor-pointer">
                   Login
                 </button>
               </Link>
@@ -357,13 +357,13 @@ useEffect(() => {
             {/* Role-specific Buttons */}
             {role === "editor" ? (
               <Link href="/dashboard">
-                <button className="hidden xl:flex bg-blue-600 text-white btn hover:bg-blue-800 duration-500 px-4 py-2 rounded-md cursor-pointer">
+                <button className="hidden xl:flex bg-[#0a1633] text-white btn hover:bg-teal-600 duration-500 px-4 py-2 rounded-md cursor-pointer">
                   Dashboard
                 </button>
               </Link>
             ) : (
               <Link href="/publications/create">
-                <button className="hidden xl:flex bg-orange-600 text-white btn hover:bg-orange-800 duration-500 cursor-pointer">
+                <button className="hidden xl:flex bg-teal-600 text-white btn hover:bg-teal-500 duration-500 cursor-pointer">
                   Submit Article
                 </button>
               </Link>
@@ -384,7 +384,7 @@ useEffect(() => {
         <AnimatePresence>
           {isNotificationOpen && (
             <motion.div
-              className="absolute right-0 mt-0 w-80 bg-white border border-gray-200 shadow-lg z-50"
+              className="absolute right-0 mt-0 w-80 bg-white/95 backdrop-blur rounded-2xl border border-slate-200 shadow-lg z-50"
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
@@ -428,7 +428,7 @@ useEffect(() => {
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div
-            className="text-md md:text-[1.5rem] xl:hidden absolute right-0 p-3 w-fit bg-white shadow-lg z-10 overflow-hidden"
+            className="text-md md:text-[1.5rem] xl:hidden absolute right-0 p-3 w-fit bg-white/95 backdrop-blur rounded-2xl shadow-lg z-10 overflow-hidden"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
@@ -453,7 +453,7 @@ useEffect(() => {
               <AnimatePresence>
                 {isConferencesOpen && (
                   <motion.div
-                    className="absolute top-full left-0 mt-2 w-full bg-white border border-gray-200 shadow-lg z-10"
+                    className="absolute top-full left-0 mt-2 w-full bg-white/95 backdrop-blur rounded-2xl border border-slate-200 shadow-lg z-10"
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
@@ -494,7 +494,7 @@ useEffect(() => {
               <AnimatePresence>
                 {isGuidelinesOpen && (
                   <motion.div
-                    className="absolute top-full left-0 mt-2 w-full bg-white border border-gray-200 shadow-lg z-10"
+                    className="absolute top-full left-0 mt-2 w-full bg-white/95 backdrop-blur rounded-2xl border border-slate-200 shadow-lg z-10"
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
@@ -529,13 +529,13 @@ useEffect(() => {
             <div className="col-span-3 flex justify-center">
             {role === "editor" ? (
               <Link href="/dashboard" className="flex justify-center">
-                <button className="bg-blue-600 text-white btn hover:bg-blue-800 duration-500 px-4 py-2 rounded-md cursor-pointer">
+                <button className="bg-[#0a1633] text-white btn hover:bg-teal-600 duration-500 px-4 py-2 rounded-md cursor-pointer">
                   Dashboard
                 </button>
               </Link>
             ) : (
               <Link href="/publications/create" className="flex justify-center">
-                <button className="bg-orange-600 text-white btn hover:bg-orange-800 duration-500 px-4 py-2 rounded-md cursor-pointer">
+                <button className="bg-teal-600 text-white btn hover:bg-teal-500 duration-500 px-4 py-2 rounded-md cursor-pointer">
                   Submit Article
                 </button>
               </Link>

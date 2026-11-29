@@ -24,6 +24,10 @@ const slideVariants = {
   exit: { opacity: 0, x: -100, transition: { duration: 1 } },
 };
 
+const fadeUp = {
+  hidden: { opacity: 0, y: 28 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+};
 
 
 
@@ -40,81 +44,108 @@ export default function HomePage () {
     return () => clearInterval(interval);
   }, []);
 
-  useEffect(() => {
-  const handleScroll = () => {
-    const icon = document.getElementById("customerCareIcon");
-    if (icon) {
-      if (window.scrollY > window.innerHeight / 2) {
-        icon.classList.remove("opacity-0", "invisible");
-        icon.classList.add("opacity-100", "visible");
-      } else {
-        icon.classList.remove("opacity-100", "visible");
-        icon.classList.add("opacity-0", "invisible");
-      }
-    }
-  };
-
-  window.addEventListener("scroll", handleScroll);
-  return () => window.removeEventListener("scroll", handleScroll);
-}, []);
+  // (Floating customer-care icon removed — the Journivo Guide in
+  // layout.js now sits bottom-right and links to /contact.)
 
 
   return (
     <>
-      {/* First Section */}
-      <section className="relative h-[400px] flex items-center justify-center">
-        <Image
-          src="/logo/book.png"
-          alt="Background"
-          fill
-          priority
-          className="object-cover "
-        />
-        <div className="absolute inset-0 bg-black/80"></div>
-        <div className="relative text-center text-white">
-          <h1 className="text-4xl font-bold text-blue-600">Publications</h1>
-          <p className="mt-2 text px-3 md:px-0 max-w-2xl mx-auto">
+      {/* First Section — captivating photo hero.
+          Photography: /hero/hero-researchers.jpg — generated for Journivo:
+          diverse polished researchers in a bright futuristic library.
+          The old /logo/book.png background did not show people. */}
+      <section id="hero" data-tour="hero" className="relative overflow-hidden bg-[#0a1633] text-white">
+        <div className="absolute inset-0">
+          <Image
+            src="/hero/hero-researchers.jpg"
+            alt="Diverse researchers collaborating in a bright modern library"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#060d24]/95 via-[#0a1633]/75 to-[#0a1633]/25" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0a1633] via-transparent to-[#0a1633]/30" />
+        </div>
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          animate="visible"
+          className="relative mx-auto flex min-h-[560px] max-w-7xl flex-col justify-center px-6 py-20 md:min-h-[640px] md:py-28"
+        >
+          <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-teal-200 backdrop-blur">
+            Open Access &bull; Peer-Reviewed &bull; Global
+          </span>
+          <h1 className="mt-6 max-w-3xl text-5xl font-semibold leading-[1.05] md:text-7xl">
+            Publications, <span className="gradient-text">reimagined</span>
+            <br />
+            for the future of research.
+          </h1>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-200 md:text-xl">
             We make publishing your work super easy from the comfort of your home.
           </p>
-        </div>
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <Link href="/publications/create" id="tour-submit">
+              <span className="btn btn-primary px-6 py-3 text-base">
+                Submit Article
+              </span>
+            </Link>
+            <Link href="/publications/list" id="tour-publications">
+              <span className="btn btn-ghost-light px-6 py-3 text-base">
+                View All Publications
+              </span>
+            </Link>
+          </div>
+          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-slate-200">
+            <span className="flex items-center gap-2"><i className="bi bi-patch-check text-teal-300" /> Rigorous peer review</span>
+            <span className="flex items-center gap-2"><i className="bi bi-globe text-teal-300" /> Open to the world</span>
+            <span className="flex items-center gap-2"><i className="bi bi-lightning-charge text-teal-300" /> Prompt publishing</span>
+          </div>
+        </motion.div>
       </section>
 
       {/* Second Section */}
-      <section className="bg-white grid grid-cols-1 md:grid-cols-2 gap-5 items-center px-6 md:px-16 py-12">
-        {/* Left Images */}
-        <div className="grid grid-cols-2 gap-4">
-          <div className="col-span-2">
+      <section className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-6 py-16 md:grid-cols-2 md:px-12 lg:py-20">
+        {/* Left Images — fixed aspect ratios, object-cover, no stretching */}
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          className="grid grid-cols-2 gap-4"
+        >
+          <div className="col-span-2 overflow-hidden rounded-3xl shadow-xl shadow-slate-900/10 ring-1 ring-slate-900/5">
             <Image
               src="/library/bookfour.png"
               alt="Open Book"
               width={500}
-              height={500}
-              className="rounded-lg shadow-md w-full h-auto"
+              height={375}
+              className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-105"
             />
           </div>
-          <div>
+          <div className="overflow-hidden rounded-3xl shadow-lg shadow-slate-900/10 ring-1 ring-slate-900/5">
             <Image
               src="/library/booktwo.png"
               alt="Lab Experiment"
               width={250}
               height={250}
-              className="rounded-lg shadow-md w-full h-auto"
+              className="aspect-square w-full object-cover transition-transform duration-700 hover:scale-105"
             />
           </div>
-          <div>
+          <div className="overflow-hidden rounded-3xl shadow-lg shadow-slate-900/10 ring-1 ring-slate-900/5">
             <Image
               src="/library/bookthree.png"
               alt="Molecular Research"
               width={250}
               height={250}
-              className="rounded-lg shadow-md w-full h-auto"
+              className="aspect-square w-full object-cover transition-transform duration-700 hover:scale-105"
             />
           </div>
-        </div>
+        </motion.div>
 
         {/* Right Text (slideshow with animation) */}
-        <div className="space-y-2 flex flex-col items-center w-fit overflow-hidden">
-          <section className="relative px-1 md:px-0 py-12 min-h-[250px] flex items-center justify-center">
+        <div className="space-y-2 flex flex-col items-center w-full overflow-hidden">
+          <section className="relative w-full px-1 py-12 min-h-[250px] flex items-center justify-center md:px-0">
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentIndex}
@@ -122,12 +153,13 @@ export default function HomePage () {
                 initial="hidden"
                 animate="visible"
                 exit="exit"
-                className="w-full mb-10 pb-5 flex flex-col items-center justify-center space-y-4 text-center"
+                className="mb-10 flex w-full flex-col items-center justify-center space-y-4 pb-5 text-center"
               >
-                <h2 className="text-2xl font-bold text-gray-800 text-center">
+                <span className="eyebrow">Why Journivo</span>
+                <h2 className="text-3xl font-semibold text-[#0a1633] md:text-4xl">
                 {highlights[currentIndex].title}
                 </h2>
-                <p className="text-gray-600">
+                <p className="max-w-xl leading-relaxed text-slate-600">
                   {highlights[currentIndex].description}
                 </p>
               </motion.div>
@@ -136,30 +168,58 @@ export default function HomePage () {
             {/* Buttons */}
           <div className="absolute bottom-0 flex gap-4 pt-4">
             <Link href="/publications/create">
-              <button className="bg-blue-500 hover:bg-blue-600 text-white px-2 py-2 rounded-md transition cursor-pointer">
+              <span className="btn btn-primary px-4 py-2.5 text-sm md:text-base">
               Submit Article
-            </button>
+            </span>
             </Link>
         
             <Link href="/publications/list">
-            <button className="border border-orange-500 text-orange-600 hover:bg-orange-500 hover:text-white px-2 py-2 rounded-md transition cursor-pointer">
+            <span className="btn border border-teal-600 px-4 py-2.5 text-sm text-teal-700 transition hover:bg-teal-600 hover:text-white md:text-base">
               View All Publications
-            </button>
+            </span>
             </Link>
           </div>
           </section>      
         </div>
       </section>
 
+      {/* Photo feature — researchers at work (generated for Journivo) */}
+      <section className="relative mx-auto max-w-7xl px-6 pb-4 md:px-12">
+        <div className="relative h-64 overflow-hidden rounded-3xl shadow-xl shadow-slate-900/10 ring-1 ring-slate-900/5 md:h-80">
+          <Image
+            src="/hero/lab-collaboration.jpg"
+            alt="Two researchers reviewing a paper together in a bright modern study space"
+            fill
+            sizes="(max-width: 768px) 100vw, 1200px"
+            className="object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0a1633]/80 via-[#0a1633]/30 to-transparent" />
+          <div className="absolute bottom-0 left-0 max-w-xl p-6 md:p-8">
+            <p className="font-display text-2xl font-semibold leading-snug text-white md:text-3xl">
+              Research, reviewed with care — and shared with the world.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* Recent Publications */}
-       <section className="py-12 bg-white">
-      <div className="max-w-6xl mx-auto px-4">
+       <section id="tour-articles" data-tour="articles" className="bg-white py-16">
+      <div className="mx-auto max-w-7xl px-6">
         {/* Section Heading */}
-        <div className="flex items-center justify-between mb-8">
-          <h2 className="text-2xl font-semibold text-blue-900">
-            Recent Articles
-          </h2>
-          <div className="flex items-center gap-6 text-sm text-blue-700">
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          className="mb-10 flex flex-wrap items-end justify-between gap-4"
+        >
+          <div>
+            <span className="eyebrow">Latest research</span>
+            <h2 className="mt-3 text-3xl font-semibold text-[#0a1633] md:text-4xl">
+              Recent Articles
+            </h2>
+          </div>
+          <div className="flex items-center gap-6 text-sm font-medium text-teal-700">
             <button className="flex items-center gap-1 hover:underline">
               <i className="bi bi-arrow-left"></i> Previous
             </button>
@@ -168,39 +228,44 @@ export default function HomePage () {
               Next <i className="bi bi-arrow-right"></i>
             </button>
           </div>
-        </div>
+        </motion.div>
 
         {/* Articles Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           {articles.map((article, index) => (
             <motion.div
               key={article.id}
               variants={cardVariants}
               initial="hidden"
-              animate="visible"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-60px" }}
               whileHover="hover"
-              transition={{ delay: index * 0.2 }}
-              className="bg-white rounded-lg shadow-md overflow-hidden"
+              transition={{ delay: (index % 3) * 0.12 }}
+              className="group overflow-hidden rounded-3xl bg-white shadow-lg shadow-slate-900/5 ring-1 ring-slate-900/5 transition-shadow hover:shadow-2xl hover:shadow-teal-600/10"
             >
-              {/* Thumbnail */}
-              <div className="w-full h-48 relative">
+              {/* Thumbnail — fixed height, object-cover */}
+              <div className="relative h-52 w-full overflow-hidden bg-slate-100">
                 <Image
                   src={article.image}
                   alt={article.title}
                   fill
-                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
+                <span className="absolute left-4 top-4 rounded-full bg-[#0a1633]/85 px-3 py-1 text-xs font-semibold text-teal-200 backdrop-blur">
+                  Peer-reviewed
+                </span>
               </div>
 
               {/* Content */}
-              <div className="p-6 flex flex-col justify-between">
-                <h3 className="text-lg font-semibold text-blue-900 leading-snug mb-3">
+              <div className="flex flex-col justify-between p-6">
+                <h3 className="mb-3 font-display text-lg font-semibold leading-snug text-[#0a1633]">
                   {article.title}
                 </h3>
-                <p className="text-gray-700 font-medium mb-4">
+                <p className="mb-5 font-medium text-slate-600">
                   {article.author}
                 </p>
-                <button className="px-4 py-2 text-sm border border-blue-600 text-blue-600 rounded-md hover:bg-blue-600 hover:text-white transition self-start">
+                <button className="self-start rounded-full border border-teal-600 px-4 py-2 text-sm font-semibold text-teal-700 transition hover:bg-teal-600 hover:text-white">
                   VIEW FULL ARTICLE
                 </button>
               </div>
@@ -211,71 +276,87 @@ export default function HomePage () {
     </section>
 
     <section>
-  <div className="w-full bg-white py-8 px-4 md:px-8">
-    <div className="max-w-7xl mx-auto">
+  <div className="mx-auto w-full max-w-7xl px-6 py-16 md:px-8">
       {/* Section Title */}
-      <h2 className="text-2xl md:text-3xl font-bold text-gray-900 text-center mb-10">
-        Our Publishing Commitments
-      </h2>
+      <motion.div
+        variants={fadeUp}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-80px" }}
+        className="mb-10 text-center"
+      >
+        <span className="eyebrow">Our promise</span>
+        <h2 className="mt-3 text-3xl font-semibold text-[#0a1633] md:text-4xl">
+          Our Publishing Commitments
+        </h2>
+      </motion.div>
 
       {/* Grid Section */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 md:gap-8">
         {sections.map((section, index) => (
-          <div
+          <motion.div
             key={index}
-            className="bg-white/30 p-0 border-b-2 border-blue-400 rounded-lg shadow-sm 
-                       flex flex-col items-start 
-                       transition-transform duration-300 ease-in-out 
-                       hover:scale-105 hover:shadow-lg pl-2"
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ delay: (index % 3) * 0.1 }}
+            className="group flex flex-col items-start rounded-3xl border border-slate-900/5 bg-white p-6 shadow-lg shadow-slate-900/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-teal-600/10"
           >
-            <i
-              className={`${section.icon} text-3xl text-gray-600 mb-4 shrink-0`}
-              style={{ fontSize: "2rem" }}
-            ></i>
-            <h3 className="text-lg font-bold text-gray-900 mb-2 leading-tight">
+            <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0a1633] to-teal-600 text-white shadow-lg shadow-teal-600/25">
+              <i
+                className={`${section.icon} text-xl`}
+              ></i>
+            </span>
+            <h3 className="mb-2 font-display text-lg font-semibold leading-tight text-[#0a1633]">
               {section.title}
             </h3>
-            <p className="text-gray-600 text-sm leading-relaxed grow">
+            <p className="grow text-sm leading-relaxed text-slate-600">
               {section.description}
             </p>
-          </div>
+          </motion.div>
         ))}
       </div>
-    </div>
   </div>
 </section>
 
 
-<section className="bg-gray-50 py-12 overflow-hidden">
+<section id="tour-authors" data-tour="authors" className="overflow-hidden bg-[#0a1633] py-16 text-white">
       
-          <div className="flex justify-center mb-8">
+          <div className="mb-10 flex flex-col items-center gap-4 px-6 text-center">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-teal-200">
+              Editorial board
+            </span>
+            <h2 className="text-3xl font-semibold md:text-4xl">
+              Guided by leading scholars
+            </h2>
             <Link href={"/authorspage"}>
-            <button className="px-3 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition cursor-pointer">
+            <span className="btn btn-primary mt-2 px-5 py-3">
               View Full Editorial Board
-            </button>
+            </span>
             </Link>
           </div>
       
 
-      <div className="relative w-full overflow-hidden">
+      <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
         {/* Sliding container */}
-        <div className="marquee space-x-6">
+        <div className="marquee space-x-6 pr-6">
           {/* Duplicate array for smooth infinite loop */}
           {[...editorialBoard, ...editorialBoard].map((member, idx) => (
             <div
               key={idx}
-              className="min-w-[250px] bg-white rounded-xl shadow-md p-4 flex flex-col items-center"
+              className="flex min-w-[260px] flex-col items-center rounded-3xl border border-white/10 bg-white/5 p-6 text-center backdrop-blur transition hover:border-teal-400/40 hover:bg-white/10"
             >
               <img
                 src={member.image}
                 alt={member.name}
                 loading="eager"            // Forces browser to load these immediately
                 decoding="async"           // Decodes images asynchronously (non-blocking
-                className="w-28 h-28 rounded-full object-cover mb-4"
+                className="mb-4 h-28 w-28 rounded-full object-cover ring-4 ring-teal-400/30"
               />
-              <h3 className="text-red-600 font-semibold">{member.name}</h3>
-              <p className="text-blue-900 font-bold">{member.title}</p>
-              <p className="text-gray-600 text-sm text-center mt-2">
+              <h3 className="font-semibold text-teal-200">{member.name}</h3>
+              <p className="font-bold text-white">{member.title}</p>
+              <p className="mt-2 text-sm text-slate-300">
                 {member.description}
               </p>
             </div>
@@ -284,20 +365,9 @@ export default function HomePage () {
       </div>
     </section>
 
-    {/* Floating Customer Care Icon */}
-  <section>
-<Link
-  href="/contact" 
-  className={`fixed bottom-10 right-8 z-50 bg-blue-600 text-white p-4 rounded-full shadow-lg transition-all duration-300 hover:bg-blue-700 ${
-    typeof window !== "undefined" && window.scrollY > window.innerHeight / 2
-      ? "opacity-100 visible"
-      : "opacity-0 invisible"
-  }`}
-  id="customerCareIcon"
->
-  <i className="bi bi-headset text-2xl"></i>
-</Link>
-</section>
+    {/* Floating customer-care button removed: the Journivo Guide
+        (mounted in layout.js, bottom-right) now handles contact help
+        and links to /contact — keeping both would overlap. */}
 
     </>
   );

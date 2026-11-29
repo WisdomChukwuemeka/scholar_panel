@@ -1,19 +1,30 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Fraunces, Inter } from "next/font/google";
 import "./globals.css";
 import { Header } from "./components/header";
 import { Footer } from "./components/footer";
+import JournivoGuide from "./components/JournivoGuide";
 import Providers from "./providers";
 // import ProtectedRoute from "./components/protectedRoute";
 // import ProtectedRoute from "./components/protectedRoute"; // Keep commented if not using client-side fallback
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+/*
+  Journivo — professional academic typography
+  Fraunces: elegant display serif for headings — scholarly, confident,
+  modern. Inter: clean, highly legible sans for body and UI.
+  (Replaces Geist, which clashed with the old serif body stack.)
+*/
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
 });
 
 export const metadata = {
@@ -79,19 +90,21 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body
-        className={`container flex flex-col min-h-screen bg-white text-gray-900 ${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`flex w-full flex-col min-h-screen bg-[#f7f9fc] text-slate-900 ${fraunces.variable} ${inter.variable} antialiased`}
       >
         <Providers>
           {/* Header */}
           <Header />
           {/* Main fills space between header and footer */}
           {/* <ProtectedRoute> */}
-          <main className="flex-grow container mx-auto ">
+          <main className="flex-grow w-full">
             {children}
           </main>
           {/* </ProtectedRoute> */}
           {/* Footer stays at bottom */}
           <Footer />
+          {/* On-site guide: rule-based, client-side only (see JournivoGuide.jsx) */}
+          <JournivoGuide />
         </Providers>
       </body>
     </html>

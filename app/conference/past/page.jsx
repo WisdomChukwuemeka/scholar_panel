@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { ConferenceAPI } from '@/app/services/api';
+import { PAST_CONFERENCES } from '../conferences-data';
 
 const ConferencesPage = () => {
   const [conferences, setConferences] = useState([]);
@@ -18,12 +19,25 @@ const ConferencesPage = () => {
       // setLoading(true);
       const response = await ConferenceAPI.list(`?page=${currentPage}`);
       const data = response.data;
-      setConferences(data.results || []);
-      setNext(data.next);
-      setPrevious(data.previous);
+      const results = data.results || [];
+      // Fallback: the API has no data yet, so show the curated directory
+      // of real external conferences instead of an empty page.
+      if (results.length === 0) {
+        setConferences(PAST_CONFERENCES);
+        setNext(null);
+        setPrevious(null);
+      } else {
+        setConferences(results);
+        setNext(data.next);
+        setPrevious(data.previous);
+      }
       // setLoading(false);
     } catch (err) {
-      setError('Failed to load conferences.');
+      // API unreachable: show the fallback directory rather than an error page.
+      setConferences(PAST_CONFERENCES);
+      setNext(null);
+      setPrevious(null);
+      setError(null);
       // setLoading(false);
     }
   };
@@ -48,7 +62,7 @@ const ConferencesPage = () => {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-linear-to-br from-slate-50 via-purple-50 to-gray-100 flex items-center justify-center p-4">
+      <div className="min-h-screen bg-[#f7f9fc] flex items-center justify-center p-4">
         <div className="bg-white border border-red-200 rounded-2xl shadow-xl max-w-md p-8">
           <div className="flex flex-col items-center text-center">
             <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mb-4">
@@ -60,7 +74,7 @@ const ConferencesPage = () => {
             <p className="text-red-600 font-medium mb-4">{error}</p>
             <button 
               onClick={() => window.location.reload()} 
-              className="px-6 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors font-semibold"
+              className="px-6 py-2 bg-[#0a1633] text-white rounded-lg hover:bg-[#16295c] transition-colors font-semibold"
             >
               Try Again
             </button>
@@ -71,9 +85,9 @@ const ConferencesPage = () => {
   }
 
   const ConferenceCard = ({ conf }) => (
-    <li className="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-200 hover:border-purple-300 transform hover:-translate-y-2">
+    <li className="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-200 hover:border-[#14b8a6] transform hover:-translate-y-2">
       {conf.banner && (
-        <div className="relative h-52 w-full overflow-hidden bg-linear-to-br from-gray-100 to-purple-100">
+        <div className="relative h-52 w-full overflow-hidden bg-[#0a1633]/5">
           <img 
             src={conf.banner} 
             alt={conf.name}
@@ -94,13 +108,18 @@ const ConferencesPage = () => {
       )}
       
       <div className="p-7">
-        <div className="mb-4">
-          <span className="inline-block bg-linear-to-r from-orange-500 to-orange-700 text-white text-xs font-bold px-4 py-1.5 rounded-full border border-purple-200">
+        <div className="mb-4 flex flex-wrap gap-2">
+          <span className="inline-block bg-teal-50 text-teal-800 text-xs font-bold px-4 py-1.5 rounded-full border border-teal-200">
             {conf.type}
           </span>
+          {!conf.banner && conf.mode && (
+            <span className="inline-block bg-white text-gray-700 text-xs font-bold px-4 py-1.5 rounded-full border border-gray-200">
+              {conf.mode}
+            </span>
+          )}
         </div>
         
-        <h3 className="text-xl font-bold text-gray-900 mb-3 line-clamp-2 group-hover:text-orange-600 transition-colors leading-tight">
+        <h3 className="text-xl font-bold text-gray-900 mb-3 line-clamp-2 group-hover:text-teal-700 transition-colors leading-tight">
           {conf.name}
         </h3>
         
@@ -110,8 +129,8 @@ const ConferencesPage = () => {
         
         <div className="space-y-3 mb-5 pb-5 border-b border-gray-100">
           <div className="flex items-center text-sm text-gray-700">
-            <div className="w-8 h-8 bg-purple-50 rounded-lg flex items-center justify-center mr-3">
-              <svg className="w-4 h-4 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className="w-8 h-8 bg-teal-50 rounded-lg flex items-center justify-center mr-3">
+              <svg className="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
               </svg>
             </div>
@@ -123,8 +142,8 @@ const ConferencesPage = () => {
 
           {conf.end_date && (
             <div className="flex items-center text-sm text-gray-700">
-              <div className="w-8 h-8 bg-purple-50 rounded-lg flex items-center justify-center mr-3">
-                <svg className="w-4 h-4 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="w-8 h-8 bg-teal-50 rounded-lg flex items-center justify-center mr-3">
+                <svg className="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
               </div>
@@ -136,8 +155,8 @@ const ConferencesPage = () => {
           )}
 
           <div className="flex items-center text-sm text-gray-700">
-            <div className="w-8 h-8 bg-purple-50 rounded-lg flex items-center justify-center mr-3">
-              <svg className="w-4 h-4 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className="w-8 h-8 bg-teal-50 rounded-lg flex items-center justify-center mr-3">
+              <svg className="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
               </svg>
@@ -154,7 +173,7 @@ const ConferencesPage = () => {
             href={conf.website} 
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center w-full bg-linear-to-r from-orange-500 to-orange-700 hover:from-orange-800 hover:to-orange-800 text-white font-semibold text-sm py-3 px-4 rounded-xl transition-all duration-200 shadow-md hover:shadow-lg group/btn"
+            className="inline-flex items-center justify-center w-full bg-[#0a1633] hover:bg-[#16295c] text-white font-semibold text-sm py-3 px-4 rounded-xl transition-all duration-200 shadow-md hover:shadow-lg group/btn"
           >
             <span>View Conference Details</span>
             <svg className="w-4 h-4 ml-2 group-hover/btn:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -212,27 +231,28 @@ const ConferencesPage = () => {
   );
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-slate-50 via-purple-50 to-gray-100 py-16 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#f7f9fc] py-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-16">
           <div className="inline-block mb-4">
-            <span className="bg-linear-to-r from-orange-100 to-orange-300 text-orange-800 px-6 py-2 rounded-full text-sm font-bold border border-orange-200">
+            <span className="bg-teal-500/10 text-teal-700 px-6 py-2 rounded-full text-sm font-bold border border-teal-500/30">
       Academic Events Archive
     </span>
           </div>
-          <h1 className="text-2xl font-extrabold text-gray-900 mb-5 leading-tight">
-            <span className="bg-linear-to-r from-orange-500 via-orange-600 to-orange-700 bg-clip-text text-transparent">
-      Past Academic Conferences
-    </span>
+          <h1 className="text-2xl font-extrabold text-[#0a1633] mb-5 leading-tight">
+            Past Academic Conferences
           </h1>
           <p className="text-gray-600 text-xl max-w-3xl mx-auto leading-relaxed">
             Browse through our archive of academic conferences, workshops, and symposiums that have taken place. Explore historical events and their contributions to the academic community.
           </p>
+          <p className="text-gray-500 text-sm max-w-3xl mx-auto mt-4">
+            These are well-known external conferences listed as a directory — they are not hosted or organised by Journivo. Please check details on each conference&apos;s official website.
+          </p>
         </div>
 
         {/* Past Section Only */}
-        <Section title="Past Conferences" conferences={past} color="bg-gradient-to-b from-gray-400 to-gray-600" />
+        <Section title="Past Conferences" conferences={past} color="bg-[#0a1633]" />
 
         {/* Pagination Controls */}
         <div className="flex justify-center items-center gap-6 mt-20 text-center">
@@ -241,7 +261,7 @@ const ConferencesPage = () => {
             onClick={() => setPage(prev => prev - 1)}
             className={`flex items-center gap-2 px-8 py-4 rounded-xl font-bold shadow-lg transition-all duration-200 transform hover:scale-105 
               ${previous 
-                ? 'bg-linear-to-r from-purple-600 to-pink-600 text-white hover:from-purple-700 hover:to-pink-700 hover:shadow-xl' 
+                ? 'bg-[#0a1633] text-white hover:bg-[#16295c] hover:shadow-xl' 
                 : 'bg-gray-200 text-gray-400 cursor-not-allowed'}`}
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -259,7 +279,7 @@ const ConferencesPage = () => {
             onClick={() => setPage(prev => prev + 1)}
             className={`flex items-center gap-2 px-8 py-4 rounded-xl font-bold shadow-lg transition-all duration-200 transform hover:scale-105 
               ${next 
-                ? 'bg-linear-to-r from-purple-600 to-pink-600 text-white hover:from-purple-700 hover:to-pink-700 hover:shadow-xl' 
+                ? 'bg-[#0a1633] text-white hover:bg-[#16295c] hover:shadow-xl' 
                 : 'bg-gray-200 text-gray-400 cursor-not-allowed'}`}
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

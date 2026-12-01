@@ -21,7 +21,7 @@ export default function NotificationList() {
         const unreadResponse = await NotificationAPI.unread();
         setUnreadCount(unreadResponse.data.unread_count || 0);
       } catch (err) {
-        setError('Failed to load notifications.');
+        setError('We could not load your notifications. Please try again.');
         // console.error('Error fetching notifications:', err);
       } finally {
         setLoading(false);
@@ -35,9 +35,9 @@ export default function NotificationList() {
       await NotificationAPI.markRead(id);
       setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, is_read: true } : n)));
       setUnreadCount((prev) => Math.max(prev - 1, 0));
-      toast.success('Notification marked as read.');
+      toast.success('Done. Marked as read.');
     } catch (err) {
-      setError('Failed to mark notification as read.');
+      setError('That did not go through. Please try again.');
       // console.error('Error marking notification:', err);
     }
   };
@@ -47,9 +47,9 @@ export default function NotificationList() {
       await NotificationAPI.markAllRead();
       setNotifications((prev) => prev.map((n) => ({ ...n, is_read: true })));
       setUnreadCount(0);
-      toast.success('All notifications marked as read.');
+      toast.success('All caught up.');
     } catch (err) {
-      setError('Failed to mark all notifications as read.');
+      setError('That did not go through. Please try again.');
       // console.error('Error marking all notifications:', err);
     }
   };
@@ -68,16 +68,16 @@ export default function NotificationList() {
       <h2 className="text-2xl font-semibold mb-4">Notifications ({unreadCount} unread)</h2>
       {error && <p className="text-red-600 mb-4">{error}</p>}
       {loading ? (
-        <p className="text-gray-600">Loading...</p>
+        <p className="text-gray-600">Loading your notifications…</p>
       ) : notifications.length === 0 ? (
-        <p className="text-gray-600">No notifications found.</p>
+        <p className="text-gray-600">You are all caught up. Nothing new here.</p>
       ) : (
         <div className="space-y-4">
           <button
             onClick={handleMarkAllRead}
             className="bg-[#9C3B22] text-white px-4 py-2 rounded hover:bg-[#7C2D18]"
           >
-            Mark All as Read
+            Mark all as read
           </button>
           {notifications.map((notification) => (
             <div
@@ -101,7 +101,7 @@ export default function NotificationList() {
                   }}
                   className="mt-2 text-[#9C3B22] hover:underline"
                 >
-                  Mark as Read
+                  Mark as read
                 </button>
               )}
               {notification.related_publication && (
@@ -110,7 +110,7 @@ export default function NotificationList() {
                   className="text-[#9C3B22] hover:underline"
                   onClick={(e) => e.stopPropagation()}
                 >
-                  View Publication
+                  See the publication
                 </a>
               )}
             </div>

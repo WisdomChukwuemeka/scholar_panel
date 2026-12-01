@@ -18,7 +18,7 @@ export default function PaymentHistory() {
         setPayments(response.data.results);
         console.log(response.data.results);
       } catch (err) {
-        setError("Failed to load payment history.");
+        setError("We could not load your payment history. Please try again.");
       } finally {
         setLoading(false);
       }
@@ -44,12 +44,12 @@ export default function PaymentHistory() {
 
   return (
     <div className="max-w-4xl mx-auto p-6 bg-white rounded-lg shadow-md">
-      <h2 className="text-2xl font-semibold mb-4">Payment History</h2>
+      <h2 className="text-2xl font-semibold mb-4">Your payments</h2>
       {error && <p className="text-red-600 mb-4">{error}</p>}
       {loading ? (
-        <p>Loading...</p>
+        <p>Loading your payments…</p>
       ) : payments.length === 0 ? (
-        <p>No payments found.</p>
+        <p>No payments yet. Your payments will show up here.</p>
       ) : (
         <table className="w-full border-collapse border border-blue-300 text-sm">
           <thead className="bg-blue-100">

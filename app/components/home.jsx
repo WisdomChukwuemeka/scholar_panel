@@ -48,21 +48,37 @@ export default function HomePage() {
 
   return (
     <>
-      {/* Hero — warm paper, ink headline, rust accent. The headline is
-          plain, fully-visible text (no entrance fade), so it is readable
-          the moment the page loads, on phone and on desktop. */}
-      <section id="hero" data-tour="hero" className="relative overflow-hidden bg-[#FAF8F3]">
-        <div className="wrap grid items-center gap-10 py-12 md:py-16 lg:grid-cols-2 lg:gap-14 lg:py-20">
-          <div>
-            <span className="eyebrow">
+      {/* Hero — full-bleed dimmed background image, fitted to the whole
+          hero (object-cover, never stretched). The photo is
+          /hero/hero-researchers.jpg, dimmed with a dark ink overlay so
+          the white headline and buttons sit clearly on top of it.
+          Headline renders immediately with no fade-in. */}
+      <section id="hero" data-tour="hero" className="relative overflow-hidden bg-[#143527] text-white">
+        <div className="absolute inset-0">
+          <Image
+            src="/hero/hero-researchers.jpg"
+            alt="Diverse researchers collaborating in a bright modern library"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          {/* Dim the photo so the text shows clearly on top of it. */}
+          <div className="absolute inset-0 bg-[#1C1A16]/65" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#1C1A16]/85 via-[#1C1A16]/55 to-[#1C1A16]/30" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#1C1A16]/70 via-transparent to-[#1C1A16]/30" />
+        </div>
+        <div className="wrap relative py-16 md:py-24">
+          <div className="max-w-3xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#F0EAE0] backdrop-blur">
               Open Access &bull; Peer-Reviewed &bull; Global
             </span>
-            <h1 className="h-display mt-6 text-[#1C1A16]">
+            <h1 className="h-display mt-6 text-white">
               Publications, reimagined
               <br />
-              for the <span className="text-[#9C3B22]">future of research</span>.
+              for the <span className="text-[#E9C893]">future of research</span>.
             </h1>
-            <p className="lead mt-5 max-w-xl text-[#5B5344]">
+            <p className="lead mt-5 max-w-xl text-white/85">
               Journivo is where professors and scholars publish their work —
               journals, articles and books, reviewed with care and shared
               openly with the world, from the comfort of home.
@@ -74,36 +90,23 @@ export default function HomePage() {
                 </span>
               </Link>
               <Link href="/publications/list" id="tour-publications">
-                <span className="btn btn-outline px-6 py-3 text-base">
+                <span className="btn btn-ghost-light px-6 py-3 text-base">
                   View All Publications
                 </span>
               </Link>
             </div>
-            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium text-[#5B5344]">
-              <span className="flex items-center gap-2"><i className="bi bi-patch-check text-[#9C3B22]" /> Rigorous peer review</span>
-              <span className="flex items-center gap-2"><i className="bi bi-globe text-[#9C3B22]" /> Open to the world</span>
-              <span className="flex items-center gap-2"><i className="bi bi-lightning-charge text-[#9C3B22]" /> Prompt publishing</span>
+            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium text-white/85">
+              <span className="flex items-center gap-2"><i className="bi bi-patch-check text-[#E9C893]" /> Rigorous peer review</span>
+              <span className="flex items-center gap-2"><i className="bi bi-globe text-[#E9C893]" /> Open to the world</span>
+              <span className="flex items-center gap-2"><i className="bi bi-lightning-charge text-[#E9C893]" /> Prompt publishing</span>
             </div>
-          </div>
-          <div className="relative">
-            <div className="overflow-hidden rounded-3xl border border-[#E3DACB] shadow-lg shadow-[#1C1A16]/10">
-              <Image
-                src="/hero/hero-researchers.jpg"
-                alt="Diverse researchers collaborating in a bright modern library"
-                width={1200}
-                height={800}
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="aspect-[3/2] w-full object-cover object-center"
-              />
-            </div>
-            <div className="card mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 px-5 py-4">
-              <p className="text-sm leading-relaxed text-[#5B5344]">
-                <span className="font-semibold text-[#1C1A16]">For authors, reviewers and editors</span>
+            <div className="mt-8 flex max-w-2xl flex-wrap items-center gap-x-6 gap-y-2 rounded-2xl border border-white/15 bg-white/10 px-5 py-4 backdrop-blur">
+              <p className="text-sm leading-relaxed text-white/85">
+                <span className="font-semibold text-white">For authors, reviewers and editors</span>
                 {" — "}a clear path from manuscript to publication, with
                 guidelines for every role.
               </p>
-              <Link href="/guidelines/author" className="whitespace-nowrap text-sm font-bold uppercase tracking-[0.12em] text-[#9C3B22] underline underline-offset-4 hover:text-[#7C2D18]">
+              <Link href="/guidelines/author" className="whitespace-nowrap text-sm font-bold uppercase tracking-[0.12em] text-[#E9C893] underline underline-offset-4 hover:text-white">
                 Author guidelines
               </Link>
             </div>
@@ -111,7 +114,7 @@ export default function HomePage() {
         </div>
 
         {/* Intro line — the journal's promise, in one clear sentence. */}
-        <div className="wrap pb-12 md:pb-16">
+        <div className="wrap relative pb-12 md:pb-16">
           <div className="card flex flex-wrap items-center justify-between gap-6 px-6 py-8 md:px-10">
             <p className="max-w-3xl font-display text-2xl font-semibold leading-snug text-[#1C1A16] md:text-4xl">
               Research, reviewed with care — and shared with the world.

@@ -25,7 +25,7 @@ export default function CopyrightAndLicensingPage() {
 
       <Section id="licence" title="2. The licence we use">
         <p>Journivo publishes under a Creative Commons licence, typically CC BY 4.0, unless otherwise stated on the article. Under CC BY 4.0, anyone may share and adapt the work, including for commercial purposes, provided they give appropriate credit to the authors, link to the licence, and say whether changes were made.</p>
-        <p>The licence is shown on the article page. If a different licence applies to a particular article — for example, where a funder or a third party rights holder requires it — that licence is stated on the article instead.</p>
+        <p>The licence is shown on the article page. If a different licence applies to a particular article, for example where a funder or a third party rights holder requires it, that licence is stated on the article instead.</p>
       </Section>
 
       <Section id="authors" title="3. What authors may do">
@@ -46,11 +46,11 @@ export default function CopyrightAndLicensingPage() {
           <li>Say if the work has been changed.</li>
           <li>Do not suggest that the authors endorse your use of the work.</li>
         </ul>
-        <p>Educational reuse — in courses, workshops and teaching materials — and research reuse, including citation and meta analysis, are both allowed under the licence.</p>
+        <p>Educational reuse, in courses, workshops and teaching materials, and research reuse, including citation and meta analysis, are both allowed under the licence.</p>
       </Section>
 
       <Section id="third party" title="5. Third party material">
-        <p>If your manuscript includes a figure, table, photograph, long quotation or other material that someone else owns, you must get written permission from the rights holder before publication, and include a credit line with the material. This applies even when the material is freely available online — availability is not the same as permission.</p>
+        <p>If your manuscript includes a figure, table, photograph, long quotation or other material that someone else owns, you must get written permission from the rights holder before publication, and include a credit line with the material. This applies even when the material is freely available online. Availability is not the same as permission.</p>
         <p>Keep copies of all permissions and send them to the editorial office with the final manuscript files. If permission cannot be obtained, remove the material or replace it with your own original version.</p>
       </Section>
 

@@ -10,21 +10,21 @@ export default function DecisionLetterTemplatesPage() {
       ];
 
   const related = [
-        { href: "/guidelines/editors", label: "Editorial Guidelines — the full guide" },
+        { href: "/guidelines/editors", label: "Full Editorial Guidelines" },
         { href: "/resources/editorial-policies", label: "Editorial Policies" },
         { href: "/resources/editorial-best-practices", label: "Best Practices for Editors" },
         { href: "/resources/reviewer-guidelines", label: "Reviewer Guidelines (overview)" },
       ];
 
   return (
-    <ResourcePage eyebrow="For Editors" title="Decision Letter Templates" intro="Outlines and example wording for the four decision letters Journivo editors send. Adapt the wording to the manuscript and the reviewers' reports — a decision letter should always sound as if it was written for this paper, not copied from a template." toc={toc} related={related}>
+    <ResourcePage eyebrow="For Editors" title="Decision Letter Templates" intro="Outlines and example wording for the four decision letters Journivo editors send. Adapt the wording to the manuscript and the reviewers' reports. A decision letter should always sound as if it was written for this paper, not copied from a template." toc={toc} related={related}>
       <Section id="every-letter" title="1. What every decision letter must contain">
         <ul className="list-disc space-y-2 pl-5">
-          <li><strong>The decision</strong> — stated clearly in the first paragraph, so the author does not have to search for it.</li>
-          <li><strong>The reasons</strong> — a short summary of why the decision was made, in the editor's own words.</li>
-          <li><strong>The reviewers' comments</strong> — attached in full, or summarised fairly where a comment needs editing for tone.</li>
-          <li><strong>What happens next</strong> — what the author should do, and by when, for each type of decision.</li>
-          <li><strong>A respectful tone</strong> — even a rejection should leave the author able to improve the work and submit elsewhere.</li>
+          <li><strong>The decision</strong>: stated clearly in the first paragraph, so the author does not have to search for it.</li>
+          <li><strong>The reasons</strong>: a short summary of why the decision was made, in the editor's own words.</li>
+          <li><strong>The reviewers' comments</strong>: attached in full, or summarised fairly where a comment needs editing for tone.</li>
+          <li><strong>What happens next</strong>: what the author should do, and by when, for each type of decision.</li>
+          <li><strong>A respectful tone</strong>: even a rejection should leave the author able to improve the work and submit elsewhere.</li>
         </ul>
         <p>Never copy reviewer comments into a letter without reading them first. Remove personal remarks and summarise anything that is rude or unprofessional.</p>
       </Section>
@@ -40,20 +40,20 @@ export default function DecisionLetterTemplatesPage() {
       </Section>
 
       <Section id="minor" title="3. Minor revision">
-        <p>Use when the work is sound but needs small, clearly defined changes — a clarification, an extra reference, a corrected figure, a tightened conclusion.</p>
+        <p>Use when the work is sound but needs small, clearly defined changes: a clarification, an extra reference, a corrected figure, a tightened conclusion.</p>
         <p><em>Example wording:</em> “The reviewers and I found your manuscript a valuable contribution, and we would like to invite you to revise it. The changes requested are listed below. Please return the revised manuscript, together with a point by point response to each comment, by [date].”</p>
         <ul className="list-disc space-y-2 pl-5">
           <li>Separate the changes that are required from those that are suggestions.</li>
           <li>Give a realistic deadline for the revision.</li>
-          <li>Say whether the revised manuscript will be reviewed again — for minor revisions, usually not.</li>
+          <li>Say whether the revised manuscript will be reviewed again. For minor revisions, usually not.</li>
         </ul>
       </Section>
 
       <Section id="major" title="4. Major revision">
-        <p>Use when the work has promise but needs substantial changes — reanalysis, a restructured argument, additional evidence, or a clearer account of the methods.</p>
+        <p>Use when the work has promise but needs substantial changes: reanalysis, a restructured argument, additional evidence, or a clearer account of the methods.</p>
         <p><em>Example wording:</em> “The reviewers and I agree that your manuscript addresses an important question, but that substantial revision is needed before it can be considered for publication. The main issues are listed below. Please return a revised manuscript with a point by point response to each comment by [date]. The revised manuscript will be sent for further review.”</p>
         <ul className="list-disc space-y-2 pl-5">
-          <li>Name the main issues plainly — the author should know exactly what has to change.</li>
+          <li>Name the main issues plainly. The author should know exactly what has to change.</li>
           <li>Give a longer deadline than for a minor revision.</li>
           <li>Say clearly that the revised manuscript will be reviewed again, and that revision does not guarantee acceptance.</li>
         </ul>
@@ -63,7 +63,7 @@ export default function DecisionLetterTemplatesPage() {
         <p>Use when the manuscript has a fundamental problem that revision cannot fix, or when it does not fit the journal. A rejection should be honest, specific and kind.</p>
         <p><em>Example wording:</em> “Thank you for submitting your manuscript to Journivo. After careful consideration of the reviewers' reports, I regret that we are unable to publish it. The main reasons are listed below. I hope the reviewers' comments are useful as you develop the work further, and I wish you well in finding a suitable home for it.”</p>
         <ul className="list-disc space-y-2 pl-5">
-          <li>Give the real reasons — a vague rejection helps no one.</li>
+          <li>Give the real reasons. A vague rejection helps no one.</li>
           <li>Keep the tone respectful. The author has spent months on this work.</li>
           <li>Do not invite resubmission of the same manuscript unless you genuinely mean it. If a different version of the work might fit in future, say so plainly.</li>
         </ul>

@@ -10,7 +10,7 @@ export default function EditorialPoliciesPage() {
       ];
 
   const related = [
-        { href: "/guidelines/editors", label: "Editorial Guidelines — the full guide" },
+        { href: "/guidelines/editors", label: "Full Editorial Guidelines" },
         { href: "/resources/editorial-best-practices", label: "Best Practices for Editors" },
         { href: "/resources/editorial-ethical-standards", label: "Ethical Standards for Editors" },
         { href: "/resources/decision-letter-templates", label: "Decision Letter Templates" },
@@ -18,9 +18,9 @@ export default function EditorialPoliciesPage() {
       ];
 
   return (
-    <ResourcePage eyebrow="For Editors" title="Editorial Policies" intro="How editorial decisions are made at Journivo — from the first screening of a manuscript to the final decision letter. This page summarises the process; the full Editorial Guidelines set out the standards every editor is expected to meet." toc={toc} related={related}>
+    <ResourcePage eyebrow="For Editors" title="Editorial Policies" intro="How editorial decisions are made at Journivo, from the first screening of a manuscript to the final decision letter. This page summarises the process; the full Editorial Guidelines set out the standards every editor is expected to meet." toc={toc} related={related}>
       <Section id="role" title="1. The role of editors">
-        <p>Editors are responsible for the integrity, fairness and quality of everything Journivo publishes. They decide which manuscripts go to review, choose reviewers, weigh the reviewers' reports, and make the final decision. Every decision must be based on scholarly merit and relevance to the journal's mission — never on the author's identity, institution or personal connection to the editor.</p>
+        <p>Editors are responsible for the integrity, fairness and quality of everything Journivo publishes. They decide which manuscripts go to review, choose reviewers, weigh the reviewers' reports, and make the final decision. Every decision must be based on scholarly merit and relevance to the journal's mission, never on the author's identity, institution or personal connection to the editor.</p>
       </Section>
 
       <Section id="process" title="2. The decision process">
@@ -36,10 +36,10 @@ export default function EditorialPoliciesPage() {
 
       <Section id="decisions" title="3. Types of decision">
         <ul className="list-disc space-y-2 pl-5">
-          <li><strong>Accept</strong> — the manuscript is ready for publication, with at most trivial corrections.</li>
-          <li><strong>Minor revision</strong> — small, clearly defined changes are needed before acceptance.</li>
-          <li><strong>Major revision</strong> — substantial changes are needed, and the revised manuscript will be reviewed again.</li>
-          <li><strong>Reject</strong> — the manuscript should not be published in Journivo.</li>
+          <li><strong>Accept</strong>: the manuscript is ready for publication, with at most trivial corrections.</li>
+          <li><strong>Minor revision</strong>: small, clearly defined changes are needed before acceptance.</li>
+          <li><strong>Major revision</strong>: substantial changes are needed, and the revised manuscript will be reviewed again.</li>
+          <li><strong>Reject</strong>: the manuscript should not be published in Journivo.</li>
         </ul>
         <p>When reviewers disagree, the editor may invite an additional reviewer, or make a decision based on the balance of the reports and their own reading of the manuscript. The editor's judgement, explained clearly in the decision letter, is final unless an appeal is upheld.</p>
       </Section>

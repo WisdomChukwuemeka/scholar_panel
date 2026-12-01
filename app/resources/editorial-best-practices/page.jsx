@@ -11,17 +11,17 @@ export default function EditorialBestPracticesPage() {
       ];
 
   const related = [
-        { href: "/guidelines/editors", label: "Editorial Guidelines — the full guide" },
+        { href: "/guidelines/editors", label: "Full Editorial Guidelines" },
         { href: "/resources/editorial-policies", label: "Editorial Policies" },
         { href: "/resources/editorial-ethical-standards", label: "Ethical Standards for Editors" },
         { href: "/resources/decision-letter-templates", label: "Decision Letter Templates" },
       ];
 
   return (
-    <ResourcePage eyebrow="For Editors" title="Best Practices for Editors" intro="Practical guidance for Journivo editors on running a smooth, fair and timely editorial process — from choosing reviewers to writing decision letters that authors can act on." toc={toc} related={related}>
+    <ResourcePage eyebrow="For Editors" title="Best Practices for Editors" intro="Practical guidance for Journivo editors on running a smooth, fair and timely editorial process, from choosing reviewers to writing decision letters that authors can act on." toc={toc} related={related}>
       <Section id="reviewers" title="1. Choosing and managing reviewers">
         <ul className="list-disc space-y-2 pl-5">
-          <li>Invite reviewers whose expertise matches the manuscript's topic and methods — not simply the most available names.</li>
+          <li>Invite reviewers whose expertise matches the manuscript's topic and methods, not simply the most available names.</li>
           <li>Invite more reviewers than you need, since some will decline or be too busy.</li>
           <li>Check for conflicts of interest before inviting, and respect a reviewer's decision to decline.</li>
           <li>Give reviewers clear instructions, a deadline, and the evaluation criteria they should use.</li>
@@ -31,7 +31,7 @@ export default function EditorialBestPracticesPage() {
 
       <Section id="timelines" title="2. Keeping to timelines">
         <ul className="list-disc space-y-2 pl-5">
-          <li>Set a clear deadline when you invite a reviewer — normally 2 to 4 weeks.</li>
+          <li>Set a clear deadline when you invite a reviewer, normally 2 to 4 weeks.</li>
           <li>Send a polite reminder a few days before the deadline, and follow up promptly if it passes.</li>
           <li>If a reviewer withdraws late, invite a replacement at once rather than waiting.</li>
           <li>Keep authors informed if a delay is unavoidable. Silence is the most common source of author frustration.</li>
@@ -43,7 +43,7 @@ export default function EditorialBestPracticesPage() {
           <li>Write decision letters in plain, respectful language. State the decision first, then the reasons.</li>
           <li>Separate what must be changed from what is a suggestion. Authors should be able to tell which comments are conditions of acceptance.</li>
           <li>Do not copy reviewer comments into a decision letter without reading them first. Remove any comment that is rude, personal or unprofessional, and summarise it fairly instead.</li>
-          <li>When you ask for a revision, give a realistic deadline and say what the revised manuscript should include — including a point by point response to the reviewers.</li>
+          <li>When you ask for a revision, give a realistic deadline and say what the revised manuscript should include, including a point by point response to the reviewers.</li>
         </ul>
       </Section>
 

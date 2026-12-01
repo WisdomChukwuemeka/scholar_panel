@@ -1,4 +1,4 @@
-// JSX ONLY — No TypeScript
+// JSX ONLY, no TypeScript
 "use client"
 import React from "react";
 
@@ -137,7 +137,7 @@ export default function PlagiarismAndEthicsPolicyPage() {
           </p>
 
           <p>
-            Generally, similarity above <strong>15–20%</strong> or any large
+            Generally, similarity above <strong>15 to 20 percent</strong> or any large
             single source match triggers manual investigation.
           </p>
         </Section>

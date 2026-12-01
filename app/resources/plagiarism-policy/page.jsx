@@ -11,7 +11,7 @@ export default function PlagiarismPolicyPage() {
       ];
 
   const related = [
-        { href: "/resources/plagiarism-and-ethics", label: "Plagiarism and Ethics Policy — the full policy" },
+        { href: "/resources/plagiarism-and-ethics", label: "Full Plagiarism and Ethics Policy" },
         { href: "/resources/retraction-policy", label: "Retraction Policy" },
         { href: "/resources/ethics-in-peer-review", label: "Ethics in Peer Review" },
         { href: "/resources/submission-guidelines", label: "Submission Guidelines" },
@@ -22,25 +22,25 @@ export default function PlagiarismPolicyPage() {
       <Section id="what" title="1. What counts as plagiarism">
         <p>Plagiarism is using another person's ideas, words, data or images without proper attribution. It includes:</p>
         <ul className="list-disc space-y-2 pl-5">
-          <li><strong>Copying text</strong> — reproducing another author's words without quotation marks and a citation.</li>
-          <li><strong>Unattributed paraphrase</strong> — rewriting another author's ideas in your own words without citing the source.</li>
-          <li><strong>Using data or images</strong> — presenting another person's data, figures or photographs as your own.</li>
-          <li><strong>Fabrication and falsification</strong> — inventing data or results, or manipulating data or images so they misrepresent the findings.</li>
+          <li><strong>Copying text</strong>: reproducing another author's words without quotation marks and a citation.</li>
+          <li><strong>Unattributed paraphrase</strong>: rewriting another author's ideas in your own words without citing the source.</li>
+          <li><strong>Using data or images</strong>: presenting another person's data, figures or photographs as your own.</li>
+          <li><strong>Fabrication and falsification</strong>: inventing data or results, or manipulating data or images so they misrepresent the findings.</li>
         </ul>
         <p>All authors are responsible for the originality of the work they submit, including any part written by a coauthor.</p>
       </Section>
 
       <Section id="screening" title="2. Similarity screening">
-        <p>Every manuscript submitted to Journivo is checked with similarity detection software. Editors read the similarity report in context — a high match does not automatically mean plagiarism, and a low match does not guarantee originality.</p>
+        <p>Every manuscript submitted to Journivo is checked with similarity detection software. Editors read the similarity report in context. A high match does not automatically mean plagiarism, and a low match does not guarantee originality.</p>
         <p>As a guide, an overall similarity above 15 to 20 percent, or a large match with a single source, triggers a closer manual investigation by the handling editor.</p>
       </Section>
 
       <Section id="self" title="3. Self plagiarism and duplicate submission">
         <ul className="list-disc space-y-2 pl-5">
-          <li><strong>Text recycling</strong> — reusing your own previously published words without disclosure is not acceptable. Disclose any reuse, and cite the original publication.</li>
-          <li><strong>Conference papers</strong> — a conference paper expanded into a journal article must cite the original conference paper.</li>
-          <li><strong>Preprints</strong> — posting a preprint is allowed, but the preprint must be cited in the submission.</li>
-          <li><strong>Duplicate submission</strong> — a manuscript must not be submitted to more than one journal at the same time.</li>
+          <li><strong>Text recycling</strong>: reusing your own previously published words without disclosure is not acceptable. Disclose any reuse, and cite the original publication.</li>
+          <li><strong>Conference papers</strong>: a conference paper expanded into a journal article must cite the original conference paper.</li>
+          <li><strong>Preprints</strong>: posting a preprint is allowed, but the preprint must be cited in the submission.</li>
+          <li><strong>Duplicate submission</strong>: a manuscript must not be submitted to more than one journal at the same time.</li>
         </ul>
       </Section>
 
@@ -64,7 +64,7 @@ export default function PlagiarismPolicyPage() {
           <li>Cite the source even when you paraphrase an idea in your own words.</li>
           <li>Keep careful notes of where every idea, quotation and figure came from while you write.</li>
           <li>Get permission before reusing a figure or table from another publication.</li>
-          <li>If you are unsure whether something needs a citation, cite it — it is always the safer choice.</li>
+          <li>If you are unsure whether something needs a citation, cite it. It is always the safer choice.</li>
         </ul>
       </Section>
     </ResourcePage>

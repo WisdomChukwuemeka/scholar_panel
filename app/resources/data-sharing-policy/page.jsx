@@ -26,16 +26,16 @@ export default function DataSharingPolicyPage() {
 
       <Section id="what" title="2. What to share">
         <ul className="list-disc space-y-2 pl-5">
-          <li><strong>The data behind the results</strong> — the datasets used for the analyses reported in the article, in a usable format, with enough documentation for another researcher to understand them.</li>
-          <li><strong>Code and analysis scripts</strong> — where the analysis depends on code, share the code that produced the reported results.</li>
-          <li><strong>Materials</strong> — questionnaires, interview guides, experimental protocols and similar materials that another researcher would need to repeat the study.</li>
+          <li><strong>The data behind the results</strong>: the datasets used for the analyses reported in the article, in a usable format, with enough documentation for another researcher to understand them.</li>
+          <li><strong>Code and analysis scripts</strong>: where the analysis depends on code, share the code that produced the reported results.</li>
+          <li><strong>Materials</strong>: questionnaires, interview guides, experimental protocols and similar materials that another researcher would need to repeat the study.</li>
         </ul>
-        <p>Share the data in its final, cleaned form — the form used for the analysis — not raw files that only the original researcher can interpret.</p>
+        <p>Share the data in its final, cleaned form, the form used for the analysis, not raw files that only the original researcher can interpret.</p>
       </Section>
 
       <Section id="where" title="3. Where to share it">
         <ul className="list-disc space-y-2 pl-5">
-          <li>Use a recognised public repository where one exists for your field or data type — for example, a subject repository, an institutional repository, or a general repository such as Zenodo.</li>
+          <li>Use a recognised public repository where one exists for your field or data type, for example a subject repository, an institutional repository, or a general repository such as Zenodo.</li>
           <li>Choose a repository that gives the dataset a permanent identifier, such as a DOI, so it can be cited.</li>
           <li>Do not share data only as a supplementary file attached to the article. Repositories preserve data properly and make it findable.</li>
           <li>Cite the dataset in your reference list, with its DOI, so that the data itself receives credit.</li>
@@ -53,7 +53,7 @@ export default function DataSharingPolicyPage() {
 
       <Section id="privacy" title="5. Privacy and sensitive data">
         <p>Data about people must be anonymised before sharing, so that no individual can be identified. Remove names, addresses, dates of birth and any other identifying details, and check that combinations of variables cannot identify someone indirectly.</p>
-        <p>Where data cannot be anonymised — for example, interview recordings, or data about a small or vulnerable group — do not share it openly. Explain the restriction in the data availability statement, and say how qualified researchers can request access under appropriate safeguards.</p>
+        <p>Where data cannot be anonymised, for example interview recordings, or data about a small or vulnerable group, do not share it openly. Explain the restriction in the data availability statement, and say how qualified researchers can request access under appropriate safeguards.</p>
         <p>Always follow the consent given by participants, and the requirements of the ethics approval for the study. Consent to take part in research is not the same as consent to share identifiable data.</p>
       </Section>
 

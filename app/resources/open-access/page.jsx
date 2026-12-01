@@ -1,4 +1,4 @@
-// JSX ONLY — No TypeScript
+// JSX ONLY, no TypeScript
 "use client"
 import React from "react";
 
@@ -151,7 +151,7 @@ export default function OpenAccessPolicyPage() {
 
         <Section id="ethics" title="7) Ethics & Transparency">
           <ul className="space-y-3 pl-6 list-disc">
-            <li>Open Access does not compromise peer-review quality.</li>
+            <li>Open Access does not compromise peer review quality.</li>
             <li>Editorial decisions remain independent of publication fees.</li>
             <li>All conflicts of interest must be declared.</li>
             <li>Ethical compliance is required for all submissions.</li>

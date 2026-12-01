@@ -13,14 +13,14 @@ export default function ReviewChecklistPage() {
       ];
 
   const related = [
-        { href: "/guidelines/reviewers", label: "Reviewer Guidelines — the full guide" },
+        { href: "/guidelines/reviewers", label: "Full Reviewer Guidelines" },
         { href: "/resources/reviewer-guidelines", label: "Reviewer Guidelines (overview)" },
         { href: "/resources/evaluation-form", label: "Evaluation Form" },
         { href: "/resources/ethics-in-peer-review", label: "Ethics in Peer Review" },
       ];
 
   return (
-    <ResourcePage eyebrow="For Reviewers" title="Review Checklist" intro="A working checklist for reviewers. Go through it while you read the manuscript, and use your notes to build your report. Tick each item off as you check it — anything you cannot tick is something to raise with the editor or the authors." toc={toc} related={related}>
+    <ResourcePage eyebrow="For Reviewers" title="Review Checklist" intro="A working checklist for reviewers. Go through it while you read the manuscript, and use your notes to build your report. Tick each item off as you check it. Anything you cannot tick is something to raise with the editor or the authors." toc={toc} related={related}>
       <Section id="before" title="1. Before you start">
         <ul className="list-disc space-y-2 pl-5">
           <li>You have the expertise to judge this manuscript.</li>
@@ -33,7 +33,7 @@ export default function ReviewChecklistPage() {
       <Section id="originality" title="2. Originality and significance">
         <ul className="list-disc space-y-2 pl-5">
           <li>The research question is clear and worth asking.</li>
-          <li>The work adds something new — a finding, a method, a synthesis or a perspective.</li>
+          <li>The work adds something new: a finding, a method, a synthesis or a perspective.</li>
           <li>The contribution is stated clearly and honestly, without overstating what was found.</li>
           <li>The work fits the scope of Journivo.</li>
         </ul>
@@ -52,7 +52,7 @@ export default function ReviewChecklistPage() {
       <Section id="results" title="4. Results and analysis">
         <ul className="list-disc space-y-2 pl-5">
           <li>The analysis is appropriate for the data and the question.</li>
-          <li>Results are reported completely and accurately — including results that do not support the authors' expectations.</li>
+          <li>Results are reported completely and accurately, including results that do not support the authors' expectations.</li>
           <li>Figures and tables are clear, correctly labelled and consistent with the text.</li>
           <li>Statistics are reported correctly, with the information a reader needs to judge them.</li>
           <li>The conclusions follow from the results and do not go beyond what the evidence supports.</li>
@@ -89,10 +89,10 @@ export default function ReviewChecklistPage() {
       <Section id="recommendation" title="8. Your recommendation">
         <p>Choose one recommendation and give a short reason for it in your report:</p>
         <ul className="list-disc space-y-2 pl-5">
-          <li><strong>Accept</strong> — the manuscript is ready to publish, with at most trivial corrections.</li>
-          <li><strong>Minor revision</strong> — the work is sound, but needs small, clearly defined changes.</li>
-          <li><strong>Major revision</strong> — the work has promise, but needs substantial changes and a second review.</li>
-          <li><strong>Reject</strong> — the work has a fundamental problem that revision cannot fix, or it does not fit the journal.</li>
+          <li><strong>Accept</strong>: the manuscript is ready to publish, with at most trivial corrections.</li>
+          <li><strong>Minor revision</strong>: the work is sound, but needs small, clearly defined changes.</li>
+          <li><strong>Major revision</strong>: the work has promise, but needs substantial changes and a second review.</li>
+          <li><strong>Reject</strong>: the work has a fundamental problem that revision cannot fix, or it does not fit the journal.</li>
         </ul>
         <p>If you are unsure between two recommendations, say so in your confidential comments to the editor and explain what would settle it.</p>
       </Section>

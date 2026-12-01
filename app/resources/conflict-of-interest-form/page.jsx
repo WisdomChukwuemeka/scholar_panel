@@ -18,15 +18,15 @@ export default function ConflictOfInterestFormPage() {
       ];
 
   return (
-    <ResourcePage eyebrow="Tools and Templates" title="Conflict of Interest Form" intro="What counts as a conflict of interest, who must declare one, and how to make the declaration. A declared conflict is not a problem — an undisclosed one is." toc={toc} related={related}>
+    <ResourcePage eyebrow="Tools and Templates" title="Conflict of Interest Form" intro="What counts as a conflict of interest, who must declare one, and how to make the declaration. A declared conflict is not a problem. An undisclosed one is." toc={toc} related={related}>
       <Section id="what" title="1. What is a conflict of interest">
-        <p>A conflict of interest is any financial, personal or professional relationship that could be seen to influence — or to have influenced — the work, its evaluation, or its publication. It does not mean wrongdoing. It means the relationship exists and should be known, so that readers and editors can judge the work with full information.</p>
+        <p>A conflict of interest is any financial, personal or professional relationship that could be seen to influence, or to have influenced, the work, its evaluation, or its publication. It does not mean wrongdoing. It means the relationship exists and should be known, so that readers and editors can judge the work with full information.</p>
         <p>Conflicts include:</p>
         <ul className="list-disc space-y-2 pl-5">
-          <li><strong>Financial</strong> — funding from a company with an interest in the results; shares, patents or paid consultancy connected to the work; employment by an organisation that stands to gain from the findings.</li>
-          <li><strong>Personal</strong> — a close relationship with a coauthor, reviewer or editor; family ties to anyone involved in the work.</li>
-          <li><strong>Professional</strong> — a recent collaboration with, or supervision of, another author; a direct rivalry with another research group working on the same question; holding a role in an organisation connected to the research.</li>
-          <li><strong>Institutional</strong> — your institution, or an organisation you advise, has a financial or reputational interest in the outcome.</li>
+          <li><strong>Financial</strong>: funding from a company with an interest in the results; shares, patents or paid consultancy connected to the work; employment by an organisation that stands to gain from the findings.</li>
+          <li><strong>Personal</strong>: a close relationship with a coauthor, reviewer or editor; family ties to anyone involved in the work.</li>
+          <li><strong>Professional</strong>: a recent collaboration with, or supervision of, another author; a direct rivalry with another research group working on the same question; holding a role in an organisation connected to the research.</li>
+          <li><strong>Institutional</strong>: your institution, or an organisation you advise, has a financial or reputational interest in the outcome.</li>
         </ul>
       </Section>
 
@@ -36,9 +36,9 @@ export default function ConflictOfInterestFormPage() {
 
       <Section id="when" title="3. When to declare">
         <ul className="list-disc space-y-2 pl-5">
-          <li><strong>At submission</strong> — include a conflict of interest statement with the manuscript.</li>
-          <li><strong>During review</strong> — if a new conflict arises while the manuscript is under review, tell the editorial office at once.</li>
-          <li><strong>After publication</strong> — if a conflict comes to light after publication, contact the editorial office so a correction can be published.</li>
+          <li><strong>At submission</strong>: include a conflict of interest statement with the manuscript.</li>
+          <li><strong>During review</strong>: if a new conflict arises while the manuscript is under review, tell the editorial office at once.</li>
+          <li><strong>After publication</strong>: if a conflict comes to light after publication, contact the editorial office so a correction can be published.</li>
         </ul>
       </Section>
 
@@ -49,7 +49,7 @@ export default function ConflictOfInterestFormPage() {
           <li>“Author A received funding from [organisation] for this study. Author B holds shares in [company]. The funders had no role in the design, analysis or writing of the study.”</li>
           <li>“Author C is a paid consultant for [organisation]. The remaining authors declare no conflicts of interest.”</li>
         </ul>
-        <p>Be specific: name the organisation, the type of relationship, and the person it applies to. A vague statement such as “there may be conflicts” is not enough. If you are unsure whether something counts, declare it and let the editor decide — declaring a possible conflict is never held against an author.</p>
+        <p>Be specific: name the organisation, the type of relationship, and the person it applies to. A vague statement such as “there may be conflicts” is not enough. If you are unsure whether something counts, declare it and let the editor decide. Declaring a possible conflict is never held against an author.</p>
       </Section>
 
       <Section id="reviewers-editors" title="5. Reviewers and editors">
@@ -57,7 +57,7 @@ export default function ConflictOfInterestFormPage() {
       </Section>
 
       <Section id="undisclosed" title="6. If a conflict is not disclosed">
-        <p>An undisclosed conflict discovered before publication may lead to rejection of the manuscript. If discovered after publication, it may lead to a correction, or to retraction where the conflict is serious enough to undermine trust in the findings. Authors who are unsure should ask the editorial office — asking first is always the safer choice.</p>
+        <p>An undisclosed conflict discovered before publication may lead to rejection of the manuscript. If discovered after publication, it may lead to a correction, or to retraction where the conflict is serious enough to undermine trust in the findings. Authors who are unsure should ask the editorial office. Asking first is always the safer choice.</p>
       </Section>
     </ResourcePage>
   );

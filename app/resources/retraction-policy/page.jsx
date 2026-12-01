@@ -20,9 +20,9 @@ export default function RetractionPolicyPage() {
     <ResourcePage eyebrow="Open Access and Policies" title="Retraction Policy" intro="When Journivo corrects or retracts a published article, how the decision is made, and what readers see. The scholarly record must be reliable, and correcting it openly is part of keeping it that way." toc={toc} related={related}>
       <Section id="difference" title="1. Correction, retraction or expression of concern">
         <ul className="list-disc space-y-2 pl-5">
-          <li><strong>Correction</strong> — for an honest error that does not change the findings: a wrong figure label, a misspelled name, a missing acknowledgement. A correction notice is published and linked to the article, and the article itself is corrected.</li>
-          <li><strong>Retraction</strong> — for a serious problem that undermines the findings or the integrity of the work: plagiarism, fabricated data, duplicate publication, or a major error that invalidates the conclusions. The article stays online, clearly marked as retracted, so the record is not hidden.</li>
-          <li><strong>Expression of concern</strong> — published while an investigation is under way, to warn readers that the reliability of an article is in question. It is replaced by a correction, a retraction, or a statement clearing the article once the investigation ends.</li>
+          <li><strong>Correction</strong>: for an honest error that does not change the findings: a wrong figure label, a misspelled name, a missing acknowledgement. A correction notice is published and linked to the article, and the article itself is corrected.</li>
+          <li><strong>Retraction</strong>: for a serious problem that undermines the findings or the integrity of the work: plagiarism, fabricated data, duplicate publication, or a major error that invalidates the conclusions. The article stays online, clearly marked as retracted, so the record is not hidden.</li>
+          <li><strong>Expression of concern</strong>: published while an investigation is under way, to warn readers that the reliability of an article is in question. It is replaced by a correction, a retraction, or a statement clearing the article once the investigation ends.</li>
         </ul>
       </Section>
 
@@ -40,11 +40,11 @@ export default function RetractionPolicyPage() {
 
       <Section id="process" title="3. How it works">
         <ol className="list-decimal space-y-2 pl-5">
-          <li><strong>A concern is raised</strong> — by a reader, a reviewer, an author, or the editorial office itself.</li>
-          <li><strong>Initial assessment</strong> — the editor decides whether the concern is credible and serious enough to investigate.</li>
-          <li><strong>Investigation</strong> — the authors are contacted and asked for an explanation and, where needed, for the raw data or original materials. The investigation is kept confidential while it runs.</li>
-          <li><strong>Decision</strong> — the editor decides, on the evidence, whether a correction, a retraction, an expression of concern, or no action is needed. The authors are told the outcome before anything is published.</li>
-          <li><strong>Publication of the notice</strong> — the notice is published, linked to the article, and the article is marked accordingly. Indexing services are notified where applicable.</li>
+          <li><strong>A concern is raised</strong>: by a reader, a reviewer, an author, or the editorial office itself.</li>
+          <li><strong>Initial assessment</strong>: the editor decides whether the concern is credible and serious enough to investigate.</li>
+          <li><strong>Investigation</strong>: the authors are contacted and asked for an explanation and, where needed, for the raw data or original materials. The investigation is kept confidential while it runs.</li>
+          <li><strong>Decision</strong>: the editor decides, on the evidence, whether a correction, a retraction, an expression of concern, or no action is needed. The authors are told the outcome before anything is published.</li>
+          <li><strong>Publication of the notice</strong>: the notice is published, linked to the article, and the article is marked accordingly. Indexing services are notified where applicable.</li>
         </ol>
         <p>Authors are always given a chance to respond before a decision is made, and may appeal a decision by providing evidence to the editorial office.</p>
       </Section>

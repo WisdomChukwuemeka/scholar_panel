@@ -23,7 +23,7 @@ export default function FaqPage() {
           <li>Write a cover letter using the Cover Letter Template.</li>
           <li>Create an author account on Journivo, or sign in to the one you have.</li>
           <li>Upload your manuscript through the submission portal, attach your cover letter, and confirm your agreement with Journivo's publishing policies.</li>
-          <li>Watch for the acknowledgement email confirming receipt. If you do not receive one, contact the editorial office — do not submit the same manuscript twice.</li>
+          <li>Watch for the acknowledgement email confirming receipt. If you do not receive one, contact the editorial office. Do not submit the same manuscript twice.</li>
         </ol>
         <p>Your manuscript must be original work that has not been published elsewhere and is not under consideration by another journal. For the full steps, see the Submission Guidelines.</p>
       </Section>

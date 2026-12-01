@@ -10,7 +10,7 @@ export default function SubmissionGuidelinesPage() {
       ];
 
   const related = [
-        { href: "/guidelines/author", label: "Author Publishing Guidelines — the full guide" },
+        { href: "/guidelines/author", label: "Full Author Publishing Guidelines" },
         { href: "/resources/manuscript-template", label: "Manuscript Template" },
         { href: "/resources/formatting-instructions", label: "Formatting Instructions" },
         { href: "/resources/cover-letter", label: "Cover Letter Template" },
@@ -18,7 +18,7 @@ export default function SubmissionGuidelinesPage() {
       ];
 
   return (
-    <ResourcePage eyebrow="For Authors" title="Submission Guidelines" intro="How to submit a manuscript to Journivo, step by step — what to prepare, how to send it, and what happens after you submit. Read this together with the full Author Publishing Guidelines." toc={toc} related={related}>
+    <ResourcePage eyebrow="For Authors" title="Submission Guidelines" intro="How to submit a manuscript to Journivo, step by step: what to prepare, how to send it, and what happens after you submit. Read this together with the full Author Publishing Guidelines." toc={toc} related={related}>
       <Section id="scope" title="1. What we publish">
         <p>Journivo publishes original research, reviews, case studies and commentaries across disciplines. We welcome interdisciplinary work that brings new insight and opens academic conversation.</p>
         <p>All submissions must be original work that has not been published elsewhere and is not currently under consideration by another journal. Work that has appeared as a preprint may be submitted, provided the preprint is cited and disclosed in the cover letter.</p>
@@ -27,11 +27,11 @@ export default function SubmissionGuidelinesPage() {
       <Section id="before" title="2. Before you submit">
         <p>Prepare the following before you start the submission:</p>
         <ul className="list-disc space-y-2 pl-5">
-          <li><strong>Manuscript file</strong> — in Word (.docx) or PDF format, prepared using the Manuscript Template, with author details only on the title page.</li>
-          <li><strong>Cover letter</strong> — prepared using the Cover Letter Template, stating the title, the authors, a short summary of the contribution, and a declaration that the work is original and not submitted elsewhere.</li>
-          <li><strong>Conflict of interest statement</strong> — a declaration from every author (see the Conflict of Interest Form).</li>
-          <li><strong>Data availability statement</strong> — saying where the data behind the work can be found, or why it cannot be shared (see the Data Sharing Policy).</li>
-          <li><strong>Ethics approvals</strong> — where the research involved people or animals, the approval reference from the relevant ethics committee.</li>
+          <li><strong>Manuscript file</strong>: in Word (.docx) or PDF format, prepared using the Manuscript Template, with author details only on the title page.</li>
+          <li><strong>Cover letter</strong>: prepared using the Cover Letter Template, stating the title, the authors, a short summary of the contribution, and a declaration that the work is original and not submitted elsewhere.</li>
+          <li><strong>Conflict of interest statement</strong>: a declaration from every author (see the Conflict of Interest Form).</li>
+          <li><strong>Data availability statement</strong>: saying where the data behind the work can be found, or why it cannot be shared (see the Data Sharing Policy).</li>
+          <li><strong>Ethics approvals</strong>: where the research involved people or animals, the approval reference from the relevant ethics committee.</li>
         </ul>
       </Section>
 
@@ -41,7 +41,7 @@ export default function SubmissionGuidelinesPage() {
           <li><strong>Upload your manuscript</strong> through the submission portal, together with the title page and any figures or supplementary files.</li>
           <li><strong>Attach your cover letter</strong>, stating the title, author details and declaration of originality.</li>
           <li><strong>Confirm your agreement</strong> with Journivo's publishing policies, including the Plagiarism and Ethics Policy and the Open Access Policy.</li>
-          <li><strong>Check your email</strong> for the acknowledgement of receipt. If you do not receive one, contact the editorial office — do not submit the same manuscript a second time.</li>
+          <li><strong>Check your email</strong> for the acknowledgement of receipt. If you do not receive one, contact the editorial office. Do not submit the same manuscript a second time.</li>
         </ol>
       </Section>
 

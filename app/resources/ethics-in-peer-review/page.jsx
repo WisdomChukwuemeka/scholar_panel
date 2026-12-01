@@ -12,7 +12,7 @@ export default function EthicsInPeerReviewPage() {
       ];
 
   const related = [
-        { href: "/guidelines/reviewers", label: "Reviewer Guidelines — the full guide" },
+        { href: "/guidelines/reviewers", label: "Full Reviewer Guidelines" },
         { href: "/resources/review-checklist", label: "Review Checklist" },
         { href: "/resources/evaluation-form", label: "Evaluation Form" },
         { href: "/resources/plagiarism-and-ethics", label: "Plagiarism and Ethics Policy" },
@@ -21,14 +21,14 @@ export default function EthicsInPeerReviewPage() {
   return (
     <ResourcePage eyebrow="For Reviewers" title="Ethics in Peer Review" intro="The ethical rules that every Journivo reviewer must follow. Peer review only works when authors trust that their work will be judged fairly, in confidence, and on its merits alone." toc={toc} related={related}>
       <Section id="confidentiality" title="1. Confidentiality">
-        <p>A manuscript under review is confidential. Do not share it, copy it, discuss it with colleagues, or show it to anyone else without the editor's permission. Do not contact the authors directly — all communication goes through the editor.</p>
+        <p>A manuscript under review is confidential. Do not share it, copy it, discuss it with colleagues, or show it to anyone else without the editor's permission. Do not contact the authors directly. All communication goes through the editor.</p>
         <p>Delete or securely dispose of the manuscript and your notes when the review is complete, and do not keep copies for your own use.</p>
       </Section>
 
       <Section id="conflict" title="2. Conflicts of interest">
         <p>Decline the review, or tell the editor immediately, if you have any of the following:</p>
         <ul className="list-disc space-y-2 pl-5">
-          <li>A personal relationship with any of the authors — as a friend, family member, colleague in the same department, or recent collaborator.</li>
+          <li>A personal relationship with any of the authors, as a friend, family member, colleague in the same department, or recent collaborator.</li>
           <li>A professional rivalry or dispute with any of the authors that could affect your judgement.</li>
           <li>A financial interest in the outcome of the research, such as shares in a company, a patent, or paid consultancy connected to the work.</li>
           <li>You have reviewed the same manuscript for another journal, or you are working on closely related research that has not yet been published.</li>
@@ -37,7 +37,7 @@ export default function EthicsInPeerReviewPage() {
       </Section>
 
       <Section id="bias" title="3. Fairness and bias">
-        <p>Judge the manuscript on its scholarly merit alone. Do not let the authors' identity, institution, country, gender, language or reputation influence your judgement — and remember that in double blind review you should not know who the authors are in the first place.</p>
+        <p>Judge the manuscript on its scholarly merit alone. Do not let the authors' identity, institution, country, gender, language or reputation influence your judgement, and remember that in double blind review you should not know who the authors are in the first place.</p>
         <p>Do not recommend rejection because the findings disagree with your own views, and do not recommend acceptance because you know or admire the authors. If a manuscript challenges your position, that is a reason to read it more carefully, not less.</p>
       </Section>
 

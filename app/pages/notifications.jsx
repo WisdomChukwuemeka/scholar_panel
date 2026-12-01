@@ -30,7 +30,7 @@ const Notifications = () => {
         setNotifications(newNotifications);
       } catch (err) {
         console.error('Error fetching notifications:', err);
-        toast.error('Failed to load notifications', {
+        toast.error('We could not load your notifications. Please try again', {
           position: "top-right",
         });
       }
@@ -48,7 +48,7 @@ const Notifications = () => {
       <h1 className="text-2xl font-bold mb-4">Notifications</h1>
       <div className="space-y-4">
         {notifications.length === 0 ? (
-          <p className="text-gray-500">No notifications available.</p>
+          <p className="text-gray-500">You are all caught up. Nothing new here.</p>
         ) : (
           notifications.map((notif) => (
             <NotificationItem key={notif.id} notification={notif} />

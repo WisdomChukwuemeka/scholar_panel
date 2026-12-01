@@ -31,11 +31,11 @@ export default function PaystackCallbackPage() {
               router.push(`/publications/${publicationId}`);
             }, 5000);
           } else {
-            setError("Payment verification failed.");
+            setError("We could not confirm your payment. Please try again.");
             setLoading(false);
           }
         } catch (err) {
-          setError(err.response?.data?.detail || "Payment verification failed.");
+          setError(err.response?.data?.detail || "We could not confirm your payment. Please try again.");
           setLoading(false);
         } finally {
           setLoading(false);
@@ -43,7 +43,7 @@ export default function PaystackCallbackPage() {
       };
       verifyPayment();
     } else {
-      setError("No payment reference provided.");
+      setError("We could not find a payment reference for this payment.");
       setLoading(false);
     }
   }, [searchParams, router]);
@@ -65,10 +65,10 @@ export default function PaystackCallbackPage() {
           >
             <Loader2 className="w-12 h-12 text-[#9C3B22] animate-spin" />
             <h2 className="text-xl font-semibold text-gray-800">
-              Processing Payment
+              Checking your payment
             </h2>
             <p className="text-gray-500">
-              Please wait while we verify your transaction...
+              Give us a moment while we confirm your payment…
             </p>
           </motion.div>
         )}
@@ -82,14 +82,14 @@ export default function PaystackCallbackPage() {
           >
             <XCircle className="w-14 h-14 text-red-500" />
             <h2 className="text-2xl font-semibold text-gray-900">
-              Verification Failed
+              We could not confirm it
             </h2>
             <p className="text-gray-600">{error}</p>
             <button
               onClick={() => router.push("/payment/history")}
               className="mt-6 bg-red-500 hover:bg-red-600 text-white font-medium px-5 py-2.5 rounded-lg shadow transition-all duration-200"
             >
-              Go to Payment History
+              See your payment history
             </button>
           </motion.div>
         )}
@@ -104,10 +104,10 @@ export default function PaystackCallbackPage() {
           >
             <CheckCircle className="w-14 h-14 text-green-500" />
             <h2 className="text-2xl font-semibold text-gray-900">
-              Payment Successful!
+              Payment done. Thank you!
             </h2>
             <p className="text-gray-600 mb-6">
-              Redirecting you to your publication page...
+              Taking you to your publication…
             </p>
 
             {/* Ticket-like Receipt */}
@@ -116,20 +116,20 @@ export default function PaystackCallbackPage() {
                 <div className="text-center mb-4">
                   <div className="text-3xl mb-2">🎉</div>
                   <h3 className="text-lg font-bold text-gray-900">Thank you.</h3>
-                  <p className="text-sm text-gray-600">Your payment has been processed successfully.</p>
+                  <p className="text-sm text-gray-600">Your payment went through.</p>
                 </div>
                 <div className="border-t-2 border-dashed border-gray-300 pt-4">
                   <div className="grid grid-cols-2 gap-2 text-sm text-gray-700">
-                    <span className="font-medium">Ticket ID</span>
+                    <span className="font-medium">Receipt number</span>
                     <span>{paymentDetails.reference || 'N/A'}</span>
                     <span className="font-medium">Amount</span>
                     <span>₦{(paymentDetails.amount || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
-                    <span className="font-medium">Date & Time</span>
+                    <span className="font-medium">Date and time</span>
                     <span>{new Date(paymentDetails.created_at || Date.now()).toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase()} | {new Date(paymentDetails.created_at || Date.now()).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}</span>
                   </div>
                   <div className="mt-4 bg-[#F6E8E2] rounded-md p-2 text-sm text-gray-800 flex items-center justify-center">
                     <span className="mr-2">💳</span>
-                    {paymentDetails.authorization ? `${paymentDetails.authorization.brand || 'Card'} ending in ${paymentDetails.authorization.last4 || 'XXXX'} Expiry: ${paymentDetails.authorization.exp_month || 'XX'}/${(paymentDetails.authorization.exp_year || 2000) % 100}` : 'Card details not available'}
+                    {paymentDetails.authorization ? `${paymentDetails.authorization.brand || 'Card'} ending in ${paymentDetails.authorization.last4 || 'XXXX'} Expiry: ${paymentDetails.authorization.exp_month || 'XX'}/${(paymentDetails.authorization.exp_year || 2000) % 100}` : 'Card details are not available'}
                   </div>
                   <div className="mt-4 flex justify-center">
                     <div className="flex space-x-px h-8 w-48 bg-white">

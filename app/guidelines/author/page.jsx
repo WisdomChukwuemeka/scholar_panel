@@ -52,9 +52,9 @@ export default function PublishingGuidelines() {
         transition={{ delay: 0.3, duration: 0.6 }}
         className="text-lg text-gray-700 mb-8 text-center"
       >
-        Welcome to Journivo. Before submitting your manuscript, please review
-        our publishing standards carefully to ensure your work meets our
-        requirements.
+        Welcome to Journivo. Before you send us your manuscript, please take
+        a look at our publishing standards, so you know exactly what we are
+        looking for.
       </motion.p>
 
       <div className="space-y-8">
@@ -63,8 +63,8 @@ export default function PublishingGuidelines() {
           <h2 className="text-2xl font-semibold mb-4">1. Scope of Publication</h2>
           <p className="text-gray-700 leading-relaxed">
             Journivo publishes original research, reviews, case studies, and
-            commentaries across disciplines. We encourage interdisciplinary
-            works that provide new insights and foster academic conversations.
+            commentaries across many fields. We welcome work that crosses
+            disciplines and brings fresh ideas into the conversation.
           </p>
         </section>
 
@@ -73,9 +73,9 @@ export default function PublishingGuidelines() {
           <h2 className="text-2xl font-semibold mb-4">2. Manuscript Preparation</h2>
           <ul className="list-disc list-inside space-y-2 text-gray-700">
             <li>Submit manuscripts in <strong>Word (.docx)</strong> or <strong>PDF</strong> format.</li>
-            <li>Use a clear academic style (Times New Roman, 12pt, double-spaced).</li>
-            <li>Include an abstract (150–250 words).</li>
-            <li>Provide 4–6 keywords relevant to your paper.</li>
+            <li>Use a clear academic style (Times New Roman, 12pt, double spaced).</li>
+            <li>Include an abstract (150 to 250 words).</li>
+            <li>Provide 4 to 6 keywords relevant to your paper.</li>
             <li>Ensure proper referencing (APA, MLA, or Chicago style).</li>
           </ul>
         </section>
@@ -85,7 +85,7 @@ export default function PublishingGuidelines() {
           <h2 className="text-2xl font-semibold mb-4">3. Authorship & Ethics</h2>
           <p className="text-gray-700 leading-relaxed">
             Authors must ensure originality and avoid plagiarism. All sources
-            must be properly cited. Co-authors should meet criteria of
+            must be properly cited. Co authors should meet criteria of
             significant contribution. Conflicts of interest must be disclosed.
           </p>
         </section>
@@ -105,7 +105,7 @@ export default function PublishingGuidelines() {
         <section>
           <h2 className="text-2xl font-semibold mb-4">5. Peer Review</h2>
           <p className="text-gray-700 leading-relaxed">
-            All submissions undergo double-blind peer review. Reviewers evaluate
+            All submissions undergo double blind peer review. Reviewers evaluate
             originality, clarity, methodology, and contribution. Authors may be
             asked to revise and resubmit based on reviewer feedback.
           </p>
@@ -127,7 +127,7 @@ export default function PublishingGuidelines() {
           <p className="text-gray-700 leading-relaxed">
             A modest publication processing fee applies to accepted papers. Fee
             waivers or reductions may be considered for authors from
-            under-resourced institutions.
+            under resourced institutions.
           </p>
         </section>
 

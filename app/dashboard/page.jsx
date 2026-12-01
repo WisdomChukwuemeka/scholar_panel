@@ -63,7 +63,7 @@ export default function EditorDashboard() {
         setCount(response.data.count || 0);
         console.log("Fetched publications:", response.data.results);
       } catch (error) {
-        toast.error("Failed to load publications");
+        toast.error("We could not load the publications. Please try again.");
       } finally {
         setLoading(false);
       }
@@ -88,10 +88,9 @@ export default function EditorDashboard() {
         })
       );
 
-      const msg = action === "under_review" ? "under review" : action;
-      toast.success(`Publication marked as ${msg}!`);
+      toast.success("Done. Status updated.");
     } catch (error) {
-      toast.error(error.response?.data?.detail || "Failed");
+      toast.error(error.response?.data?.detail || "Something went wrong. Please try again.");
     }
   };
 
@@ -103,7 +102,7 @@ export default function EditorDashboard() {
 
   const handleReject = async () => {
     if (!rejectionNote.trim()) {
-      toast.error("Rejection note is required.");
+      toast.error("Please add a short note first.");
       return;
     }
     await handleAction(selectedPub.id, "reject", rejectionNote);
@@ -125,7 +124,7 @@ export default function EditorDashboard() {
       `);
       win.document.close();
     } else {
-      toast.warning("No content available.");
+      toast.warning("There is nothing to show for this one.");
     }
   };
   
@@ -142,7 +141,7 @@ export default function EditorDashboard() {
       <h1 className="text-3xl font-bold text-center mb-6">Editor Dashboard</h1>
 
       {publications.length === 0 ? (
-        <p className="text-center text-gray-500">No publications.</p>
+        <p className="text-center text-gray-500">Nothing here yet. New submissions will show up here.</p>
       ) : (
         <>
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
@@ -155,7 +154,7 @@ export default function EditorDashboard() {
                 {pub.video_file ? (
                   <video src={pub.video_file} controls className="w-full rounded-lg mb-4" style={{ maxHeight: "200px" }} />
                 ) : (
-                  <p className="text-gray-500 text-sm mb-4">No video</p>
+                  <p className="text-gray-500 text-sm mb-4">No video with this one</p>
                 )}
 
                 <h2 className="text-xl font-semibold mb-2">{pub.title}</h2>
@@ -179,8 +178,8 @@ export default function EditorDashboard() {
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
         </svg>
         <div>
-          <p className="text-red-700 text-sm font-medium">Editor’s Rejection Note Available</p>
-          <p className="text-xs text-red-600">Click to read full feedback</p>
+          <p className="text-red-700 text-sm font-medium">A note from the editor</p>
+          <p className="text-xs text-red-600">Tap to read what they said</p>
         </div>
       </div>
     </Link>
@@ -191,7 +190,7 @@ export default function EditorDashboard() {
                   onClick={() => handleViewDocument(pub)}
                   className="w-full bg-[#9C3B22] text-white py-2 rounded mt-4 hover:bg-[#7C2D18]"
                 >
-                  View Document
+                  Read the document
                 </button>
                 <Link href={`/dashboard/annotate/${pub.id}`}>
                 <div
@@ -283,13 +282,13 @@ export default function EditorDashboard() {
             >
               <h2 className="text-xl font-bold mb-3">Reject Publication</h2>
               <p className="text-sm text-gray-600 mb-4">
-                Reason for rejecting <strong>{selectedPub?.title}</strong>:
+                Why <strong>{selectedPub?.title}</strong> is not going through:
               </p>
               <textarea
                 className="w-full p-3 border rounded-lg h-32 focus:ring-2 focus:ring-red-500"
                 value={rejectionNote}
                 onChange={(e) => setRejectionNote(e.target.value)}
-                placeholder="Enter detailed feedback..."
+                placeholder="Tell the author what to fix, kindly and clearly..."
               />
               <div className="flex justify-end gap-3 mt-4">
                 <button
@@ -304,7 +303,7 @@ export default function EditorDashboard() {
                       ? "bg-red-600 hover:bg-red-700"
                       : "bg-red-300 cursor-not-allowed"
                   }`}
-                >Submit Rejection</button>
+                >Send it back</button>
               </div>
             </motion.div>
           </motion.div>
@@ -357,11 +356,11 @@ export default function EditorDashboard() {
           transition={{ delay: 0.8 }}
           className="text-2xl font-semibold mt-6 text-gray-700"
         >
-          404 — Invalid Url
+          404. This page is not for you.
         </motion.h2>
 
         <p className="text-gray-500 mt-2">
-          Redirecting you to the home page...
+          Taking you back to the home page…
         </p>
       </motion.div>
     </AnimatePresence>

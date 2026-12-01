@@ -34,8 +34,8 @@ export default function PublicationDetail() {
           // ignore missing status
         }
       } catch (err) {
-        setError("Publication not found.");
-        toast.error("Failed to load publication.");
+        setError("We could not find that publication.");
+        toast.error("We could not load this publication. Please try again.");
       } finally {
         setLoading(false);
       }
@@ -47,7 +47,7 @@ export default function PublicationDetail() {
   const handleLike = async () => {
     try {
       await ViewsAPI.like(id);
-      toast.success("You liked this publication!");
+      toast.success("Liked. Thanks for the support.");
       setLiked(true);
       setDisliked(false);
       setPublication((prev) => ({
@@ -56,7 +56,7 @@ export default function PublicationDetail() {
         total_dislikes: disliked ? prev.total_dislikes - 1 : prev.total_dislikes,
       }));
     } catch {
-      toast.error("Failed to like publication.");
+      toast.error("That like did not go through. Please try again.");
     }
   };
 
@@ -64,7 +64,7 @@ export default function PublicationDetail() {
   const handleDislike = async () => {
     try {
       await ViewsAPI.dislike(id);
-      toast.success("You disliked this publication!");
+      toast.success("Noted. Thanks for your honest take.");
       setDisliked(true);
       setLiked(false);
       setPublication((prev) => ({
@@ -73,7 +73,7 @@ export default function PublicationDetail() {
         total_likes: liked ? prev.total_likes - 1 : prev.total_likes,
       }));
     } catch {
-      toast.error("Failed to dislike publication.");
+      toast.error("That did not go through. Please try again.");
     }
   };
 
@@ -84,7 +84,7 @@ export default function PublicationDetail() {
         <div className="text-center space-y-4">
           <div className="w-16 h-16 border-4 border-[#9C3B22] border-t-transparent rounded-full animate-spin mx-auto"></div>
           <p className="text-gray-600 text-lg font-medium animate-pulse">
-            Loading publication...
+            Opening the publication…
           </p>
         </div>
       </div>
@@ -108,7 +108,7 @@ export default function PublicationDetail() {
     return (
       <div className="flex justify-center items-center min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
         <div className="text-center space-y-4 p-8 bg-white rounded-2xl shadow-xl">
-          <p className="text-gray-600 text-lg">No publication data available.</p>
+          <p className="text-gray-600 text-lg">There is nothing to show here yet.</p>
         </div>
       </div>
     );
@@ -149,7 +149,7 @@ export default function PublicationDetail() {
                 className="w-full rounded-xl shadow-2xl"
                 style={{ maxHeight: "500px" }}
                 onError={() =>
-                  toast.error(`Failed to load video for ${publication.title}`)
+                  toast.error(`We could not play the video for ${publication.title}`)
                 }
               />
             </div>
@@ -159,7 +159,7 @@ export default function PublicationDetail() {
                 <svg className="w-16 h-16 mx-auto text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
                 </svg>
-                <p className="text-lg">No video file available</p>
+                <p className="text-lg">No video with this one</p>
               </div>
             </div>
           )}
@@ -195,7 +195,7 @@ export default function PublicationDetail() {
   <svg className="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5.121 17.804A12.042 12.042 0 0112 15c2.608 0 5.032.835 6.879 2.223M15 10a3 3 0 11-6 0 3 3 0 016 0z" />
   </svg>
-  <span className="font-medium text-gray-900">{publication.co_authors?.join(", ") || "No co-authors"}</span>
+  <span className="font-medium text-gray-900">{publication.co_authors?.join(", ") || "No other authors"}</span>
 </div>
 
               <div className="flex items-center gap-2">
@@ -276,7 +276,7 @@ export default function PublicationDetail() {
             {/* Status Badge */}
             <div className="space-y-4">
               <div className="flex items-center gap-3">
-                <span className="text-sm font-medium text-gray-600">Publication Status:</span>
+                <span className="text-sm font-medium text-gray-600">Status:</span>
                 <span
                   className={`inline-flex items-center px-4 py-1.5 rounded-full text-sm font-semibold ${
                     publication.status === "rejected"
@@ -335,7 +335,7 @@ export default function PublicationDetail() {
                     <svg className="w-5 h-5 group-hover:rotate-12 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                     </svg>
-                    Edit & Resubmit
+                    Edit and resubmit
                   </button>
                 </Link>
               )}
@@ -367,7 +367,7 @@ export default function PublicationDetail() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                     </svg>
-                    Preview Online
+                    Read it online
                   </a>
                 </div>
               )}

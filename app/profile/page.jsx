@@ -45,7 +45,7 @@ const ProfilePage = () => {
         if (err.response && err.response.status === 404) {
           setEditing(true);
         } else {
-          setError(err.response?.data?.detail || 'Failed to load profile');
+          setError(err.response?.data?.detail || 'We could not load your profile. Please try again.');
         }
       } finally {
         setLoading(false);
@@ -106,11 +106,11 @@ const ProfilePage = () => {
       // Update header without reload
       window.dispatchEvent(new Event("profileUpdated"));
 
-      toast.success('Profile saved successfully');
+      toast.success('Your profile is saved.');
 
     } catch (err) {
       console.error('Error saving profile:', err);
-      let message = 'Failed to save profile';
+      let message = 'We could not save your profile. Please try again.';
       if (err.response?.data) {
         const data = err.response.data;
         if (typeof data === 'string') {
@@ -158,12 +158,12 @@ const ProfilePage = () => {
 
                 <div>
                   <h2>Name</h2>
-                    <h1 className="text-xl font-serif font-semibold text-gray-800">{profile.name || 'Unnamed User'}</h1>
+                    <h1 className="text-xl font-serif font-semibold text-gray-800">{profile.name || 'No name added yet'}</h1>
                 </div>
                 
                 <div>
                   <h2>Institution</h2>
-                  <p className="text-gray-500 text-sm">{profile.institution || 'Unnamed Institution'}</p>
+                  <p className="text-gray-500 text-sm">{profile.institution || 'No institution added yet'}</p>
                 </div>
                 <div>
                   <h2>Affiliation</h2>
@@ -174,7 +174,7 @@ const ProfilePage = () => {
              <div className="mt-4 text-gray-700 text-sm leading-relaxed px-2">
               <h2>Bio</h2>
               <div>
-                {profile.bio || 'No bio available yet.'}
+                {profile.bio || 'No bio added yet.'}
               </div>
               </div>
               </section>
@@ -228,7 +228,7 @@ const ProfilePage = () => {
                   onChange={handleChange}
                   className="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:border-gray-500"
                   rows={4}
-                  placeholder="Tell us about yourself..."
+                  placeholder="Tell readers a little about yourself..."
                 />
               </div>
 

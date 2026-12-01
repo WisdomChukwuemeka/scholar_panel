@@ -33,14 +33,14 @@ export default function Register({ onRegister }) {
 
   const validateForm = () => {
     let errors = {};
-    if (!formData.full_name.trim()) errors.full_name = "Full name is required.";
-    if (!formData.email.trim()) errors.email = "Email is required.";
-    if (!formData.password) errors.password = "Password is required.";
+    if (!formData.full_name.trim()) errors.full_name = "Please enter your full name.";
+    if (!formData.email.trim()) errors.email = "Please enter your email address.";
+    if (!formData.password) errors.password = "Please choose a password.";
     if (formData.password !== formData.confirm_password) {
-      errors.confirm_password = "Passwords do not match.";
+      errors.confirm_password = "Those passwords do not match. Please try again.";
     }
-    if (!formData.role) errors.role = "Role is required.";
-    if (!formData.agreement) errors.agreement = "You must agree to the terms.";
+    if (!formData.role) errors.role = "Please choose a role.";
+    if (!formData.agreement) errors.agreement = "Please agree to the terms to continue.";
     setFieldErrors(errors);
     return Object.keys(errors).length === 0;
   };
@@ -86,15 +86,15 @@ export default function Register({ onRegister }) {
 
         // Fallback if no specific errors
         if (Object.keys(fieldErrs).length === 0 && !nonFieldMsg) {
-          nonFieldMsg = error.response.data.detail || "Something went wrong. Please check your inputs.";
+          nonFieldMsg = error.response.data.detail || "Something went wrong. Please check what you entered and try again.";
         }
 
         setFieldErrors(fieldErrs);
         setGeneralError(nonFieldMsg);
       } else if (error.request) {
-        setGeneralError("No response from server. Please check your connection.");
+        setGeneralError("We did not hear back from the server. Please check your connection and try again.");
       } else {
-        setGeneralError("Something went wrong. Please try again.");
+        setGeneralError("Something went wrong on our side. Please try again.");
       }
     } finally {
       setLoading(false);
@@ -105,7 +105,7 @@ export default function Register({ onRegister }) {
     <>
       <div className="max-w-md mx-auto mt-10 p-6 bg-white rounded-lg shadow-md">
         <h2 className="text-2xl font-bold mb-6 text-center">
-          Create a New Account
+          Create your account
         </h2>
 
         <form className="space-y-4" onSubmit={handleSubmit}>
@@ -327,10 +327,10 @@ export default function Register({ onRegister }) {
                       d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
                     ></path>
                   </svg>
-                  Registering...
+                  Creating your account...
                 </>
               ) : (
-                "Register"
+                "Create account"
               )}
             </button>
           </div>
@@ -342,7 +342,7 @@ export default function Register({ onRegister }) {
             href={"/login"}
             className="font-medium text-[#9C3B22] hover:text-[#9C3B22]"
           >
-            Login
+            Log in
           </Link>
         </p>
       </div>

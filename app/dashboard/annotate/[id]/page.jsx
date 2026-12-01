@@ -66,7 +66,7 @@ export default function AnnotatePDFPage() {
         }
       } catch (e) {
         console.log(e);
-        toast.error("Failed to load PDF");
+        toast.error("We could not open this PDF. Please try again.");
       }
     };
     load();
@@ -102,16 +102,16 @@ export default function AnnotatePDFPage() {
 
     try {
       await PublicationAPI.annotate(id, fd);
-      toast.success("Annotations saved!");
+      toast.success("Your notes are saved.");
     } catch {
-      toast.error("Failed to save");
+      toast.error("We could not save your notes. Please try again.");
     }
   };
 
   /** GENERATE ANNOTATED PDF */
   const generateAnnotatedPDF = async () => {
     if (!pub?.file) return;
-    if (!highlights.length) return toast.warning("No highlights found");
+    if (!highlights.length) return toast.warning("Add a highlight first, then make the PDF.");
 
     setIsGenerating(true);
 
@@ -161,21 +161,21 @@ export default function AnnotatePDFPage() {
 
       await PublicationAPI.annotate(id, fd);
 
-      toast.success("PDF Generated!");
+      toast.success("Your annotated PDF is ready.");
 
       /** Reload publication */
       const refreshed = await PublicationAPI.detail(id);
       setPub(refreshed.data);
     } catch (e) {
       console.error("PDF generation error:", e);
-      toast.error("PDF generation failed");
+      toast.error("We could not make the annotated PDF. Please try again.");
     }
 
     setIsGenerating(false);
   };
 
   if (!pub || !pdfUrl)
-    return <div className="p-8 text-center">Loading…</div>;
+    return <div className="p-8 text-center">Opening your document…</div>;
 
   return (
     <div className="min-h-screen bg-gray-100">
@@ -209,7 +209,7 @@ export default function AnnotatePDFPage() {
             disabled={isGenerating}
             className="px-4 py-2 bg-green-600 text-white rounded disabled:opacity-40"
           >
-            {isGenerating ? "Processing…" : "Generate PDF"}
+            {isGenerating ? "Working on it…" : "Make annotated PDF"}
           </button>
         </div>
       </div>
@@ -247,7 +247,7 @@ export default function AnnotatePDFPage() {
                           <button
                             onClick={() => {
                               const action = prompt(
-                                `Edit note or type "delete":\n\n${h.comment?.text || ""}`
+                                `Edit your note, or type "delete" to remove it:\n\n${h.comment?.text || ""}`
                               );
                               if (action === "delete") deleteHighlight(h.id);
                               else if (action !== null)
@@ -311,7 +311,7 @@ export default function AnnotatePDFPage() {
       {pub.annotated_file && (
         <div className="fixed bottom-4 right-4 bg-green-600 text-white p-4 rounded shadow">
           <a href={pub.annotated_file} target="_blank">
-            Download Annotated PDF
+            Download the annotated PDF
           </a>
         </div>
       )}

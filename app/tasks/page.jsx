@@ -43,7 +43,7 @@ export default function EditorTasks() {
       setTotalPages(res.data.count ? Math.ceil(res.data.count / PAGE_SIZE) : 1);
       setCurrentPage(page);
     } catch (err) {
-      notify('Failed to load your tasks', 'error');
+      notify('We could not load your tasks. Please try again', 'error');
     } finally {
       setLoading(false);
     }
@@ -90,21 +90,21 @@ export default function EditorTasks() {
       await TaskAPI.markInProgress(id);
       await fetchTasks(currentPage);
     } catch (err) {
-      notify('Failed to start task', 'error');
+      notify('We could not start that task. Please try again', 'error');
     }
   };
 
   const handleReply = async (id) => {
     const message = replyMessage.trim();
     if (!message) {
-      return notify('Please write a reply message', 'error');
+      return notify('Please write a few words first', 'error');
     }
     if (submitting) return;
     setSubmitting(true);
     try {
       console.log('Submitting reply for task:', id);
       await TaskAPI.reply(id, { reply_message: message });
-      notify('Task completed successfully!');
+      notify('Done. Thanks for finishing this one.');
       setReplyMessage('');
       setReplyingTo(null);
       await fetchTasks(currentPage);
@@ -114,7 +114,7 @@ export default function EditorTasks() {
         err.response?.data?.reply_message?.[0] ||
         err.response?.data?.detail ||
         err.response?.data?.non_field_errors?.[0] ||
-        'Failed to submit reply. Please try again.';
+        'We could not send your reply. Please try again.';
       notify(errorMsg, 'error');
       console.log('Error details:', err.response?.data);
     } finally {
@@ -205,11 +205,11 @@ export default function EditorTasks() {
               transition={{ delay: 0.8 }}
               className="text-3xl font-bold mt-8 text-slate-800"
             >
-              404 — Access Denied
+              404. You cannot open this page.
             </motion.h2>
 
             <p className="text-slate-600 mt-3 text-lg">
-              Redirecting you to the home page...
+              Taking you back to the home page…
             </p>
           </motion.div>
         </AnimatePresence>
@@ -248,7 +248,7 @@ export default function EditorTasks() {
               Editorial Tasks
             </h1>
           </div>
-          <p className="text-lg text-slate-600">Manage your publication assignments and deadlines</p>
+          <p className="text-lg text-slate-600">Your publication jobs and their deadlines, all in one place</p>
         </motion.div>
 
         {loading ? (
@@ -258,7 +258,7 @@ export default function EditorTasks() {
               transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
               className="inline-block rounded-full h-16 w-16 border-4 border-[#E3DACB] border-t-[#9C3B22]"
             />
-            <p className="mt-6 text-xl text-slate-600 font-medium">Loading your tasks...</p>
+            <p className="mt-6 text-xl text-slate-600 font-medium">Loading your tasks…</p>
           </div>
         ) : tasks.length === 0 ? (
           <motion.div 
@@ -268,7 +268,7 @@ export default function EditorTasks() {
           >
             <CheckCircle2 className="w-24 h-24 text-emerald-500 mx-auto mb-6" />
             <h2 className="text-3xl font-bold text-slate-800 mb-2">All Caught Up!</h2>
-            <p className="text-xl text-slate-500">No pending tasks at the moment</p>
+            <p className="text-xl text-slate-500">Nothing waiting for you right now</p>
           </motion.div>
         ) : (
           <>
@@ -312,7 +312,7 @@ export default function EditorTasks() {
                         <div className="flex items-center gap-3 bg-slate-50 px-5 py-4 rounded-xl border border-slate-200">
                           <User className="w-5 h-5 text-[#9C3B22] flex-shrink-0" />
                           <div>
-                            <p className="text-xs text-slate-500 font-medium uppercase tracking-wide">Assigned By</p>
+                            <p className="text-xs text-slate-500 font-medium uppercase tracking-wide">Assigned by</p>
                             <p className="text-slate-800 font-semibold">
                               {task.assigned_by?.full_name || task.assigned_by?.email || 'Admin'}
                             </p>
@@ -321,7 +321,7 @@ export default function EditorTasks() {
                         <div className="flex items-center gap-3 bg-slate-50 px-5 py-4 rounded-xl border border-slate-200">
                           <Calendar className="w-5 h-5 text-[#9C3B22] flex-shrink-0" />
                           <div>
-                            <p className="text-xs text-slate-500 font-medium uppercase tracking-wide">Due Date</p>
+                            <p className="text-xs text-slate-500 font-medium uppercase tracking-wide">Due date</p>
                             <p className="text-slate-800 font-semibold">{formatDate(task.due_date)}</p>
                           </div>
                         </div>
@@ -334,7 +334,7 @@ export default function EditorTasks() {
                           className="bg-rose-100 border-2 border-rose-300 rounded-2xl px-6 py-4 mb-8 flex items-center gap-3"
                         >
                           <Clock className="w-6 h-6 text-rose-600" />
-                          <span className="text-rose-700 font-bold text-lg">This task is overdue!</span>
+                          <span className="text-rose-700 font-bold text-lg">This one is overdue.</span>
                         </motion.div>
                       )}
 
@@ -342,14 +342,14 @@ export default function EditorTasks() {
                       <div className="bg-slate-50 rounded-2xl p-8 mb-8 border border-slate-200">
                         <h3 className="text-lg font-bold text-slate-800 mb-6 flex items-center gap-2">
                           <Clock className="w-5 h-5 text-[#9C3B22]" />
-                          Task Timeline
+                          How it went
                         </h3>
                         <div className="relative pl-8 before:absolute before:left-3 before:top-2 before:bottom-2 before:w-0.5 before:bg-gradient-to-b before:from-[#9C3B22] before:to-[#E3DACB]">
                           {[
-                            { date: task.created_at ? formatDate(task.created_at) : 'N/A', desc: 'Task created and assigned', completed: true },
+                            { date: task.created_at ? formatDate(task.created_at) : 'N/A', desc: 'Task created and handed over', completed: true },
                             { date: task.status !== 'pending' ? formatDate(task.updated_at || new Date()) : '', desc: 'Work started', completed: task.status !== 'pending' },
-                            { date: task.status === 'completed' ? formatDate(task.replied_at) : '', desc: 'Submitted for review', completed: task.status === 'completed' },
-                            { date: task.status === 'completed' ? formatDate(task.replied_at) : '', desc: 'Task approved', completed: task.status === 'completed' },
+                            { date: task.status === 'completed' ? formatDate(task.replied_at) : '', desc: 'Sent in for review', completed: task.status === 'completed' },
+                            { date: task.status === 'completed' ? formatDate(task.replied_at) : '', desc: 'Approved', completed: task.status === 'completed' },
                           ].map((event, index) => (
                             <div key={index} className="mb-8 last:mb-0 relative">
                               <div className={`absolute left-[-32px] flex items-center justify-center w-6 h-6 rounded-full border-2 
@@ -400,19 +400,19 @@ export default function EditorTasks() {
                             className="bg-gradient-to-r from-[#9C3B22] to-[#7C2D18] text-white px-8 py-4 rounded-xl hover:from-[#7C2D18] hover:to-[#7C2D18] disabled:opacity-50 disabled:cursor-not-allowed font-semibold shadow-lg hover:shadow-xl transition-all flex items-center gap-2"
                           >
                             <PlayCircle className="w-5 h-5" />
-                            Start Working
+                            Start working
                           </motion.button>
                         )}
                         {isActive && (
                           <>
                             {replyingTo === task.id ? (
                               <div className="w-full space-y-4 bg-gradient-to-br from-slate-50 to-[#FAF8F3] p-8 rounded-2xl border-2 border-[#E3DACB]">
-                                <label className="block text-sm font-bold text-slate-700 mb-2">Your Completion Notes</label>
+                                <label className="block text-sm font-bold text-slate-700 mb-2">Your notes on finishing this</label>
                                 <textarea
                                   rows={5}
                                   value={replyMessage}
                                   onChange={(e) => setReplyMessage(e.target.value)}
-                                  placeholder="Describe what you've completed and any important details..."
+                                  placeholder="Tell us what you finished and anything we should know…"
                                   className="w-full p-5 border-2 border-[#E3DACB] rounded-xl focus:ring-4 focus:ring-[#F0EAE0] focus:border-[#9C3B22] resize-none text-slate-700 placeholder-slate-400 bg-white"
                                   disabled={submitting}
                                 />
@@ -425,7 +425,7 @@ export default function EditorTasks() {
                                     className="bg-gradient-to-r from-emerald-600 to-green-600 text-white px-8 py-4 rounded-xl hover:from-emerald-700 hover:to-green-700 disabled:opacity-50 font-semibold shadow-lg hover:shadow-xl transition-all flex items-center gap-2"
                                   >
                                     <CheckCircle2 className="w-5 h-5" />
-                                    {submitting ? 'Submitting...' : 'Submit & Complete'}
+                                    {submitting ? 'Sending it in…' : 'Send it in and finish'}
                                   </motion.button>
                                   <motion.button
                                     whileHover={{ scale: 1.02 }}
@@ -449,7 +449,7 @@ export default function EditorTasks() {
                                 className="bg-gradient-to-r from-[#9C3B22] to-purple-600 text-white px-8 py-4 rounded-xl hover:from-[#7C2D18] hover:to-purple-700 font-semibold shadow-lg hover:shadow-xl transition-all flex items-center gap-2"
                               >
                                 <CheckCircle2 className="w-5 h-5" />
-                                Complete Task
+                                Mark as done
                               </motion.button>
                             )}
                           </>

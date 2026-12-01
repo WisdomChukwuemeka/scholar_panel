@@ -218,7 +218,7 @@ export default function PublicationListPage() {
           )}
 
           {publications.length === 0 ? (
-            <p className="text-gray-600 text-center py-6">No publications found.</p>
+            <p className="text-gray-600 text-center py-6">We could not find any publications like that. Try a different search.</p>
           ) : (
             <>
               {publications.map((pub) => (

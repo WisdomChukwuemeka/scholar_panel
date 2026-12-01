@@ -33,8 +33,8 @@ export default function AuthorsPage() {
           onChange={(e) => setSortOrder(e.target.value)}
           className="px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
         >
-          <option value="A-Z">Authors A-Z</option>
-          <option value="Z-A">Authors Z-A</option>
+          <option value="A-Z">Authors A to Z</option>
+          <option value="Z-A">Authors Z to A</option>
         </select>
       </div>
 

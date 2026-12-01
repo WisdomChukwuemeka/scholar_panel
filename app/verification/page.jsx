@@ -27,7 +27,7 @@ const VerifyPasscodeForm = () => {
 
     try {
       const response = await PasscodeAPI.verify(data);
-      toast.success(response.data.message || 'Passcode verified successfully!');
+      toast.success(response.data.message || 'Your passcode checks out. You are verified.');
       console.log(response.data);
       router.push("/login");
     } catch (error) {
@@ -36,7 +36,7 @@ const VerifyPasscodeForm = () => {
         const errors = error.response.data;
 
         if (status === 401) {
-          toast.error('Authentication required. Please log in first (or verify after registration).');
+          toast.error('Please log in first, or verify your passcode after you register.');
         } else if (status === 400) {
           // Show specific errors from backend
           for (const key in errors) {
@@ -47,10 +47,10 @@ const VerifyPasscodeForm = () => {
             }
           }
         } else {
-          toast.error('An error occurred. Please try again.');
+          toast.error('Something went wrong on our side. Please try again.');
         }
       } else {
-        toast.error('Network error. Please check your connection.');
+        toast.error('We could not reach the server. Please check your connection and try again.');
       }
     } finally {
       setIsLoading(false);

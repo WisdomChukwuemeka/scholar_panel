@@ -1,4 +1,4 @@
-// Fallback conference directory — real, well-known external academic
+// Fallback conference directory, real, well known external academic
 // conferences, listed so the conferences pages are never empty.
 // These are NOT hosted or organised by Journivo. Dates, locations and
 // websites were verified against each conference's official site
@@ -14,12 +14,12 @@
 export const UPCOMING_CONFERENCES = [
   {
     id: 'fallback-neurips-2026',
-    name: 'NeurIPS 2026 — 40th Conference on Neural Information Processing Systems',
+    name: 'NeurIPS 2026, 40th Conference on Neural Information Processing Systems',
     type: 'Conference',
-    mode: 'In-person',
+    mode: 'In person',
     banner: null,
     description:
-      'The 40th annual NeurIPS, the leading peer-reviewed machine learning conference, with its main meeting in Sydney and official satellites in Atlanta and Paris.',
+      'The 40th annual NeurIPS, the leading peer reviewed machine learning conference, with its main meeting in Sydney and official satellites in Atlanta and Paris.',
     start_date: '2026-12-06',
     end_date: '2026-12-12',
     location: 'Sydney, Australia',
@@ -42,9 +42,9 @@ export const UPCOMING_CONFERENCES = [
   },
   {
     id: 'fallback-iclr-2027',
-    name: 'ICLR 2027 — 15th International Conference on Learning Representations',
+    name: 'ICLR 2027, 15th International Conference on Learning Representations',
     type: 'Conference',
-    mode: 'In-person',
+    mode: 'In person',
     banner: null,
     description:
       'The 15th International Conference on Learning Representations, the leading deep learning conference, with the main conference followed by two workshop days.',
@@ -56,12 +56,12 @@ export const UPCOMING_CONFERENCES = [
   },
   {
     id: 'fallback-chi-2027',
-    name: 'CHI 2027 — ACM Conference on Human Factors in Computing Systems',
+    name: 'CHI 2027, ACM Conference on Human Factors in Computing Systems',
     type: 'Conference',
-    mode: 'In-person',
+    mode: 'In person',
     banner: null,
     description:
-      'The ACM CHI conference, the premier international forum for human-computer interaction, in Pittsburgh under the theme "Bridges".',
+      'The ACM CHI conference, the premier international forum for human computer interaction, in Pittsburgh under the theme "Bridges".',
     start_date: '2027-05-10',
     end_date: '2027-05-14',
     location: 'Pittsburgh, Pennsylvania, USA',
@@ -73,7 +73,7 @@ export const UPCOMING_CONFERENCES = [
 export const PAST_CONFERENCES = [
   {
     id: 'fallback-iclr-2025',
-    name: 'ICLR 2025 — 13th International Conference on Learning Representations',
+    name: 'ICLR 2025, 13th International Conference on Learning Representations',
     type: 'Conference',
     mode: 'Hybrid',
     banner: null,
@@ -87,12 +87,12 @@ export const PAST_CONFERENCES = [
   },
   {
     id: 'fallback-chi-2025',
-    name: 'CHI 2025 — ACM Conference on Human Factors in Computing Systems',
+    name: 'CHI 2025, ACM Conference on Human Factors in Computing Systems',
     type: 'Conference',
     mode: 'Hybrid',
     banner: null,
     description:
-      'The ACM CHI conference, the premier international forum for human-computer interaction, held at PACIFICO Yokohama with remote attendance supported.',
+      'The ACM CHI conference, the premier international forum for human computer interaction, held at PACIFICO Yokohama with remote attendance supported.',
     start_date: '2025-04-26',
     end_date: '2025-05-01',
     location: 'Yokohama, Japan',
@@ -101,9 +101,9 @@ export const PAST_CONFERENCES = [
   },
   {
     id: 'fallback-icml-2025',
-    name: 'ICML 2025 — 42nd International Conference on Machine Learning',
+    name: 'ICML 2025, 42nd International Conference on Machine Learning',
     type: 'Conference',
-    mode: 'In-person',
+    mode: 'In person',
     banner: null,
     description:
       'The 42nd International Conference on Machine Learning, held at the Vancouver Convention Center, covering machine learning, AI, statistics and data science.',
@@ -115,12 +115,12 @@ export const PAST_CONFERENCES = [
   },
   {
     id: 'fallback-neurips-2025',
-    name: 'NeurIPS 2025 — 39th Conference on Neural Information Processing Systems',
+    name: 'NeurIPS 2025, 39th Conference on Neural Information Processing Systems',
     type: 'Conference',
-    mode: 'In-person',
+    mode: 'In person',
     banner: null,
     description:
-      'The 39th annual NeurIPS, the leading peer-reviewed machine learning conference, held at the San Diego Convention Center, with a parallel site in Mexico City.',
+      'The 39th annual NeurIPS, the leading peer reviewed machine learning conference, held at the San Diego Convention Center, with a parallel site in Mexico City.',
     start_date: '2025-12-02',
     end_date: '2025-12-07',
     location: 'San Diego, California, USA',

@@ -77,7 +77,7 @@ useEffect(() => {
             <div className="min-h-screen bg-gray-50 p-6">
       <div className="max-w-4xl mx-auto">
         <div className="bg-white rounded-2xl shadow-lg p-8">
-          <h1 className="text-2xl font-bold">Rejection Note</h1>
+          <h1 className="text-2xl font-bold">Why this paper was not accepted</h1>
 
           <h2 className="text-xl mt-4 font-semibold">
             {publication.title}
@@ -138,11 +138,11 @@ useEffect(() => {
           transition={{ delay: 0.8 }}
           className="text-2xl font-semibold mt-6 text-gray-700"
         >
-          404 — Invalid Url
+          404. This page is not for you.
         </motion.h2>
 
         <p className="text-gray-500 mt-2">
-          Redirecting you to the home page...
+          Taking you back to the home page…
         </p>
       </motion.div>
     </AnimatePresence>

@@ -5,7 +5,7 @@ export default function JournivoTerms() {
     <div className="min-h-screen bg-gray-50 text-gray-900 p-6 md:p-12 lg:px-24 lg:py-16">
       <div className="max-w-4xl mx-auto bg-white shadow-lg rounded-2xl p-8 md:p-12">
         <header className="mb-6">
-          <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight">Journivo — Terms and Conditions</h1>
+          <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight">Journivo Terms and Conditions</h1>
           <p className="mt-3 text-sm text-gray-600">Last updated: <strong>October 10, 2025</strong></p>
         </header>
 
@@ -19,7 +19,7 @@ export default function JournivoTerms() {
           <p>You must be at least 18 years old to use Journivo. By registering or submitting content, you confirm you meet this age requirement.</p>
 
           <h2>3. User Content and License</h2>
-          <p>By submitting content to Journivo, you grant us a worldwide, perpetual, irrevocable, royalty-free license to use, reproduce, modify, distribute, display, and otherwise exploit your content for any purpose related to our services. You warrant that you have all rights necessary to grant this license and that your content does not violate any law or third-party rights.</p>
+          <p>By submitting content to Journivo, you grant us a worldwide, perpetual, irrevocable, royalty free license to use, reproduce, modify, distribute, display, and otherwise exploit your content for any purpose related to our services. You warrant that you have all rights necessary to grant this license and that your content does not violate any law or third party rights.</p>
 
           <h2>4. Prohibited Content</h2>
           <p>Users should not post content that is illegal, defamatory, obscene, infringing, harmful, or violates the rights of others. This includes content promoting hate, violence, terrorism, or sexual exploitation.</p>
@@ -28,7 +28,7 @@ export default function JournivoTerms() {
           <p>Journivo reserves the right to review, edit, remove, or block any content or user accounts at its sole discretion. Editors act as agents of Journivo, and all moderation decisions are final and binding within the scope of applicable law.</p>
 
           <h2>6. Copyright and DMCA Policy</h2>
-          <p>If you believe your copyrighted work is used without permission, submit a notice to our DMCA agent at <strong>legal@journivo.com</strong>. Journivo will respond in accordance with the DMCA and remove infringing material. Counter-notices may also be submitted as allowed by law.</p>
+          <p>If you believe your copyrighted work is used without permission, submit a notice to our DMCA agent at <strong>legal@journivo.com</strong>. Journivo will respond in accordance with the DMCA and remove infringing material. Counter notices may also be submitted as allowed by law.</p>
 
           <h2>7. Reporting and Appeals</h2>
           <p>Users may report content violations to <strong>support@journivo.com</strong>. Appeals for removed content may be submitted to <strong>appeals@journivo.com</strong>. Decisions after review are final.</p>

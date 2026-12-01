@@ -1,92 +1,201 @@
-"use client";
-
-
 import Link from "next/link";
-export default function ResourcesPage() {
-  
-    
 
+const linkClass = "font-medium text-[#9C3B22] hover:underline";
+
+function ResourceCard({ title, children, footer }) {
   return (
-    <section className="bg-gray-50 py-16 px-6 sm:px-12 lg:px-24">
-      <div className="max-w-6xl mx-auto">
-        {/* Page Heading */}
-        <h2 className="text-4xl font-bold text-gray-900 mb-6 text-center">
-          Resources
-        </h2>
-        <p className="text-center text-lg text-gray-600 mb-12">
-          Explore essential tools, templates, and guidelines to support authors, reviewers, and editors 
-          throughout the publishing process at Journivo.
-        </p>
+    <div className="card card-hover p-6 sm:p-8">
+      <h3 className="h-card">{title}</h3>
+      <ul className="mt-4 space-y-2.5 text-[#1C1A16]/85">{children}</ul>
+      {footer && (
+        <p className="mt-5 border-t border-[#E3DACB] pt-4 text-sm">{footer}</p>
+      )}
+    </div>
+  );
+}
 
-        {/* Resource Categories */}
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
-          {/* Author Resources */}
-          <div className="bg-white shadow-lg rounded-2xl p-8 hover:shadow-2xl transition">
-            <h3 className="text-xl font-semibold text-gray-900 mb-3">For Authors</h3>
-            <ul className="text-gray-600 space-y-2">
-              <li>📄 <a href="#" className="text-[#9C3B22] hover:underline">Manuscript Template</a></li>
-              <li>📑 <a href="#" className="text-[#9C3B22] hover:underline">Submission Guidelines</a></li>
-              <li>📘 <a href="#" className="text-[#9C3B22] hover:underline">Formatting Instructions</a></li>
-              <li>🖊️ <a href="#" className="text-[#9C3B22] hover:underline">Plagiarism Policy</a></li>
-            </ul>
-          </div>
+export default function ResourcesPage() {
+  return (
+    <main className="wrap py-12 sm:py-16">
+      <p className="eyebrow">Resources</p>
+      <h1 className="h-display mt-4">Resources</h1>
+      <p className="lead mt-4 max-w-3xl text-[#5B5344]">
+        Explore essential tools, templates, and guidelines to support authors,
+        reviewers, and editors throughout the publishing process at Journivo.
+        Every item below opens its own page.
+      </p>
 
-          {/* Reviewer Resources */}
-          <div className="bg-white shadow-lg rounded-2xl p-8 hover:shadow-2xl transition">
-            <h3 className="text-xl font-semibold text-gray-900 mb-3">For Reviewers</h3>
-            <ul className="text-gray-600 space-y-2">
-              <li>📄 <a href="#" className="text-[#9C3B22] hover:underline">Reviewer Guidelines</a></li>
-              <li>✅ <a href="#" className="text-[#9C3B22] hover:underline">Review Checklist</a></li>
-              <li>📘 <a href="#" className="text-[#9C3B22] hover:underline">Ethics in Peer Review</a></li>
-              <li>📊 <a href="#" className="text-[#9C3B22] hover:underline">Evaluation Form</a></li>
-            </ul>
-          </div>
+      <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <ResourceCard
+          title="For Authors"
+          footer={
+            <Link href="/guidelines/author" className={linkClass}>
+              Full Author Publishing Guidelines
+            </Link>
+          }
+        >
+          <li>
+            <Link href="/resources/manuscript-template" className={linkClass}>
+              Manuscript Template
+            </Link>
+          </li>
+          <li>
+            <Link href="/resources/submission-guidelines" className={linkClass}>
+              Submission Guidelines
+            </Link>
+          </li>
+          <li>
+            <Link href="/resources/formatting-instructions" className={linkClass}>
+              Formatting Instructions
+            </Link>
+          </li>
+          <li>
+            <Link href="/resources/plagiarism-policy" className={linkClass}>
+              Plagiarism Policy
+            </Link>
+          </li>
+        </ResourceCard>
 
-          {/* Editor Resources */}
-          <div className="bg-white shadow-lg rounded-2xl p-8 hover:shadow-2xl transition">
-            <h3 className="text-xl font-semibold text-gray-900 mb-3">For Editors</h3>
-            <ul className="text-gray-600 space-y-2">
-              <li>📘 <a href="#" className="text-[#9C3B22] hover:underline">Editorial Policies</a></li>
-              <li>📑 <a href="#" className="text-[#9C3B22] hover:underline">Best Practices</a></li>
-              <li>⚖️ <a href="#" className="text-[#9C3B22] hover:underline">Ethical Standards</a></li>
-              <li>📝 <a href="#" className="text-[#9C3B22] hover:underline">Decision Letter Templates</a></li>
-            </ul>
-          </div>
+        <ResourceCard
+          title="For Reviewers"
+          footer={
+            <Link href="/guidelines/reviewers" className={linkClass}>
+              Full Reviewer Guidelines
+            </Link>
+          }
+        >
+          <li>
+            <Link href="/resources/reviewer-guidelines" className={linkClass}>
+              Reviewer Guidelines
+            </Link>
+          </li>
+          <li>
+            <Link href="/resources/review-checklist" className={linkClass}>
+              Review Checklist
+            </Link>
+          </li>
+          <li>
+            <Link href="/resources/ethics-in-peer-review" className={linkClass}>
+              Ethics in Peer Review
+            </Link>
+          </li>
+          <li>
+            <Link href="/resources/evaluation-form" className={linkClass}>
+              Evaluation Form
+            </Link>
+          </li>
+        </ResourceCard>
 
-          {/* Open Access & Publishing Policies */}
-          <div className="bg-white shadow-lg rounded-2xl p-8 hover:shadow-2xl transition">
-            <h3 className="text-xl font-semibold text-gray-900 mb-3">Open Access & Policies</h3>
-            <ul className="text-gray-600 space-y-2">
-              <li>🌍 <a href="/resources/open-access/" className="text-[#9C3B22] hover:underline">Open Access Policy</a></li>
-              <li>🔒 <a href="#" className="text-[#9C3B22] hover:underline">Copyright & Licensing</a></li>
-              <li>🖊️ <a href="/resources/plagiarism-and-ethics/" className="text-[#9C3B22] hover:underline">Plagiarism & Ethics</a></li>
-              <li>📄 <a href="#" className="text-[#9C3B22] hover:underline">Retraction Policy</a></li>
-            </ul>
-          </div>
+        <ResourceCard
+          title="For Editors"
+          footer={
+            <Link href="/guidelines/editors" className={linkClass}>
+              Full Editorial Guidelines
+            </Link>
+          }
+        >
+          <li>
+            <Link href="/resources/editorial-policies" className={linkClass}>
+              Editorial Policies
+            </Link>
+          </li>
+          <li>
+            <Link href="/resources/editorial-best-practices" className={linkClass}>
+              Best Practices
+            </Link>
+          </li>
+          <li>
+            <Link href="/resources/editorial-ethical-standards" className={linkClass}>
+              Ethical Standards
+            </Link>
+          </li>
+          <li>
+            <Link href="/resources/decision-letter-templates" className={linkClass}>
+              Decision Letter Templates
+            </Link>
+          </li>
+        </ResourceCard>
 
-          {/* Tools & Templates */}
-          <div className="bg-white shadow-lg rounded-2xl p-8 hover:shadow-2xl transition">
-            <h3 className="text-xl font-semibold text-gray-900 mb-3">Tools & Templates</h3>
-            <ul className="text-gray-600 space-y-2">
-              <li>📝 <a href="/resources/cover-letter/" className="text-[#9C3B22] hover:underline">Cover Letter Template</a></li>
-              <li>📊 <a href="#" className="text-[#9C3B22] hover:underline">Data Sharing Policy</a></li>
-              <li>📄 <a href="#" className="text-[#9C3B22] hover:underline">Conflict of Interest Form</a></li>
-              <li>📘 <a href="#" className="text-[#9C3B22] hover:underline">Acknowledgement Guidelines</a></li>
-            </ul>
-          </div>
+        <ResourceCard title="Open Access and Policies">
+          <li>
+            <Link href="/resources/open-access" className={linkClass}>
+              Open Access Policy
+            </Link>
+          </li>
+          <li>
+            <Link href="/resources/copyright-and-licensing" className={linkClass}>
+              Copyright and Licensing
+            </Link>
+          </li>
+          <li>
+            <Link href="/resources/plagiarism-and-ethics" className={linkClass}>
+              Plagiarism and Ethics
+            </Link>
+          </li>
+          <li>
+            <Link href="/resources/retraction-policy" className={linkClass}>
+              Retraction Policy
+            </Link>
+          </li>
+        </ResourceCard>
 
-          {/* FAQs */}
-          <div className="bg-white shadow-lg rounded-2xl p-8 hover:shadow-2xl transition">
-            <h3 className="text-xl font-semibold text-gray-900 mb-3">FAQs</h3>
-            <ul className="text-gray-600 space-y-2">
-              <li>❓ <a href="#" className="text-[#9C3B22] hover:underline">How do I submit a paper?</a></li>
-              <li>❓ <a href="#" className="text-[#9C3B22] hover:underline">What is the review process?</a></li>
-              <li>❓ <a href="#" className="text-[#9C3B22] hover:underline">How much does it cost?</a></li>
-              <li>❓ <a href="#" className="text-[#9C3B22] hover:underline">How long does publishing take?</a></li>
-            </ul>
-          </div>
-        </div>
+        <ResourceCard title="Tools and Templates">
+          <li>
+            <Link href="/resources/cover-letter" className={linkClass}>
+              Cover Letter Template
+            </Link>
+          </li>
+          <li>
+            <Link href="/resources/data-sharing-policy" className={linkClass}>
+              Data Sharing Policy
+            </Link>
+          </li>
+          <li>
+            <Link href="/resources/conflict-of-interest-form" className={linkClass}>
+              Conflict of Interest Form
+            </Link>
+          </li>
+          <li>
+            <Link href="/resources/acknowledgement-guidelines" className={linkClass}>
+              Acknowledgement Guidelines
+            </Link>
+          </li>
+        </ResourceCard>
+
+        <ResourceCard title="FAQs">
+          <li>
+            <Link href="/resources/faq#submit" className={linkClass}>
+              How do I submit a paper?
+            </Link>
+          </li>
+          <li>
+            <Link href="/resources/faq#review" className={linkClass}>
+              What is the review process?
+            </Link>
+          </li>
+          <li>
+            <Link href="/resources/faq#cost" className={linkClass}>
+              How much does it cost?
+            </Link>
+          </li>
+          <li>
+            <Link href="/resources/faq#time" className={linkClass}>
+              How long does publishing take?
+            </Link>
+          </li>
+        </ResourceCard>
       </div>
-    </section>
+
+      <p className="mt-10 text-sm leading-relaxed text-[#5B5344]">
+        Questions about any resource? Contact the Journivo editorial office at{" "}
+        <a
+          href="mailto:wisdomchukwuemeka97@gmail.com"
+          className="font-medium text-[#9C3B22] underline"
+        >
+          wisdomchukwuemeka97@gmail.com
+        </a>
+        . Journivo Publishing, Port Harcourt, Nigeria.
+      </p>
+    </main>
   );
 }

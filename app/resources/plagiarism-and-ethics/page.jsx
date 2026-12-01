@@ -1,4 +1,3 @@
-// Styled to match the political multipurpose template (gold/white/black theme)
 // JSX ONLY — No TypeScript
 "use client"
 import React from "react";
@@ -19,9 +18,9 @@ const Pill = ({ children }) => (
 const Section = ({ id, title, children }) => (
   <section
     id={id}
-    className="bg-white rounded-3xl shadow-lg border border-[#4128cc] p-10 scroll-mt-24"
+    className="bg-white rounded-3xl shadow-lg border border-[#E3DACB] p-6 sm:p-10 scroll-mt-24"
   >
-    <h2 className="text-3xl font-bold mb-5 text-[#1a1a1a] tracking-wide">
+    <h2 className="text-3xl font-bold mb-5 text-[#1C1A16] tracking-wide">
       {title}
     </h2>
 
@@ -37,7 +36,7 @@ export default function PlagiarismAndEthicsPolicyPage() {
     { id: "definitions", label: "Definitions" },
     { id: "similarity", label: "Similarity Screening" },
     { id: "acceptable-use", label: "Acceptable Reuse & Citation" },
-    { id: "self-plagiarism", label: "Self-Plagiarism" },
+    { id: "self-plagiarism", label: "Self Plagiarism" },
     { id: "duplicate", label: "Duplicate Submission" },
     { id: "image-data", label: "Image & Data Integrity" },
     { id: "ai-use", label: "Use of Generative AI" },
@@ -49,13 +48,13 @@ export default function PlagiarismAndEthicsPolicyPage() {
   ];
 
   return (
-    <main className="max-w-6xl mx-auto px-6 py-16 bg-[#f5f0e6]">
+    <main className="wrap py-12 sm:py-16">
 
       {/* HERO HEADER */}
-      <header className="mb-16 text-center bg-white shadow-2xl rounded-3xl py-14 px-10 border-t-8 border-[#3a37ce]">
+      <header className="mb-16 text-center bg-white shadow-2xl rounded-3xl py-10 px-6 sm:py-14 sm:px-10 border-t-8 border-[#9C3B22]">
         <p className="text-sm text-gray-500">Resources</p>
 
-        <h1 className="h-section font-bold tracking-wide text-[#1a1a1a] mt-1">
+        <h1 className="h-section font-bold tracking-wide text-[#1C1A16] mt-1">
           Plagiarism & Ethics Policy
         </h1>
 
@@ -76,8 +75,8 @@ export default function PlagiarismAndEthicsPolicyPage() {
 
       {/* TABLE OF CONTENTS */}
       <nav aria-label="Table of contents" className="mb-14">
-        <div className="rounded-3xl bg-white shadow-lg border border-[#e7d9b9] p-8">
-          <h2 className="text-xl font-semibold mb-4 text-[#1a1a1a]">
+        <div className="rounded-3xl bg-white shadow-lg border border-[#E3DACB] p-6 sm:p-8">
+          <h2 className="text-xl font-semibold mb-4 text-[#1C1A16]">
             On this page
           </h2>
 
@@ -86,7 +85,7 @@ export default function PlagiarismAndEthicsPolicyPage() {
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
-                  className="block rounded-xl border border-[#4442cf] px-4 py-3 font-medium text-[#1a1a1a] hover:bg-[#5f4ad4] hover:text-white transition shadow-sm"
+                  className="block rounded-xl border border-[#E3DACB] px-4 py-3 font-medium text-[#1C1A16] hover:bg-[#9C3B22] hover:text-white transition shadow-sm"
                 >
                   {item.label}
                 </a>
@@ -139,7 +138,7 @@ export default function PlagiarismAndEthicsPolicyPage() {
 
           <p>
             Generally, similarity above <strong>15–20%</strong> or any large
-            single-source match triggers manual investigation.
+            single source match triggers manual investigation.
           </p>
         </Section>
 
@@ -154,7 +153,7 @@ export default function PlagiarismAndEthicsPolicyPage() {
         </Section>
 
         {/* 5 */}
-        <Section id="self-plagiarism" title="5) Self-Plagiarism & Redundancy">
+        <Section id="self-plagiarism" title="5) Self Plagiarism & Redundancy">
           <ul className="space-y-3 pl-6 list-disc">
             <li>Disclose reuse of previously published material.</li>
             <li>Conference papers expanded for publication must cite the original.</li>

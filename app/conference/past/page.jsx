@@ -244,10 +244,10 @@ const ConferencesPage = () => {
             Past Academic Conferences
           </h1>
           <p className="text-gray-600 text-xl max-w-3xl mx-auto leading-relaxed">
-            Browse through our archive of academic conferences, workshops, and symposiums that have taken place. Explore historical events and their contributions to the academic community.
+            Look back through our archive of academic conferences, workshops, and symposiums. Each one added something real to its field, and the record is worth exploring.
           </p>
           <p className="text-gray-500 text-sm max-w-3xl mx-auto mt-4">
-            These are well-known external conferences listed as a directory — they are not hosted or organised by Journivo. Please check details on each conference&apos;s official website.
+            These are well known external conferences listed as a directory. They are not hosted or organised by Journivo. Please check details on each conference&apos;s official website.
           </p>
         </div>
 

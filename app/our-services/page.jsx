@@ -44,8 +44,9 @@ export default function ServicesPage() {
           Our Services
         </h2>
         <p className="text-center text-lg text-gray-600 mb-12">
-          At Journivo, we are committed to advancing knowledge through high-quality publishing,
-          professional editorial services, and global research dissemination.
+          At Journivo, we care about getting good research out into the world,
+          with careful publishing, honest editorial help, and research that
+          reaches people everywhere.
         </p>
 
         {/* Services Grid */}
@@ -55,7 +56,7 @@ export default function ServicesPage() {
               Academic Publishing
             </h3>
             <p className="text-gray-600">
-              We publish peer-reviewed journals, conference proceedings, and research reports across diverse disciplines, ensuring global visibility for scholars and institutions.
+              We publish peer reviewed journals, conference proceedings, and research reports across many fields, so scholars and institutions get seen around the world.
             </p>
           </div>
 
@@ -64,7 +65,7 @@ export default function ServicesPage() {
               Editorial & Peer Review
             </h3>
             <p className="text-gray-600">
-              Our editorial board and reviewers maintain high academic standards, providing constructive feedback to strengthen the quality of each publication.
+              Our editorial board and reviewers hold work to high academic standards, and give kind, useful feedback that makes each publication stronger.
             </p>
           </div>
 
@@ -73,7 +74,7 @@ export default function ServicesPage() {
               Indexing & Archiving
             </h3>
             <p className="text-gray-600">
-              Journivo ensures your research is indexed, discoverable, and preserved in leading databases and repositories for long-term academic visibility.
+              We make sure your research is indexed, easy to find, and kept safe in leading databases and repositories, so it stays visible for years to come.
             </p>
           </div>
 
@@ -82,7 +83,7 @@ export default function ServicesPage() {
               Conference Publishing
             </h3>
             <p className="text-gray-600">
-              We partner with academic institutions to publish conference proceedings, ensuring participants’ research contributions are widely accessible.
+              We work with academic institutions to publish conference proceedings, so the research people share at events reaches a much wider audience.
             </p>
           </div>
 
@@ -91,7 +92,7 @@ export default function ServicesPage() {
               Research Promotion
             </h3>
             <p className="text-gray-600">
-              With digital marketing, open-access strategies, and collaborations, Journivo amplifies your research impact globally.
+              With digital marketing, open access strategies, and collaborations, Journivo helps your research reach further and matter more.
             </p>
           </div>
 
@@ -100,7 +101,7 @@ export default function ServicesPage() {
               Author Support
             </h3>
             <p className="text-gray-600">
-              From manuscript formatting to publication guidance, we provide full support to ensure a smooth publishing experience for authors.
+              From formatting your manuscript to guiding you through publication, we stay with you at every step, so publishing feels smooth, not stressful.
             </p>
           </div>
         </div>
@@ -111,7 +112,7 @@ export default function ServicesPage() {
             Publishing Payment Plans
           </h2>
           <p className="text-center text-gray-600 mb-12">
-            We offer affordable, transparent, and flexible publishing plans for authors and institutions.
+            We offer affordable, clear, and flexible publishing plans for authors and institutions.
           </p>
 
           {/* Static Pricing Plans */}
@@ -119,7 +120,7 @@ export default function ServicesPage() {
             <div className="bg-white shadow-lg rounded-2xl p-6 text-center">
               <h3 className="text-xl font-semibold text-gray-900 mb-2">Publication Fee</h3>
               <p className="text-2xl font-bold text-[#9C3B22] mb-4">₦25,000</p>
-              <p className="text-gray-600">One-time fee for initial publication submission.</p>
+              <p className="text-gray-600">One time fee for initial publication submission.</p>
             </div>
             <div className="bg-white shadow-lg rounded-2xl p-6 text-center">
               <h3 className="text-xl font-semibold text-gray-900 mb-2">Review Fee</h3>

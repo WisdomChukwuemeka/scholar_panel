@@ -18,7 +18,7 @@ export default function SubscriptionDetails() {
         setSubscription(subResponse.data);
         setFreeReviewStatus(reviewResponse.data);
       } catch (err) {
-        setError('Failed to load subscription details.');
+        setError('We could not load your subscription details. Please try again.');
       } finally {
         setLoading(false);
       }
@@ -28,20 +28,20 @@ export default function SubscriptionDetails() {
 
   return (
     <div className="max-w-4xl mx-auto p-6 font-serif bg-white rounded-lg shadow-md">
-      <h2 className="text-2xl font-semibold mb-4">Subscription Details</h2>
+      <h2 className="text-2xl font-semibold mb-4">Your subscription</h2>
       {error && <p className="text-red-600 mb-4">{error}</p>}
       {loading ? (
-        <p>Loading...</p>
+        <p>Loading your subscription…</p>
       ) : !subscription ? (
-        <p>Subscription not found.</p>
+        <p>We could not find a subscription for you.</p>
       ) : (
         <div className="space-y-2">
           <p><strong>User:</strong> {subscription.user}</p>
-          <p><strong>Free Reviews Used:</strong> {subscription.free_reviews_used}</p>
-          <p><strong>Free Reviews Granted:</strong> {freeReviewStatus.free_reviews_granted ? 'Yes' : 'No'}</p>
-          <p><strong>Free Reviews Available:</strong> {freeReviewStatus.has_free_review_available ? 'Yes' : 'No'}</p>
+          <p><strong>Free reviews used:</strong> {subscription.free_reviews_used}</p>
+          <p><strong>Free reviews granted:</strong> {freeReviewStatus.free_reviews_granted ? 'Yes' : 'No'}</p>
+          <p><strong>Free review available:</strong> {freeReviewStatus.has_free_review_available ? 'Yes' : 'No'}</p>
           {freeReviewStatus.has_free_review_available && (
-            <p><strong>Available Free Reviews:</strong> {2 - freeReviewStatus.free_reviews_used}</p>
+            <p><strong>Free reviews left:</strong> {2 - freeReviewStatus.free_reviews_used}</p>
           )}
         </div>
       )}

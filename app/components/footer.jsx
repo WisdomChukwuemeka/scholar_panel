@@ -28,8 +28,9 @@ export const Footer = () => {
               />
             </div>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/75">
-              Breaking barriers in academic publishing. Journivo is dedicated to
-              making research accessible, affordable, transparent, and globally impactful.
+              We are breaking down the barriers in academic publishing, so
+              research stays accessible, affordable and transparent, and
+              reaches people all over the world.
             </p>
           </div>
 

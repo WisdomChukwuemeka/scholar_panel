@@ -33,7 +33,7 @@ export const metadata = {
     default: "Journivo",
     template: "%s | Journivo",
   },
-  description: "Journivo is an open-access academic publishing platform. Professors and scholars publish journals, articles and books here — peer-reviewed, and shared openly with the world.",
+  description: "Journivo is an open access academic publishing platform. Professors and scholars publish journals, articles and books here, peer reviewed and shared openly with the world.",
   url: "https://www.journivo.com", // replace with your domain
   siteName: "Journivo",
   keywords: [
@@ -42,7 +42,7 @@ export const metadata = {
     "Academic Publishing",
     "Research Articles",
     "Open Access",
-    "Peer-Reviewed Journals",
+    "Peer Reviewed Journals",
     "Scholarly Articles",
     "Conference Proceedings",
     "Research Dissemination",
@@ -58,7 +58,7 @@ export const metadata = {
   },
   openGraph: {
     title: "Journivo",
-    description: "Journivo is an open-access academic publishing platform. Professors and scholars publish journals, articles and books here — peer-reviewed, and shared openly with the world.",
+    description: "Journivo is an open access academic publishing platform. Professors and scholars publish journals, articles and books here, peer reviewed and shared openly with the world.",
     images: [
       {
         url: "/logo/logo.png",
@@ -73,7 +73,7 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Journivo",
-    description: "Journivo is an open-access academic publishing platform. Professors and scholars publish journals, articles and books here — peer-reviewed, and shared openly with the world.",
+    description: "Journivo is an open access academic publishing platform. Professors and scholars publish journals, articles and books here, peer reviewed and shared openly with the world.",
     images: [
       {
         url: "/logo/logo.png",

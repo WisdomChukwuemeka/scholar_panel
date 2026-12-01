@@ -85,7 +85,7 @@ api.interceptors.response.use(
       // Refresh failed → Force logout
       // ————————————————————————————
       if (typeof window !== "undefined") {
-        toast.error("Your session expired. Please log in again.");
+        toast.error("Your session has ended. Please log in again.");
         window.location.href = "/login";
       }
 

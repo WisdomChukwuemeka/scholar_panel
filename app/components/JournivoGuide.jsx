@@ -15,7 +15,7 @@ import Link from "next/link";
   with a call to a backend API and keep the same links/fallbacks.
 */
 
-const GUIDE_LABEL = "Journivo Guide — rule-based on-site guide";
+const GUIDE_LABEL = "Journivo Guide · a built in guide for this site";
 
 const QUICK_REPLIES = [
   "What is Journivo?",
@@ -29,12 +29,12 @@ const QUICK_REPLIES = [
 const ANSWERS = [
   {
     keys: ["what is journivo", "about", "what do you do", "who are you"],
-    text: "Journivo is an academic publishing platform for researchers, educators and authors. It publishes journals, articles and books through open access and peer review, so research is freely accessible worldwide.",
+    text: "Journivo is an academic publishing platform for researchers, educators and authors. We publish journals, articles and books through open access and peer review, so anyone can read the research, anywhere in the world.",
     links: [{ label: "About Journivo", href: "/about" }],
   },
   {
     keys: ["publish", "submit", "article", "journal", "book", "how do i publish", "upload"],
-    text: "To publish, sign in, then open Submit Article and follow the submission form. You can also browse what is already published first — and the author guidelines explain what reviewers look for.",
+    text: "To publish, sign in, then open Submit Article and follow the submission form. You can also browse what is already published first, and the author guidelines explain what reviewers look for.",
     links: [
       { label: "Submit an article", href: "/publications/create" },
       { label: "Browse publications", href: "/publications/list" },
@@ -43,7 +43,7 @@ const ANSWERS = [
   },
   {
     keys: ["price", "pricing", "payment", "pay", "cost", "fee", "subscription"],
-    text: "I don't have a price list to quote here — I won't guess at fees. For payment and subscription details, check the payment pages in your dashboard, or contact the team and they will confirm the current options.",
+    text: "I don't have a price list to quote here, so I won't guess at fees. For payment and subscription details, check the payment pages in your dashboard, or contact the team and they will confirm the current options.",
     links: [
       { label: "Contact the team", href: "/contact" },
       { label: "Your dashboard", href: "/dashboard" },
@@ -76,12 +76,12 @@ const ANSWERS = [
   },
   {
     keys: ["contact", "help", "support", "email", "phone", "talk to"],
-    text: "You can reach the team from the Contact page — it has a message form and the team's contact details.",
+    text: "You can reach the team from the Contact page. It has a message form and the team's contact details.",
     links: [{ label: "Contact us", href: "/contact" }],
   },
   {
     keys: ["service", "services"],
-    text: "Journivo's services cover publishing support for authors — see the services page for the full list.",
+    text: "Journivo's services cover publishing support for authors. See the services page for the full list.",
     links: [{ label: "Our services", href: "/our-services" }],
   },
   {
@@ -94,7 +94,7 @@ const ANSWERS = [
   },
   {
     keys: ["hello", "hi", "hey", "good morning", "good afternoon"],
-    text: "Hello! I'm the Journivo Guide. Ask me how to publish, about authors or conferences — or tap 'Take the tour' and I'll show you around.",
+    text: "Hello! I'm the Journivo Guide. Ask me how to publish, about authors or conferences, or tap 'Take the tour' and I'll show you around.",
     links: [],
   },
 ];
@@ -105,7 +105,7 @@ function findAnswer(input) {
     if (a.keys.some((k) => q.includes(k))) return a;
   }
   return {
-    text: "I can help with publishing, authors, conferences, your dashboard, services and contacting the team — but I don't know the answer to that one, and I won't guess. Try one of the quick replies, or contact the team directly.",
+    text: "I can help with publishing, authors, conferences, your dashboard, services and contacting the team, but I don't know the answer to that one, and I won't guess. Try one of the quick replies, or contact the team directly.",
     links: [{ label: "Contact the team", href: "/contact" }],
   };
 }
@@ -113,10 +113,10 @@ function findAnswer(input) {
 /* Guided tour — every step targets an element that really exists.
    Steps whose target is missing on the current page are skipped. */
 const TOUR_STEPS = [
-  { selector: "#hero", title: "Welcome to Journivo", text: "This is the home of open-access academic publishing — journals, articles and books, peer-reviewed and shared worldwide." },
+  { selector: "#hero", title: "Welcome to Journivo", text: "This is the home of open access academic publishing: journals, articles and books, peer reviewed and shared worldwide." },
   { selector: "#tour-publications", title: "Explore publications", text: "Click here to browse published journals and articles." },
   { selector: "#tour-submit", title: "Submit / publish your work", text: "Click here when you are ready to submit an article for publication." },
-  { selector: "#tour-articles", title: "Recent articles", text: "The latest published articles, with their authors — open any one to read it." },
+  { selector: "#tour-articles", title: "Recent articles", text: "The latest published articles, with their authors. Open any one to read it." },
   { selector: "#tour-authors", title: "Meet the authors & editors", text: "Click here to see the authors and the editorial board behind peer review." },
   { selector: 'a[href="/about"]', title: "About Journivo", text: "Click About in the menu to read our mission and how publishing works here." },
   { selector: 'a[href="/contact"]', title: "Contact the team", text: "And Contact is where you can send a message or find the team's details." },
@@ -129,7 +129,7 @@ export default function JournivoGuide() {
   const [messages, setMessages] = useState([
     {
       from: "guide",
-      text: "Hello, welcome to Journivo! I'm the Journivo Guide — a built-in, rule-based guide (not a live AI model yet). I can show you around, explain how publishing works here, and point you to the right page. Want a quick tour?",
+      text: "Hello, welcome to Journivo! I'm the Journivo Guide, a built in guide that answers from this site (not a live AI model yet). I can show you around, explain how publishing works here, and point you to the right page. Want a quick tour?",
       links: [],
     },
   ]);
@@ -259,7 +259,7 @@ export default function JournivoGuide() {
                 <button onClick={startTour} className="text-xs font-semibold text-[#7C2D18] hover:underline">
                   {tourDone ? "Take the tour again" : "Take the guided tour"}
                 </button>
-                <span className="text-[10px] text-slate-400">Rule-based guide · no live AI yet</span>
+                <span className="text-[10px] text-slate-400">Built in guide · no live AI yet</span>
               </div>
             </div>
           </div>

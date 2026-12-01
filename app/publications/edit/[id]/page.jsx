@@ -7,7 +7,7 @@ import PublicationResubmitForm from "@/app/components/PublicationResubmitForm";
 export default function EditPublicationPage({ params }) {
   const { id } = use(params);
 
-  if (!id) return <p className="text-red-600">No ID</p>;
+  if (!id) return <p className="text-red-600">No publication selected.</p>;
 
   return <PublicationResubmitForm publicationId={id} />;
 }

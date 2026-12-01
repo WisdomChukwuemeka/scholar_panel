@@ -23,7 +23,7 @@ export default function PaymentModal({ publicationId, paymentType, onSuccess, on
       const errorMessage = err.response?.data?.detail ||
                           err.response?.data?.publication_id?.[0] ||
                           err.message ||
-                          'Failed to initialize payment.';
+                          'We could not start your payment. Please try again.';
       console.error('Payment initialization error:', err.response?.data || err);
       setError(errorMessage);
     } finally {
@@ -47,7 +47,7 @@ export default function PaymentModal({ publicationId, paymentType, onSuccess, on
         try {
           await onSuccess(ref);
         } catch (err) {
-          setError('Payment verification failed.');
+          setError('We could not confirm your payment. Please try again or reach out for help.');
         }
       };
       verifyPayment();
@@ -57,25 +57,25 @@ export default function PaymentModal({ publicationId, paymentType, onSuccess, on
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
       <div className="bg-white p-6 rounded-lg shadow-lg max-w-md w-full">
-        <h2 className="text-xl font-semibold mb-4">Payment for {paymentType === 'publication_fee' ? 'Publication' : 'Review'}</h2>
+        <h2 className="text-xl font-semibold mb-4">Pay the {paymentType === 'publication_fee' ? 'publication fee' : 'review fee'}</h2>
         {error && <p className="text-red-600 mb-4">{error}</p>}
         {loading ? (
-          <p className="text-gray-600">Initializing payment...</p>
+          <p className="text-gray-600">Getting your payment ready…</p>
         ) : authorizationUrl ? (
           <div>
             <p className="text-gray-600 mb-4">
-              Click below to proceed with the payment of{' '}
-              {paymentType === 'publication_fee' ? '₦25,000' : '₦3,000'}.
+              The {paymentType === 'publication_fee' ? 'publication fee' : 'review fee'} is{' '}
+              {paymentType === 'publication_fee' ? '₦25,000' : '₦3,000'}. Tap below to pay securely.
             </p>
             <button
               onClick={handleRedirect}
               className="bg-[#9C3B22] text-white px-4 py-2 rounded hover:bg-[#7C2D18] w-full"
             >
-              Proceed to Payment
+              Pay now
             </button>
           </div>
         ) : (
-          <p className="text-gray-600">Unable to load payment gateway.</p>
+          <p className="text-gray-600">We could not open the payment page. Please try again.</p>
         )}
         <button
           onClick={onClose}

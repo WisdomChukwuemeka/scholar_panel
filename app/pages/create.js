@@ -31,7 +31,7 @@ export default function CreatePublication() {
         const res = await CategoryAPI.list();
         setCategories(res.data);
       } catch (err) {
-        toast.error("Failed to load categories");
+        toast.error("We could not load the categories. Please try again.");
       }
     };
     fetchCategories();
@@ -39,7 +39,7 @@ export default function CreatePublication() {
     const reference = searchParams.get("reference");
     if (reference) {
       setFormData((prev) => ({ ...prev, payment_reference: reference }));
-      toast.success("Payment successful! You can now submit your publication.");
+      toast.success("Payment done. You can now send in your publication.");
     }
   }, [searchParams]);
 
@@ -62,7 +62,7 @@ export default function CreatePublication() {
         });
         window.location.href = data.authorization_url;
       } catch (err) {
-        toast.error("Failed to start payment process.");
+        toast.error("We could not start your payment. Please try again.");
       } finally {
         setIsSubmitting(false);
       }
@@ -76,22 +76,22 @@ export default function CreatePublication() {
 
     try {
       await PublicationAPI.create(data);
-      toast.success("Publication submitted successfully!");
+      toast.success("Your publication is in. Thank you!");
       router.push('/');
     } catch (err) {
-      toast.error("Failed to submit publication.");
+      toast.error("We could not submit your publication. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
   };
 
   const buttonText = formData.payment_reference
-    ? (isSubmitting ? "Submitting..." : "Submit Publication")
-    : (isSubmitting ? "Processing Payment..." : "Pay ₦25,000 & Submit");
+    ? (isSubmitting ? "Sending it in…" : "Send in your publication")
+    : (isSubmitting ? "Starting your payment…" : "Pay ₦25,000 and submit");
 
   return (
     <div className="max-w-3xl mx-auto p-6 bg-white shadow-md rounded-lg my-8">
-      <h1 className="text-2xl font-semibold mb-6 text-center">Create New Publication</h1>
+      <h1 className="text-2xl font-semibold mb-6 text-center">Share a new publication</h1>
       <PublicationForm
         formData={formData}
         categories={categories}

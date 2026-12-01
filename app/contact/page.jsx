@@ -74,7 +74,7 @@ export default function ContactPage() {
       setFormData({ full_name: "", email: "", subject: "", text: "" });
     } catch (error) {
       console.error("Message send error:", error);
-      setSendError("Your message was not sent — the message service could not be reached. Please try again, or email wisdomchukwuemeka97@gmail.com directly.");
+      setSendError("Your message was not sent. The message service could not be reached. Please try again, or email wisdomchukwuemeka97@gmail.com directly.");
       toast.error("❌ Failed to send message. Please try again.", {
         position: "top-right",
         autoClose: 4000,
@@ -113,7 +113,7 @@ export default function ContactPage() {
               <div className="flex flex-col items-center text-center">
                 <Image
                   src="/ceo/ceo1.png"
-                  alt="CEO - Chukwuemeka Wisdom Chinagorom"
+                  alt="CEO, Chukwuemeka Wisdom Chinagorom"
                   width={200}
                   height={200}
                   className="h-44 w-44 rounded-full object-cover ring-4 ring-[#9C3B22]/25"
@@ -150,7 +150,7 @@ export default function ContactPage() {
               {sent ? (
                 <div className="mt-6 rounded-2xl border-l-4 border-l-[#9C3B22] bg-[#F0EAE0] p-6 text-center">
                   <p className="text-4xl">✅</p>
-                  <h3 className="mt-2 font-display text-xl font-semibold text-[#1C1A16]">Message sent — thank you!</h3>
+                  <h3 className="mt-2 font-display text-xl font-semibold text-[#1C1A16]">Message sent. Thank you!</h3>
                   <p className="mt-2 text-sm leading-relaxed text-[#5B5344]">
                     Your message was received. The team will get back to you at the email address you provided.
                   </p>
@@ -207,7 +207,7 @@ export default function ContactPage() {
 
                   <p className="text-xs leading-relaxed text-[#5B5344]">
                     This form sends through the site’s existing message service. It is not wired
-                    directly to an email inbox — if sending fails, the form will tell you and
+                    directly to an email inbox. If sending fails, the form will tell you and
                     you can email the team at the address on this page instead.
                   </p>
                 </form>

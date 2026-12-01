@@ -60,7 +60,7 @@ export default function PublicationResubmitForm({
         .then((res) => {
           const pub = res.data;
           if (pub.status !== "rejected") {
-            toast.error("Only rejected publications can be resubmitted.");
+            toast.error("Only a paper we turned down can be sent back in.");
             router.push(`/publications/${publicationId}`);
             return;
           }
@@ -77,10 +77,10 @@ export default function PublicationResubmitForm({
             volume: pub.volume || "",
           });
         })
-        .catch(() => toast.error("Failed to load publication."))
+        .catch(() => toast.error("We could not load your publication. Please try again."))
         .finally(() => setIsLoading(false));
     } else if (initialData?.status !== "rejected") {
-      toast.error("Only rejected publications can be resubmitted.");
+      toast.error("Only a paper we turned down can be sent back in.");
       router.push(`/publications/${publicationId}`);
     }
   }, [publicationId, initialData, router]);
@@ -107,26 +107,26 @@ export default function PublicationResubmitForm({
         newErrors.content = "Content must be at least 1000 words.";
     }    
     if (!formData.category_name)
-      newErrors.category_name = "Category is required.";
+      newErrors.category_name = "Please pick a category.";
     if (formData.file && !/\.(pdf|doc|docx)$/i.test(formData.file.name))
-      newErrors.file = "Only PDF, DOC, DOCX allowed.";
+      newErrors.file = "Please upload a PDF, DOC or DOCX file.";
     if (
       formData.video_file &&
       !/\.(mp4|avi|mov)$/i.test(formData.video_file.name)
     )
-      newErrors.video_file = "Only MP4, AVI, MOV allowed.";
+      newErrors.video_file = "Please upload an MP4, AVI or MOV video.";
    
     if (formData.keywords && formData.keywords.split(",").length > 10) {
-    newErrors.keywords = "Cannot have more than 10 keywords.";
+    newErrors.keywords = "Please keep it to 10 keywords or fewer.";
   }
 
     if (formData.cover_image && !/\.(jpg|jpeg|png|webp)$/i.test(formData.cover_image.name))
-      newErrors.cover_image = "Only JPG, JPEG, PNG, WEBP allowed.";
+      newErrors.cover_image = "Please upload a JPG, JPEG, PNG or WEBP image.";
 
     if (formData.co_authors_input && formData.co_authors_input.length > 300)
-      newErrors.co_authors_input = "Co-author list cannot exceed 300 characters.";
+      newErrors.co_authors_input = "Please keep the list of other authors under 300 characters.";
     if (formData.volume && formData.volume.length > 20)
-      newErrors.volume = "Volume text is too long.";
+      newErrors.volume = "That volume text is too long.";
 
     return newErrors;
   };
@@ -165,10 +165,10 @@ const handleSaveDraft = async () => {
     });
 
     await PublicationAPI.patch(publicationId, payload);
-    toast.success("Saved as draft");
+    toast.success("Saved as a draft.");
   } catch (err) {
     console.error(err);
-    toast.error(err.response?.data?.detail || "Failed to save draft");
+    toast.error(err.response?.data?.detail || "We could not save your draft. Please try again");
   } finally {
     setIsSavingDraft(false);
   }
@@ -190,9 +190,9 @@ const saveDraftBeforeSubmit = async () => {
 
   try {
     await PublicationAPI.patch(publicationId, draftPayload);
-    toast.success("Draft saved automatically.");
+    toast.success("Your draft is saved.");
   } catch (err) {
-    console.warn("Auto-save draft failed (non-blocking):", err);
+    console.warn("Auto save draft failed (not blocking):", err);
   }
 };
 
@@ -205,7 +205,7 @@ const handleSubmit = async (e) => {
   setIsSubmitting(true);
 
   if (!publicationId) {
-    toast.error("Publication ID missing.");
+    toast.error("We could not find your publication. Please try again.");
     setIsSubmitting(false);
     return;
   }
@@ -233,7 +233,7 @@ const handleSubmit = async (e) => {
       payload.append("is_free_review", "true");
 
       await PublicationAPI.patch(publicationId, payload);
-      toast.success("Resubmitted! Now pending review.");
+      toast.success("Sent back in. It is now waiting for review.");
       router.push(`/publications/${publicationId}`);
     } else {
       const clean = new FormData();
@@ -242,7 +242,7 @@ const handleSubmit = async (e) => {
       setShowPaymentModal(true);
     }
   } catch (err) {
-    const msg = err.response?.data?.detail || "Resubmission failed.";
+    const msg = err.response?.data?.detail || "We could not send your work back in. Please try again.";
     toast.error(msg);
   } finally {
     setIsSubmitting(false);
@@ -266,11 +266,11 @@ const handleSubmit = async (e) => {
 
       await PublicationAPI.patch(publicationId, finalPayload);
 
-      toast.success("Payment confirmed. Resubmitted for review.");
+      toast.success("Payment confirmed. Your work is back in for review.");
       router.push(`/publications/${publicationId}`);
     } catch (err) {
       console.error(err);
-      toast.error("Payment failed or update unsuccessful.");
+      toast.error("The payment did not go through, or your update did not save. Please try again.");
     } finally {
       setShowPaymentModal(false);
       setPendingBaseData(null);
@@ -285,7 +285,7 @@ const handleSubmit = async (e) => {
       <div className="flex justify-center items-center h-screen bg-gradient-to-br from-slate-50 via-red-50 to-orange-50">
         <div className="text-center">
           <div className="animate-spin rounded-full h-16 w-16 border-4 border-gray-200 border-t-red-600 mx-auto mb-4"></div>
-          <p className="text-gray-600 text-lg font-medium">Loading publication...</p>
+          <p className="text-gray-600 text-lg font-medium">Opening your publication…</p>
         </div>
       </div>
     );
@@ -307,7 +307,7 @@ const handleSubmit = async (e) => {
             Resubmit Your Publication
           </h1>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Review and update your rejected publication before resubmitting for another review
+            Look over the feedback, make your changes, and send your work back in
           </p>
           <div className="mt-4 h-1 w-24 bg-gradient-to-r from-red-600 to-orange-600 mx-auto rounded-full"></div>
         </div>
@@ -321,8 +321,8 @@ const handleSubmit = async (e) => {
             <div>
               <h3 className="text-sm font-semibold text-amber-800">Important Notice</h3>
               <p className="text-sm text-amber-700 mt-1">
-                Update any fields (title, abstract, content, files, video) based on reviewer feedback before resubmitting. 
-                You can save as draft to continue later.
+                Go through the reviewer feedback and update anything that needs work before you send it back. 
+                You can save a draft and come back to it any time.
               </p>
             </div>
           </div>
@@ -331,8 +331,8 @@ const handleSubmit = async (e) => {
         {/* Form Container */}
         <div className="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
           <div className="bg-gradient-to-r from-red-600 to-orange-600 px-8 py-6">
-            <h2 className="text-2xl font-semibold text-white">Update Publication Details</h2>
-            <p className="text-red-100 mt-1">Make necessary changes based on reviewer feedback</p>
+            <h2 className="text-2xl font-semibold text-white">Update your publication</h2>
+            <p className="text-red-100 mt-1">Make the changes the reviewers asked for</p>
           </div>
 
           <div className="p-8">
@@ -347,7 +347,7 @@ const handleSubmit = async (e) => {
                 >
                   <div className="border-l-4 border-red-600 pl-4">
                     <h3 className="text-xl font-semibold text-gray-900">Core Information</h3>
-                    <p className="text-sm text-gray-500 mt-1">Update the essential details of your publication</p>
+                    <p className="text-sm text-gray-500 mt-1">Update the key details of your work</p>
                   </div>
 
                   {/* Title */}
@@ -361,7 +361,7 @@ const handleSubmit = async (e) => {
                       value={formData.title}
                       onChange={handleChange}
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-red-500 focus:border-transparent transition duration-200 text-gray-900"
-                      placeholder="Enter your publication title"
+                      placeholder="Your publication title"
                       required
                     />
                     <div className="flex justify-between items-center">
@@ -414,7 +414,7 @@ const handleSubmit = async (e) => {
                       name="keywords"
                       value={formData.keywords}
                       onChange={handleChange}
-                      placeholder="e.g., AI, Machine Learning, NLP (comma-separated)"
+                      placeholder="e.g. AI, Machine Learning, NLP (separated by commas)"
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-red-500 focus:border-transparent transition duration-200 text-gray-900"
                     />
                     <p className="text-xs text-gray-500">Separate keywords with commas (maximum 10)</p>
@@ -435,7 +435,7 @@ const handleSubmit = async (e) => {
                 >
                   <div className="border-l-4 border-orange-600 pl-4">
                     <h3 className="text-xl font-semibold text-gray-900">Content Revisions</h3>
-                    <p className="text-sm text-gray-500 mt-1">Revise your abstract and content based on feedback</p>
+                    <p className="text-sm text-gray-500 mt-1">Fix up your abstract and content using the feedback</p>
                   </div>
 
                   {/* Abstract */}
@@ -449,7 +449,7 @@ const handleSubmit = async (e) => {
                       onChange={handleChange}
                       rows={5}
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-red-500 focus:border-transparent transition duration-200 text-gray-900 resize-none"
-                      placeholder="Provide a revised summary of your publication (200-2500 characters)"
+                      placeholder="A revised summary of your work (200 to 2500 characters)"
                       required
                     />
                     <div className="flex justify-between items-center">
@@ -458,7 +458,7 @@ const handleSubmit = async (e) => {
                       ? "text-red-600"
                       : "text-green-600"
                   }`}>
-                    {countWords(formData.abstract)} words (200–250 required)
+                    {countWords(formData.abstract)} words (200 to 250 words needed)
                   </p>
                 </div>
                 {errors.abstract && (
@@ -479,7 +479,7 @@ const handleSubmit = async (e) => {
                       onChange={handleChange}
                       rows={10}
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-red-500 focus:border-transparent transition duration-200 text-gray-900 resize-none"
-                      placeholder="Enter the revised complete content of your publication (500-15000 characters)"
+                      placeholder="The revised full text of your work (500 to 15000 characters)"
                       required
                     />
                     <div className="flex justify-between items-center">
@@ -498,10 +498,10 @@ const handleSubmit = async (e) => {
                     )}
                   </div>
 
-                  {/* Co-author */}
+                  {/* Other authors */}
 <div className="space-y-2">
   <label className="block text-sm font-semibold text-gray-700">
-    Co-Authors (comma-separated)
+    Other authors (separated by commas)
   </label>
 
   <input
@@ -554,7 +554,7 @@ const handleSubmit = async (e) => {
                 >
                   <div className="border-l-4 border-purple-600 pl-4">
                     <h3 className="text-xl font-semibold text-gray-900">Updated Files</h3>
-                    <p className="text-sm text-gray-500 mt-1">Upload revised documents and media files</p>
+                    <p className="text-sm text-gray-500 mt-1">Upload your revised documents and media</p>
                   </div>
 
                   {/* File Upload */}
@@ -683,14 +683,14 @@ const handleSubmit = async (e) => {
                             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                           </svg>
-                          Saving Draft...
+                          Saving your draft…
                         </>
                       ) : (
                         <>
                           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
                           </svg>
-                          Save as Draft
+                          Save as draft
                         </>
                       )}
                     </button>
@@ -710,20 +710,20 @@ const handleSubmit = async (e) => {
                             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                           </svg>
-                          Submitting...
+                          Sending it in…
                         </>
                       ) : (
                         <>
                           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                           </svg>
-                          Resubmit for Review
+                          Send it back for review
                         </>
                       )}
                     </button>
                   </div>
                   <p className="text-xs text-center text-gray-500 mt-4">
-                    Your publication will be reviewed again once resubmitted
+                    Once you resubmit, we will review your work again
                   </p>
                 </motion.div>
               </div>

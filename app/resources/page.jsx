@@ -20,9 +20,9 @@ export default function ResourcesPage() {
       <p className="eyebrow">Resources</p>
       <h1 className="h-display mt-4">Resources</h1>
       <p className="lead mt-4 max-w-3xl text-[#5B5344]">
-        Explore essential tools, templates, and guidelines to support authors,
-        reviewers, and editors throughout the publishing process at Journivo.
-        Every item below opens its own page.
+        Everything you need in one place: tools, templates and guidelines
+        to help authors, reviewers and editors through every step of
+        publishing with Journivo. Every item below opens its own page.
       </p>
 
       <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">

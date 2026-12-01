@@ -94,24 +94,24 @@ const validateForm = () => {
 
   // CATEGORY
   if (!formData.category_name) {
-    newErrors.category_name = "Category is required.";
+    newErrors.category_name = "Please pick a category.";
   }
 
   // FILE VALIDATION
   if (formData.file && !formData.file.name.match(/\.(pdf|doc|docx)$/i)) {
-    newErrors.file = "Only PDF and Word documents are allowed.";
+    newErrors.file = "Please upload a PDF or Word document.";
   }
 
   if (
     formData.video_file &&
     !formData.video_file.name.match(/\.(mp4|avi|mov)$/i)
   ) {
-    newErrors.video_file = "Only MP4, AVI, or MOV video files are allowed.";
+    newErrors.video_file = "Please upload an MP4, AVI or MOV video.";
   }
 
   // KEYWORD VALIDATION 
   if (formData.keywords && formData.keywords.split(",").length > 10) {
-    newErrors.keywords = "Cannot have more than 10 keywords.";
+    newErrors.keywords = "Please keep it to 10 keywords or fewer.";
   }
 
   return newErrors;
@@ -196,14 +196,14 @@ const validateForm = () => {
       if (publication.status === "draft") {
         setPendingFormData(data);
         setShowPaymentModal(true);
-        toast.success("Publication saved. Please complete payment to submit for review.");
+        toast.success("Your publication is saved. Please complete payment so we can send it for review.");
       } else {
-        toast.success("Publication created successfully.");
+        toast.success("Your publication is in. Thank you!");
         router.push(`/publications/${publication.id}`);
       }
     } catch (err) {
       toast.error(
-        err.response?.data?.detail || "Failed to create publication.",
+        err.response?.data?.detail || "We could not create your publication. Please try again.",
         { toastId: "submission-error" }
       );
       setIsSubmitting(false);
@@ -214,7 +214,7 @@ const validateForm = () => {
     try {
       const response = await PaymentAPI.verifyPayment(reference);
       if (response.data.payment.status === "success") {
-        toast.success("Payment verified. Publication submitted for review.");
+        toast.success("Payment confirmed. Your publication is now in for review.");
         setShowPaymentModal(false);
 
         const id = currentPublicationId || response.data.payment.metadata.publication_id;
@@ -227,7 +227,7 @@ const validateForm = () => {
         router.push(`/publications/${id}`);
       }
     } catch (err) {
-      toast.error("Payment verification failed.");
+      toast.error("We could not confirm your payment. Please try again.");
       setShowPaymentModal(false);
       setIsSubmitting(false);
     }
@@ -244,7 +244,7 @@ const validateForm = () => {
             Submit Your Publication
           </h1>
           <p className="text-lg text-gray-600">
-            Complete the form below to submit your research for review
+            Fill in the form below and send your research in for review
           </p>
           <div className="mt-4 h-1 w-24 bg-linear-to-r from-[#9C3B22] to-[#9C3B22] mx-auto rounded-full"></div>
         </div>
@@ -266,7 +266,7 @@ const validateForm = () => {
             >
               <div className="border-l-4 border-[#9C3B22] pl-4">
                 <h3 className="text-xl font-semibold text-gray-900">Basic Information</h3>
-                <p className="text-sm text-gray-500 mt-1">Provide the fundamental details of your publication</p>
+                <p className="text-sm text-gray-500 mt-1">Tell us the basics about your work</p>
               </div>
 
               {/* Title */}
@@ -280,7 +280,7 @@ const validateForm = () => {
                   value={formData.title}
                   onChange={handleChange}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-[#9C3B22] focus:border-transparent transition duration-200 text-gray-900"
-                  placeholder="Enter your publication title"
+                  placeholder="Your publication title"
                   required
                 />
                 <div className="flex justify-between items-center">
@@ -334,7 +334,7 @@ const validateForm = () => {
                   value={formData.keywords}
                   onChange={handleChange}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-[#9C3B22] focus:border-transparent transition duration-200 text-gray-900"
-                  placeholder="e.g., machine learning, neural networks, AI (comma-separated)"
+                  placeholder="e.g. machine learning, neural networks, AI (separated by commas)"
                 />
                 <p className="text-xs text-gray-500">Separate keywords with commas (maximum 10)</p>
               </div>
@@ -349,7 +349,7 @@ const validateForm = () => {
             >
               <div className="border-l-4 border-[#9C3B22] pl-4">
                 <h3 className="text-xl font-semibold text-gray-900">Content Details</h3>
-                <p className="text-sm text-gray-500 mt-1">Provide the abstract and full content of your work</p>
+                <p className="text-sm text-gray-500 mt-1">Share your abstract and the full text of your work</p>
               </div>
 
               {/* Abstract */}
@@ -363,7 +363,7 @@ const validateForm = () => {
                   onChange={handleChange}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-[#9C3B22] focus:border-transparent transition duration-200 text-gray-900 resize-none"
                   rows="5"
-                  placeholder="Provide a concise summary of your publication"
+                  placeholder="A short summary of your work"
                   required
                 />
                 <div className="flex justify-between items-center">
@@ -372,7 +372,7 @@ const validateForm = () => {
                       ? "text-red-600"
                       : "text-green-600"
                   }`}>
-                    {countWords(formData.abstract)} words (200–250 required)
+                    {countWords(formData.abstract)} words (200 to 250 words needed)
                   </p>
                 </div>
                 {errors.abstract && (
@@ -393,7 +393,7 @@ const validateForm = () => {
                   onChange={handleChange}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-[#9C3B22] focus:border-transparent transition duration-200 text-gray-900 resize-none"
                   rows="10"
-                  placeholder="Enter the complete content of your publication"
+                  placeholder="Paste in the full text of your work"
                   required
                 />
                 <div className="flex justify-between items-center">
@@ -402,7 +402,7 @@ const validateForm = () => {
                       ? "text-red-600"
                       : "text-green-600"
                   }`}>
-                  {countWords(formData.content)} words (1000–10000 required)
+                  {countWords(formData.content)} words (1000 to 10000 words needed)
                 </p>
                 </div>
                 {errors.content && (
@@ -412,10 +412,10 @@ const validateForm = () => {
                 )}
               </div>
 
-                            {/* Co-Authors Input */}
+                            {/* Other authors input */}
  <div className="space-y-2 mt-6">
   <label className="block text-sm font-semibold text-gray-700">
-    Co-Authors (Optional)
+    Other authors (optional)
   </label>
   <input
     type="text"
@@ -423,10 +423,10 @@ const validateForm = () => {
     value={formData.co_authors_input}
     onChange={handleChange}
     className="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-[#9C3B22]"
-    placeholder="e.g. John Doe, Jane Smith (comma-separated names)"
+    placeholder="e.g. John Doe, Jane Smith (names separated by commas)"
   />
   <p className="text-xs text-gray-500">
-    Enter co-author names separated by commas.
+    Enter the names of the other authors, separated by commas.
   </p>
 </div>
 
@@ -458,7 +458,7 @@ const validateForm = () => {
             >
               <div className="border-l-4 border-purple-600 pl-4">
                 <h3 className="text-xl font-semibold text-gray-900">Supporting Materials</h3>
-                <p className="text-sm text-gray-500 mt-1">Upload relevant documents and media files</p>
+                <p className="text-sm text-gray-500 mt-1">Add any documents or media that go with your work</p>
               </div>
 
               {/* File Upload */}
@@ -557,7 +557,7 @@ const validateForm = () => {
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
-                    Save and Submit Publication
+                    Save and send in your publication
                   </>
                 )}
               </button>

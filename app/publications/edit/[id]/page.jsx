@@ -1,13 +1,1 @@
-"use client";
-
-import { use } from "react";
-// app/publications/[id]/edit/page.jsx
-import PublicationResubmitForm from "@/app/components/PublicationResubmitForm";
-
-export default function EditPublicationPage({ params }) {
-  const { id } = use(params);
-
-  if (!id) return <p className="text-red-600">No ID</p>;
-
-  return <PublicationResubmitForm publicationId={id} />;
-}
+InVzZSBjbGllbnQiOwoKaW1wb3J0IHsgdXNlIH0gZnJvbSAicmVhY3QiOwovLyBhcHAvcHVibGljYXRpb25zL1tpZF0vZWRpdC9wYWdlLmpzeAppbXBvcnQgUHVibGljYXRpb25SZXN1Ym1pdEZvcm0gZnJvbSAiQC9hcHAvY29tcG9uZW50cy9QdWJsaWNhdGlvblJlc3VibWl0Rm9ybSI7CgpleHBvcnQgZGVmYXVsdCBmdW5jdGlvbiBFZGl0UHVibGljYXRpb25QYWdlKHsgcGFyYW1zIH0pIHsKICBjb25zdCB7IGlkIH0gPSB1c2UocGFyYW1zKTsKCiAgaWYgKCFpZCkgcmV0dXJuIDxwIGNsYXNzTmFtZT0idGV4dC1yZWQtNjAwIj5ObyBwdWJsaWNhdGlvbiBzZWxlY3RlZC48L3A+OwoKICByZXR1cm4gPFB1YmxpY2F0aW9uUmVzdWJtaXRGb3JtIHB1YmxpY2F0aW9uSWQ9e2lkfSAvPjsKfQ==

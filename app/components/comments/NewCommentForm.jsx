@@ -114,7 +114,7 @@ const isEditable = (created_at) => {
       setIsRecording(true);
     } catch (error) {
       console.error("Recording error:", error);
-      toast.error("Microphone access denied.");
+      toast.error("We could not reach your microphone. Please allow access and try again.");
     }
   };
 
@@ -145,7 +145,7 @@ const handleSubmit = async (e) => {
   e.preventDefault();
 
   if (!newComment && !draftAudio) {
-    toast.error("Write a message or attach audio");
+    toast.error("Write something first, or attach a voice note.");
     return;
   }
 
@@ -159,7 +159,7 @@ const handleSubmit = async (e) => {
       if (draftAudio) formData.append("audio", draftAudio);
 
       await CommentAPI.update(publicationId, editingCommentId, formData);
-      toast.success("Comment updated");
+      toast.success("Your comment is updated.");
 
       setEditingCommentId(null);
       setNewComment("");
@@ -182,11 +182,11 @@ const handleSubmit = async (e) => {
     setDraftAudioURL("");
 
     fetchComments();
-    toast.success("Comment posted!");
+    toast.success("Your comment is live.");
 
   } catch (err) {
     console.error(err);
-    toast.error("Failed to post comment");
+    toast.error("We could not post your comment. Please try again.");
   } finally {
     setIsSending(false);  // ⬅ UNLOCK SEND BUTTON
   }
@@ -228,7 +228,7 @@ const handleSubmit = async (e) => {
         })
       );
     } catch (err) {
-      toast.error("Failed to react.");
+      toast.error("That reaction did not go through. Please try again.");
       fetchComments();
     }
   };
@@ -322,7 +322,7 @@ const handleSubmit = async (e) => {
 
     try {
       await CommentAPI.delete(publicationId, cmt.id);
-      toast.success("Comment deleted");
+      toast.success("Your comment is deleted.");
     } catch (err) {
       // Restore UI if deletion failed
       setComments(oldComments);
@@ -460,7 +460,7 @@ const handleSubmit = async (e) => {
           <input
             value={newComment}
             onChange={(e) => setNewComment(e.target.value)}
-            placeholder="Write a comment..."
+            placeholder="Share your thoughts…"
             className="w-full px-20 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#9C3B22]"
           />
 

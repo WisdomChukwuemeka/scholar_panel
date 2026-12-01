@@ -1,4 +1,4 @@
-import { Playfair_Display, Inter } from "next/font/google";
+import { Newsreader, Inter } from "next/font/google";
 import "./globals.css";
 import { Header } from "./components/header";
 import { Footer } from "./components/footer";
@@ -8,14 +8,16 @@ import Providers from "./providers";
 // import ProtectedRoute from "./components/protectedRoute"; // Keep commented if not using client-side fallback
 
 /*
-  Journivo — Kimpact-style typography (style inspiration only)
-  Playfair Display: high-contrast Didone-style serif for headings.
+  Journivo — "Paper & Ink" editorial typography (2026-12-01 restyle)
+  Newsreader: editorial serif for headings — a modern academic-journal
+  voice, different from the earlier Playfair Display versions.
   Inter: clean humanist sans for body and UI.
 */
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
+  weight: ["400", "500", "600", "700", "800"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -31,7 +33,7 @@ export const metadata = {
     default: "Journivo",
     template: "%s | Journivo",
   },
-  description: "Publish your journal, article, books from the comfort of your home.",
+  description: "Journivo is an open-access academic publishing platform. Professors and scholars publish journals, articles and books here — peer-reviewed, and shared openly with the world.",
   url: "https://www.journivo.com", // replace with your domain
   siteName: "Journivo",
   keywords: [
@@ -56,7 +58,7 @@ export const metadata = {
   },
   openGraph: {
     title: "Journivo",
-    description: "Publish your journal, article, books from the comfort of your home.",
+    description: "Journivo is an open-access academic publishing platform. Professors and scholars publish journals, articles and books here — peer-reviewed, and shared openly with the world.",
     images: [
       {
         url: "/logo/logo.png",
@@ -71,7 +73,7 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Journivo",
-    description: "Publish your journal, article, books from the comfort of your home.",
+    description: "Journivo is an open-access academic publishing platform. Professors and scholars publish journals, articles and books here — peer-reviewed, and shared openly with the world.",
     images: [
       {
         url: "/logo/logo.png",
@@ -89,7 +91,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body
-        className={`flex w-full flex-col min-h-screen bg-white text-[#0A2458] ${playfair.variable} ${inter.variable} antialiased`}
+        className={`flex w-full flex-col min-h-screen bg-[#FAF8F3] text-[#1C1A16] ${newsreader.variable} ${inter.variable} antialiased`}
       >
         <Providers>
           {/* Header */}
@@ -102,7 +104,8 @@ export default function RootLayout({ children }) {
           {/* </ProtectedRoute> */}
           {/* Footer stays at bottom */}
           <Footer />
-          {/* On-site guide: rule-based, client-side only (see JournivoGuide.jsx) */}
+          {/* On-site guide: rule-based, client-side only (see JournivoGuide.jsx).
+              It never opens by itself — only when the visitor taps its button. */}
           <JournivoGuide />
         </Providers>
       </body>

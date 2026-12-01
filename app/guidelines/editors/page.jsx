@@ -13,7 +13,7 @@ export default function EditorGuidelines() {
   // }, []);
 
   // if (loading) {
-  //   const colors = ["bg-blue-500", "bg-red-500", "bg-green-500", "bg-yellow-500"];
+  //   const colors = ["bg-[#9C3B22]", "bg-red-500", "bg-green-500", "bg-yellow-500"];
 
   //   return (
   //     <div className="flex items-center justify-center h-screen space-x-4">
@@ -43,7 +43,7 @@ export default function EditorGuidelines() {
         transition={{ duration: 0.6 }}
         className="text-4xl font-bold mb-6 text-center"
       >
-        Scippra Editorial Guidelines
+        Journivo Editorial Guidelines
       </motion.h1>
 
       <motion.p
@@ -52,7 +52,7 @@ export default function EditorGuidelines() {
         transition={{ delay: 0.3, duration: 0.6 }}
         className="text-lg text-gray-700 mb-8 text-center"
       >
-        Scippra editors ensure the integrity, fairness, and quality of the
+        Journivo editors ensure the integrity, fairness, and quality of the
         publication process. These guidelines outline the responsibilities and
         standards expected of all editors.
       </motion.p>
@@ -65,7 +65,7 @@ export default function EditorGuidelines() {
             Editors must treat all manuscripts impartially, without discrimination
             based on race, gender, institutional affiliation, or personal beliefs.
             Decisions should be based solely on scholarly merit and relevance to
-            Scippra’s mission.
+            Journivo’s mission.
           </p>
         </section>
 
@@ -146,10 +146,10 @@ export default function EditorGuidelines() {
           <p className="text-gray-700 leading-relaxed">
             For editorial assistance, please email{" "}
             <a
-              href="mailto:editors@Scippra.org"
-              className="text-blue-600 underline"
+              href="mailto:wisdomchukwuemeka97@gmail.com"
+              className="text-[#9C3B22] underline"
             >
-              editors@Scippra.org
+              wisdomchukwuemeka97@gmail.com
             </a>
             .
           </p>

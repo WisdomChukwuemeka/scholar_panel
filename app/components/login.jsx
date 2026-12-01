@@ -114,7 +114,7 @@ try {
               name="email"
               value={credentials.email}
               onChange={handleChange}
-              className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+              className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-[#9C3B22] focus:border-[#9C3B22]"
               required
             />
           </div>
@@ -128,13 +128,13 @@ try {
               name="password"
               value={credentials.password}
               onChange={handleChange}
-              className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+              className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-[#9C3B22] focus:border-[#9C3B22]"
               required
             />
           </div>
           <div className="flex items-center justify-between">
             <div className="text-sm">
-              <a href="#" className="text font-medium text-blue-600 hover:text-blue-500">
+              <a href="#" className="text font-medium text-[#9C3B22] hover:text-[#9C3B22]">
                 Forgot your password?
               </a>
             </div>
@@ -145,8 +145,8 @@ try {
               disabled={loading}
               className={`text w-full flex justify-center items-center py-2 px-4 border border-transparent rounded-md shadow-sm font-medium text-white ${
                 loading
-                  ? "bg-blue-400 cursor-not-allowed"
-                  : "bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+                  ? "bg-[#9C3B22] cursor-not-allowed"
+                  : "bg-[#9C3B22] hover:bg-[#7C2D18] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#9C3B22]"
               }`}
             >
               {loading ? (
@@ -181,7 +181,7 @@ try {
         </form>
         <p className="text mt-6 text-center text-sm text-gray-600">
           Don't have an account?{" "}
-          <Link href="/register" className="font-medium text-blue-600 hover:text-blue-500">
+          <Link href="/register" className="font-medium text-[#9C3B22] hover:text-[#9C3B22]">
             Sign Up
           </Link>
         </p>

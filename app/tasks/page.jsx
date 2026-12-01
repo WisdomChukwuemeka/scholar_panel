@@ -135,7 +135,7 @@ export default function EditorTasks() {
 
   const statusConfig = {
     pending: { color: 'bg-amber-50 text-amber-700 border-amber-200', label: 'Pending Review', icon: Circle },
-    in_progress: { color: 'bg-blue-50 text-blue-700 border-blue-200', label: 'In Progress', icon: PlayCircle },
+    in_progress: { color: 'bg-[#F6E8E2] text-[#7C2D18] border-[#E3DACB]', label: 'In Progress', icon: PlayCircle },
     completed: { color: 'bg-emerald-50 text-emerald-700 border-emerald-200', label: 'Completed', icon: CheckCircle2 },
     rejected: { color: 'bg-rose-50 text-rose-700 border-rose-200', label: 'Rejected', icon: Circle },
   };
@@ -179,7 +179,7 @@ export default function EditorTasks() {
               transition={{ delay: 0.3, duration: 0.7 }}
               className="mb-6 bg-white p-8 rounded-full shadow-2xl"
             >
-              <UserRound className="w-32 h-32 text-indigo-600" />
+              <UserRound className="w-32 h-32 text-[#9C3B22]" />
             </motion.div>
 
             <div className="flex gap-6 mt-4">
@@ -194,7 +194,7 @@ export default function EditorTasks() {
                     duration: 1.2 + i * 0.2,
                   }}
                 >
-                  <Book className="w-10 h-10 text-indigo-600 opacity-80" />
+                  <Book className="w-10 h-10 text-[#9C3B22] opacity-80" />
                 </motion.div>
               ))}
             </div>
@@ -218,7 +218,7 @@ export default function EditorTasks() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 py-12 px-4">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-[#F0EAE0] to-[#FAF8F3] py-12 px-4">
       <AnimatePresence>
         {notification && (
           <motion.div
@@ -243,8 +243,8 @@ export default function EditorTasks() {
           className="text-center mb-12"
         >
           <div className="flex items-center justify-center gap-3 mb-4">
-            <FileText className="w-10 h-10 text-indigo-600" />
-            <h1 className="text-5xl font-bold bg-gradient-to-r from-indigo-600 to-blue-600 bg-clip-text text-transparent">
+            <FileText className="w-10 h-10 text-[#9C3B22]" />
+            <h1 className="h-section font-bold bg-gradient-to-r from-[#9C3B22] to-[#1E4A38] bg-clip-text text-transparent">
               Editorial Tasks
             </h1>
           </div>
@@ -256,7 +256,7 @@ export default function EditorTasks() {
             <motion.div 
               animate={{ rotate: 360 }}
               transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-              className="inline-block rounded-full h-16 w-16 border-4 border-indigo-200 border-t-indigo-600"
+              className="inline-block rounded-full h-16 w-16 border-4 border-[#E3DACB] border-t-[#9C3B22]"
             />
             <p className="mt-6 text-xl text-slate-600 font-medium">Loading your tasks...</p>
           </div>
@@ -291,7 +291,7 @@ export default function EditorTasks() {
                       }`}
                   >
                     {/* Card Header */}
-                    <div className="bg-gradient-to-r from-indigo-600 to-blue-600 px-8 py-6">
+                    <div className="bg-gradient-to-r from-[#9C3B22] to-[#9C3B22] px-8 py-6">
                       <div className="flex justify-between items-start">
                         <h2 className="text-2xl font-bold text-white pr-4">{task.title}</h2>
                         <span className={`px-4 py-2 rounded-xl font-semibold text-sm border-2 backdrop-blur-sm bg-white/90 flex items-center gap-2 ${cfg.color}`}>
@@ -303,14 +303,14 @@ export default function EditorTasks() {
 
                     <div className="p-8">
                       {/* Description */}
-                      <p className="text-lg text-slate-700 mb-8 leading-relaxed border-l-4 border-indigo-200 pl-6 py-2 bg-indigo-50/30 rounded-r-lg">
+                      <p className="text-lg text-slate-700 mb-8 leading-relaxed border-l-4 border-[#E3DACB] pl-6 py-2 bg-[#F6E8E2]/30 rounded-r-lg">
                         {task.description}
                       </p>
 
                       {/* Meta Information */}
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
                         <div className="flex items-center gap-3 bg-slate-50 px-5 py-4 rounded-xl border border-slate-200">
-                          <User className="w-5 h-5 text-indigo-600 flex-shrink-0" />
+                          <User className="w-5 h-5 text-[#9C3B22] flex-shrink-0" />
                           <div>
                             <p className="text-xs text-slate-500 font-medium uppercase tracking-wide">Assigned By</p>
                             <p className="text-slate-800 font-semibold">
@@ -319,7 +319,7 @@ export default function EditorTasks() {
                           </div>
                         </div>
                         <div className="flex items-center gap-3 bg-slate-50 px-5 py-4 rounded-xl border border-slate-200">
-                          <Calendar className="w-5 h-5 text-indigo-600 flex-shrink-0" />
+                          <Calendar className="w-5 h-5 text-[#9C3B22] flex-shrink-0" />
                           <div>
                             <p className="text-xs text-slate-500 font-medium uppercase tracking-wide">Due Date</p>
                             <p className="text-slate-800 font-semibold">{formatDate(task.due_date)}</p>
@@ -341,10 +341,10 @@ export default function EditorTasks() {
                       {/* Timeline */}
                       <div className="bg-slate-50 rounded-2xl p-8 mb-8 border border-slate-200">
                         <h3 className="text-lg font-bold text-slate-800 mb-6 flex items-center gap-2">
-                          <Clock className="w-5 h-5 text-indigo-600" />
+                          <Clock className="w-5 h-5 text-[#9C3B22]" />
                           Task Timeline
                         </h3>
-                        <div className="relative pl-8 before:absolute before:left-3 before:top-2 before:bottom-2 before:w-0.5 before:bg-gradient-to-b before:from-indigo-400 before:to-indigo-200">
+                        <div className="relative pl-8 before:absolute before:left-3 before:top-2 before:bottom-2 before:w-0.5 before:bg-gradient-to-b before:from-[#9C3B22] before:to-[#E3DACB]">
                           {[
                             { date: task.created_at ? formatDate(task.created_at) : 'N/A', desc: 'Task created and assigned', completed: true },
                             { date: task.status !== 'pending' ? formatDate(task.updated_at || new Date()) : '', desc: 'Work started', completed: task.status !== 'pending' },
@@ -354,7 +354,7 @@ export default function EditorTasks() {
                             <div key={index} className="mb-8 last:mb-0 relative">
                               <div className={`absolute left-[-32px] flex items-center justify-center w-6 h-6 rounded-full border-2 
                                 ${event.completed 
-                                  ? 'bg-indigo-600 border-indigo-600' 
+                                  ? 'bg-[#9C3B22] border-[#9C3B22]' 
                                   : 'bg-white border-slate-300'
                                 }`}>
                                 {event.completed && <CheckCircle2 className="w-4 h-4 text-white" />}
@@ -397,7 +397,7 @@ export default function EditorTasks() {
                             whileTap={{ scale: 0.98 }}
                             onClick={() => handleInProgress(task.id)}
                             disabled={submitting}
-                            className="bg-gradient-to-r from-blue-600 to-blue-700 text-white px-8 py-4 rounded-xl hover:from-blue-700 hover:to-blue-800 disabled:opacity-50 disabled:cursor-not-allowed font-semibold shadow-lg hover:shadow-xl transition-all flex items-center gap-2"
+                            className="bg-gradient-to-r from-[#9C3B22] to-[#7C2D18] text-white px-8 py-4 rounded-xl hover:from-[#7C2D18] hover:to-[#7C2D18] disabled:opacity-50 disabled:cursor-not-allowed font-semibold shadow-lg hover:shadow-xl transition-all flex items-center gap-2"
                           >
                             <PlayCircle className="w-5 h-5" />
                             Start Working
@@ -406,14 +406,14 @@ export default function EditorTasks() {
                         {isActive && (
                           <>
                             {replyingTo === task.id ? (
-                              <div className="w-full space-y-4 bg-gradient-to-br from-slate-50 to-indigo-50 p-8 rounded-2xl border-2 border-indigo-200">
+                              <div className="w-full space-y-4 bg-gradient-to-br from-slate-50 to-[#FAF8F3] p-8 rounded-2xl border-2 border-[#E3DACB]">
                                 <label className="block text-sm font-bold text-slate-700 mb-2">Your Completion Notes</label>
                                 <textarea
                                   rows={5}
                                   value={replyMessage}
                                   onChange={(e) => setReplyMessage(e.target.value)}
                                   placeholder="Describe what you've completed and any important details..."
-                                  className="w-full p-5 border-2 border-indigo-200 rounded-xl focus:ring-4 focus:ring-indigo-100 focus:border-indigo-500 resize-none text-slate-700 placeholder-slate-400 bg-white"
+                                  className="w-full p-5 border-2 border-[#E3DACB] rounded-xl focus:ring-4 focus:ring-[#F0EAE0] focus:border-[#9C3B22] resize-none text-slate-700 placeholder-slate-400 bg-white"
                                   disabled={submitting}
                                 />
                                 <div className="flex gap-3">
@@ -446,7 +446,7 @@ export default function EditorTasks() {
                                 whileHover={{ scale: 1.02 }}
                                 whileTap={{ scale: 0.98 }}
                                 onClick={() => setReplyingTo(task.id)}
-                                className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-8 py-4 rounded-xl hover:from-indigo-700 hover:to-purple-700 font-semibold shadow-lg hover:shadow-xl transition-all flex items-center gap-2"
+                                className="bg-gradient-to-r from-[#9C3B22] to-purple-600 text-white px-8 py-4 rounded-xl hover:from-[#7C2D18] hover:to-purple-700 font-semibold shadow-lg hover:shadow-xl transition-all flex items-center gap-2"
                               >
                                 <CheckCircle2 className="w-5 h-5" />
                                 Complete Task
@@ -477,9 +477,9 @@ export default function EditorTasks() {
               >
                 ← Previous
               </motion.button>
-              <div className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-indigo-50 to-blue-50 rounded-xl border-2 border-indigo-200">
+              <div className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-[#F6E8E2] to-[#F6E8E2] rounded-xl border-2 border-[#E3DACB]">
                 <span className="text-slate-600 font-medium">Page</span>
-                <span className="text-indigo-600 font-bold text-lg">{currentPage}</span>
+                <span className="text-[#9C3B22] font-bold text-lg">{currentPage}</span>
                 <span className="text-slate-600 font-medium">of</span>
                 <span className="text-slate-700 font-bold text-lg">{totalPages}</span>
               </div>
@@ -488,7 +488,7 @@ export default function EditorTasks() {
                 whileTap={{ scale: 0.95 }}
                 onClick={() => fetchTasks(currentPage + 1)}
                 disabled={!nextPage}
-                className="bg-gradient-to-r from-indigo-600 to-blue-600 text-white px-6 py-3 rounded-xl hover:from-indigo-700 hover:to-blue-700 disabled:opacity-40 disabled:cursor-not-allowed font-semibold shadow-md transition-all"
+                className="bg-gradient-to-r from-[#9C3B22] to-[#9C3B22] text-white px-6 py-3 rounded-xl hover:from-[#7C2D18] hover:to-[#7C2D18] disabled:opacity-40 disabled:cursor-not-allowed font-semibold shadow-md transition-all"
               >
                 Next →
               </motion.button>

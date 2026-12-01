@@ -127,7 +127,7 @@ export default function PublicationListPage() {
           onClick={(e) => handlePagination(e, i)}
           className={`px-3 py-1 rounded-md text-sm font-medium transition-colors duration-150 ${
             currentPage === i
-              ? "bg-indigo-600 text-white"
+              ? "bg-[#9C3B22] text-white"
               : "bg-gray-200 text-gray-700 hover:bg-gray-300"
           }`}
         >
@@ -144,7 +144,7 @@ export default function PublicationListPage() {
           onClick={(e) => handlePagination(e, totalPages)}
           className={`px-3 py-1 rounded-md text-sm font-medium ${
             currentPage === totalPages
-              ? "bg-indigo-600 text-white"
+              ? "bg-[#9C3B22] text-white"
               : "bg-gray-200 text-gray-700 hover:bg-gray-300"
           }`}
         >
@@ -166,7 +166,7 @@ export default function PublicationListPage() {
   }, [search]);
 
   // ✅ Updated render: never return early
-  const colors = ["bg-blue-500", "bg-red-500", "bg-green-500", "bg-yellow-500"];
+  const colors = ["bg-[#9C3B22]", "bg-red-500", "bg-green-500", "bg-yellow-500"];
 
   return (
   
@@ -200,11 +200,11 @@ export default function PublicationListPage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder={`Search by ${placeholder}`}
-                className="px-3 py-2 border border-gray-300 rounded-l-md focus:ring-2 focus:ring-indigo-500 focus:outline-none w-full sm:w-64"
+                className="px-3 py-2 border border-gray-300 rounded-l-md focus:ring-2 focus:ring-[#9C3B22] focus:outline-none w-full sm:w-64"
               />
               <button
                 type="submit"
-                className="px-4 py-2 bg-indigo-600 text-white text-sm rounded-r-md hover:bg-indigo-700"
+                className="px-4 py-2 bg-[#9C3B22] text-white text-sm rounded-r-md hover:bg-[#7C2D18]"
               >
                 Search
               </button>
@@ -234,7 +234,7 @@ export default function PublicationListPage() {
                   <div className="flex space-x-4">
                     <button
                       onClick={() => router.push(`/publications/${pub.id}`)}
-                      className="text-indigo-600 hover:text-indigo-800 font-medium text-sm transition-colors duration-150 cursor-pointer"
+                      className="text-[#9C3B22] hover:text-[#7C2D18] font-medium text-sm transition-colors duration-150 cursor-pointer"
                     >
                       View
                     </button>
@@ -248,7 +248,7 @@ export default function PublicationListPage() {
                   onClick={(e) => handlePagination(e, currentPage - 1)}
                   className={`px-3 py-1 rounded-md text-sm font-medium ${
                     prevPage
-                      ? "bg-indigo-600 text-white hover:bg-indigo-700"
+                      ? "bg-[#9C3B22] text-white hover:bg-[#7C2D18]"
                       : "bg-gray-400 text-white cursor-not-allowed"
                   }`}
                 >
@@ -262,7 +262,7 @@ export default function PublicationListPage() {
                   onClick={(e) => handlePagination(e, currentPage + 1)}
                   className={`px-3 py-1 rounded-md text-sm font-medium ${
                     nextPage
-                      ? "bg-indigo-600 text-white hover:bg-indigo-700"
+                      ? "bg-[#9C3B22] text-white hover:bg-[#7C2D18]"
                       : "bg-gray-400 text-white cursor-not-allowed"
                   }`}
                 >

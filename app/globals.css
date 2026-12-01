@@ -2,60 +2,78 @@
 @import "bootstrap-icons/font/bootstrap-icons.css";
 
 /*
-  Journivo — Kimpact-style editorial design system
-  ------------------------------------------------
-  Palette (style inspiration only, from kimpact.org.ng — no content,
-  images or logo copied): bright royal blue #0E64CC, mid blue #00549F,
-  dark navy #063B73, logo navy #0A2458, pale blue-grey #DBE9F5,
-  white, gold accent #EDBE87, brick red #A52A2A for tiny LEARN MORE links.
-  Fonts: Playfair Display (high-contrast Didone-style serif, headings)
-  + Inter (clean sans, body / UI), loaded in app/layout.js via next/font.
-  Buttons are flat fully-rounded pills; cards are flat, square-cornered,
-  with a thin gold left border; sections are flat solid colour blocks.
+  Journivo — "Paper & Ink" editorial design system (2026-12-01 restyle)
+  ------------------------------------------------------------------------
+  A fresh direction, different from the earlier navy-teal version and from
+  the royal-blue/gold Kimpact-style version: a modern, clean, inspiring
+  academic journal look, like the printed page — warm paper, deep ink,
+  a rust-red accent and a deep pine secondary. No royal blue, no gold.
+  Fonts: Newsreader (editorial serif, headings) + Inter (clean sans,
+  body / UI), loaded in app/layout.js via next/font.
+
+  Palette:
+    paper  #FAF8F3  warm paper page background
+    ink    #1C1A16  warm near-black text
+    muted  #5B5344  warm grey-brown secondary text
+    rust   #9C3B22  primary accent (buttons, links, highlights)
+    rust-deep #7C2D18
+    pine   #1E4A38  secondary deep green (dark sections, badges)
+    sand   #F0EAE0  tinted surface
+    line   #E3DACB  hairline borders
+
+  Responsive rules (hard requirement): fluid type with clamp(), fluid
+  container, auto-fit grids, no fixed pixel widths on layout elements,
+  no horizontal overflow. Every page uses .wrap for its container.
 */
 
 :root {
-  --background: #ffffff;
-  --foreground: #0A2458;
-  --navy-950: #0A2458;
-  --navy-900: #063B73;
-  --navy-800: #063B73;
-  --navy-700: #00549F;
-  --blue-600: #0E64CC;
-  --accent-500: #0E64CC;
-  --accent-400: #0E64CC;
-  --accent-300: #00549F;
-  --blue-400: #0E64CC;
-  --gold-500: #EDBE87;
+  --background: #FAF8F3;
+  --foreground: #1C1A16;
+  --paper: #FAF8F3;
+  --ink: #1C1A16;
+  --muted: #5B5344;
+  --rust: #9C3B22;
+  --rust-deep: #7C2D18;
+  --rust-soft: #F6E8E2;
+  --pine: #1E4A38;
+  --pine-deep: #143527;
+  --sand: #F0EAE0;
+  --line: #E3DACB;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-navy-950: var(--navy-950);
-  --color-navy-900: var(--navy-900);
-  --color-navy-800: var(--navy-800);
-  --color-navy-700: var(--navy-700);
-  --color-accent-500: var(--accent-500);
-  --color-accent-400: var(--accent-400);
-  --color-accent-300: var(--accent-300);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rust: var(--rust);
+  --color-rust-deep: var(--rust-deep);
+  --color-rust-soft: var(--rust-soft);
+  --color-pine: var(--pine);
+  --color-pine-deep: var(--pine-deep);
+  --color-sand: var(--sand);
+  --color-line: var(--line);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
 }
 
 html {
   scroll-behavior: smooth;
+  /* Never allow horizontal overflow on any screen size. */
+  overflow-x: clip;
 }
 
 body {
   font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  background: #ffffff;
-  color: #0A2458;
+  background: #FAF8F3;
+  color: #1C1A16;
   min-height: 100vh;
   margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -65,99 +83,115 @@ body {
 }
 
 h1, h2, h3, .font-display {
-  font-family: var(--font-playfair), Georgia, "Times New Roman", serif;
+  font-family: var(--font-newsreader), Georgia, "Times New Roman", serif;
   letter-spacing: -0.01em;
 }
 
 ::selection {
-  background: rgba(14, 100, 204, 0.25);
+  background: rgba(156, 59, 34, 0.22);
 }
 
 /* ---------- Shared utilities ---------- */
 
 @layer utilities {
+  /* Fluid container — one container for the whole site, fits phone to
+     ultra-wide: full width with breathing room, capped at 80rem. */
+  .wrap {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Fluid type scale — grows smoothly with the viewport, never clips. */
+  .h-display {
+    font-size: clamp(2.4rem, 4.5vw + 1rem, 4.25rem);
+    line-height: 1.04;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .h-section {
+    font-size: clamp(1.9rem, 2.6vw + 0.9rem, 3rem);
+    line-height: 1.1;
+    font-weight: 600;
+  }
+
+  .h-card {
+    font-size: clamp(1.15rem, 0.4vw + 1rem, 1.35rem);
+    line-height: 1.3;
+    font-weight: 600;
+  }
+
+  .lead {
+    font-size: clamp(1.05rem, 0.6vw + 0.85rem, 1.25rem);
+    line-height: 1.65;
+  }
+
   .text {
     @apply text-base md:text-lg lg:text-xl;
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 w-fit h-fit px-4 py-2.5 rounded-full font-semibold transition-all duration-300;
+    @apply inline-flex items-center justify-center gap-2 w-fit h-fit px-5 py-2.5 rounded-xl font-semibold transition-all duration-300;
   }
 
   .btn-primary {
-    @apply bg-[#0E64CC] text-white hover:bg-[#00549F];
+    @apply bg-[#9C3B22] text-white hover:bg-[#7C2D18] shadow-sm;
   }
 
-  .btn-navy {
-    @apply bg-[#063B73] text-white hover:bg-[#00549F];
+  .btn-pine {
+    @apply bg-[#1E4A38] text-white hover:bg-[#143527] shadow-sm;
+  }
+
+  .btn-outline {
+    @apply border border-[#1C1A16]/25 bg-white text-[#1C1A16] hover:border-[#9C3B22] hover:text-[#9C3B22];
   }
 
   .btn-ghost-light {
     @apply border border-white/40 bg-white/10 text-white backdrop-blur hover:bg-white/20 hover:border-white/60;
   }
 
+  /* White card on paper: warm hairline, soft shadow, rounded corners. */
+  .card {
+    @apply rounded-2xl border border-[#E3DACB] bg-white shadow-sm shadow-[#1C1A16]/5;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-[#1C1A16]/10;
+  }
+
   .glass-card {
-    @apply border border-slate-900/10 border-l-4 border-l-[#EDBE87] bg-white;
+    @apply rounded-2xl border border-[#E3DACB] bg-white shadow-sm;
   }
 
   .glass-dark {
     @apply border border-white/10 bg-white/5 backdrop-blur;
   }
 
-  /* Kimpact-style flat gold-edged card */
-  .gold-card {
-    @apply border border-slate-900/10 border-l-4 border-l-[#EDBE87] bg-white;
-  }
-
-  /* Small-caps letter-spaced sans section label, Kimpact style */
+  /* Small-caps letter-spaced sans section label, rust. */
   .section-label {
-    @apply text-[13px] font-bold uppercase tracking-[0.22em] text-[#00549F];
+    @apply text-[13px] font-bold uppercase tracking-[0.22em] text-[#9C3B22];
   }
 
   .gradient-text {
-    background: linear-gradient(92deg, #00549F 0%, #0E64CC 55%, #063B73 100%);
+    background: linear-gradient(92deg, #9C3B22 0%, #1E4A38 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
   .eyebrow {
-    @apply inline-flex items-center gap-2 rounded-full border border-[#0E64CC]/30 bg-[#DBE9F5] px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#00549F];
+    @apply inline-flex items-center gap-2 rounded-full border border-[#9C3B22]/25 bg-[#F6E8E2] px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#9C3B22];
   }
 
   .li-hover {
-    @apply relative cursor-pointer after:content-[''] after:absolute after:h-[2px] after:w-0 after:left-0 after:-bottom-1 after:rounded-full after:bg-[#EDBE87] after:transition-all after:duration-300 hover:after:w-full;
+    @apply relative cursor-pointer after:content-[''] after:absolute after:h-[2px] after:w-0 after:left-0 after:-bottom-1 after:rounded-full after:bg-[#9C3B22] after:transition-all after:duration-300 hover:after:w-full;
   }
-}
 
-@keyframes marquee {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(-50%); }
-}
-
-.marquee {
-  display: flex;
-  animation: marquee 45s linear infinite;
-  width: max-content;
-}
-.marquee:hover {
-  animation-play-state: paused;
-}
-
-@keyframes float-slow {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-.float-slow {
-  animation: float-slow 6s ease-in-out infinite;
-}
-
-@keyframes glow-pulse {
-  0%, 100% { opacity: 0.55; }
-  50% { opacity: 1; }
-}
-.glow-pulse {
-  animation: glow-pulse 5s ease-in-out infinite;
+  /* Auto-fit grid: columns shrink and wrap instead of overflowing. */
+  .grid-fit {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1.5rem;
+  }
 }
 
 /* Images: always fit their frame, never stretch or overflow */
@@ -173,7 +207,7 @@ img, video {
 /* Accessible focus state, site-wide */
 a:focus-visible, button:focus-visible, input:focus-visible,
 textarea:focus-visible, select:focus-visible {
-  outline: 3px solid rgba(14, 100, 204, 0.65);
+  outline: 3px solid rgba(156, 59, 34, 0.65);
   outline-offset: 2px;
   border-radius: 6px;
 }
@@ -181,10 +215,10 @@ textarea:focus-visible, select:focus-visible {
 /* Guided-tour highlight — applied by JournivoGuide to the real element
    being pointed at, then removed when the tour moves on. */
 .journivo-tour-highlight {
-  outline: 3px solid #0E64CC !important;
+  outline: 3px solid #9C3B22 !important;
   outline-offset: 6px;
   border-radius: 16px;
-  box-shadow: 0 0 0 6px rgba(14, 100, 204, 0.22), 0 20px 45px rgba(10, 22, 51, 0.25);
+  box-shadow: 0 0 0 6px rgba(156, 59, 34, 0.22), 0 20px 45px rgba(28, 26, 22, 0.25);
   position: relative;
   z-index: 70;
   transition: box-shadow 0.3s ease, outline 0.3s ease;
@@ -192,5 +226,4 @@ textarea:focus-visible, select:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .marquee, .float-slow, .glow-pulse { animation: none; }
 }

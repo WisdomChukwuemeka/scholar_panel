@@ -636,8 +636,8 @@
 //     onChange={handleChange}
 //     className="w-full px-4 py-3 border-2 border-dashed border-gray-300 rounded-lg text-sm text-gray-600 
 //     file:mr-4 file:py-2 file:px-6 file:rounded-full file:border-0 file:text-sm file:font-semibold 
-//     file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 file:cursor-pointer cursor-pointer
-//     hover:border-blue-400 transition duration-200"
+//     file:bg-[#F6E8E2] file:text-[#7C2D18] hover:file:bg-[#F6E8E2] file:cursor-pointer cursor-pointer
+//     hover:border-[#9C3B22] transition duration-200"
 //   />
 
 //   {formData.cover_image && (

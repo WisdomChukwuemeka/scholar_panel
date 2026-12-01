@@ -74,7 +74,7 @@ const VerifyPasscodeForm = () => {
               onChange={handleChange}
               placeholder="Enter your email"
               required
-              className="mt-1 block w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="mt-1 block w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#9C3B22]"
             />
           </div>
           <div className="mb-4">
@@ -86,7 +86,7 @@ const VerifyPasscodeForm = () => {
               name="role"
               value={data.role}
               onChange={handleChange}
-              className="mt-1 block w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="mt-1 block w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#9C3B22]"
             >
               <option value="admin">Admin</option>
               <option value="publisher">Publisher</option>
@@ -106,14 +106,14 @@ const VerifyPasscodeForm = () => {
               onChange={handleChange}
               placeholder="Enter passcode"
               required
-              className="mt-1 block w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="mt-1 block w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#9C3B22]"
             />
           </div>
           <button
             type="submit"
             disabled={isLoading}
             className={`w-full py-2 px-4 rounded-md text-white ${
-              isLoading ? 'bg-gray-400 cursor-not-allowed' : 'bg-blue-600 hover:bg-blue-700'
+              isLoading ? 'bg-gray-400 cursor-not-allowed' : 'bg-[#9C3B22] hover:bg-[#7C2D18]'
             }`}
           >
             {isLoading ? 'Verifying...' : 'Verify Passcode'}

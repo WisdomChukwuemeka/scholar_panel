@@ -82,7 +82,7 @@ export default function PublicationDetail() {
     return (
       <div className="flex justify-center items-center min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
         <div className="text-center space-y-4">
-          <div className="w-16 h-16 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto"></div>
+          <div className="w-16 h-16 border-4 border-[#9C3B22] border-t-transparent rounded-full animate-spin mx-auto"></div>
           <p className="text-gray-600 text-lg font-medium animate-pulse">
             Loading publication...
           </p>
@@ -125,9 +125,9 @@ export default function PublicationDetail() {
           className="mb-8"
         >
           <nav className="flex items-center space-x-2 text-sm text-gray-500">
-            <Link href="/" className="hover:text-blue-600 transition-colors">Home</Link>
+            <Link href="/" className="hover:text-[#9C3B22] transition-colors">Home</Link>
             <span>/</span>
-            <Link href="/publications/list" className="hover:text-blue-600 transition-colors">Publications</Link>
+            <Link href="/publications/list" className="hover:text-[#9C3B22] transition-colors">Publications</Link>
             <span>/</span>
             <span className="text-gray-700 font-medium">{publication.category_labels}</span>
           </nav>
@@ -168,7 +168,7 @@ export default function PublicationDetail() {
           <div className="p-8 lg:p-12 space-y-8">
             {/* Title */}
             <div className="space-y-3 border-b border-gray-100 pb-6">
-              <div className="inline-block px-4 py-1.5 bg-blue-50 text-blue-700 text-xs font-semibold rounded-full uppercase tracking-wide">
+              <div className="inline-block px-4 py-1.5 bg-[#F6E8E2] text-[#7C2D18] text-xs font-semibold rounded-full uppercase tracking-wide">
                 Research Article
               </div>
               <h1 className="font-serif text-3xl lg:text-4xl font-bold text-gray-900 leading-tight">
@@ -213,7 +213,7 @@ export default function PublicationDetail() {
             </div>
 
             {/* Abstract */}
-            <div className="space-y-3 bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-xl">
+            <div className="space-y-3 bg-[#F6E8E2] border-l-4 border-[#9C3B22] p-6 rounded-r-xl">
               <h2 className="text-lg font-bold text-gray-900 uppercase tracking-wide">Abstract</h2>
               <p className="text-gray-700 leading-relaxed text-justify">
                 {publication.abstract}
@@ -235,8 +235,8 @@ export default function PublicationDetail() {
                   onClick={handleLike}
                   className={`group flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all duration-200 ${
                     liked 
-                      ? "bg-blue-100 text-blue-700 shadow-sm" 
-                      : "bg-white text-gray-600 hover:bg-blue-50 hover:text-blue-600 hover:shadow-md"
+                      ? "bg-[#F6E8E2] text-[#7C2D18] shadow-sm" 
+                      : "bg-white text-gray-600 hover:bg-[#F6E8E2] hover:text-[#9C3B22] hover:shadow-md"
                   }`}
                 >
                   <ThumbsUp size={20} className="group-hover:scale-110 transition-transform" />
@@ -348,7 +348,7 @@ export default function PublicationDetail() {
                     download
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 text-white px-6 py-3 rounded-lg font-medium shadow-md hover:shadow-lg transition-all duration-200"
+                    className="group flex items-center gap-2 bg-gradient-to-r from-[#9C3B22] to-[#7C2D18] hover:from-[#7C2D18] hover:to-[#7C2D18] text-white px-6 py-3 rounded-lg font-medium shadow-md hover:shadow-lg transition-all duration-200"
                   >
                     <svg className="w-5 h-5 group-hover:translate-y-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />

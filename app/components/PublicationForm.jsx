@@ -234,7 +234,7 @@ const validateForm = () => {
   };
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-slate-50 via-blue-50 to-indigo-50 py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-linear-to-br from-slate-50 via-[#F0EAE0] to-[#FAF8F3] py-12 px-4 sm:px-6 lg:px-8">
       <ToastContainer position="top-right" autoClose={5000} theme="colored" />
       
       <div className="max-w-5xl mx-auto">
@@ -246,14 +246,14 @@ const validateForm = () => {
           <p className="text-lg text-gray-600">
             Complete the form below to submit your research for review
           </p>
-          <div className="mt-4 h-1 w-24 bg-linear-to-r from-blue-600 to-indigo-600 mx-auto rounded-full"></div>
+          <div className="mt-4 h-1 w-24 bg-linear-to-r from-[#9C3B22] to-[#9C3B22] mx-auto rounded-full"></div>
         </div>
 
         {/* Form Container */}
         <div className="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
-          <div className="bg-linear-to-r from-blue-600 to-indigo-600 px-8 py-6">
+          <div className="bg-linear-to-r from-[#9C3B22] to-[#9C3B22] px-8 py-6">
             <h2 className="text-2xl font-semibold text-white">Publication Details</h2>
-            <p className="text-blue-100 mt-1">All fields marked with * are required</p>
+            <p className="text-[#F6E8E2] mt-1">All fields marked with * are required</p>
           </div>
 
           <form onSubmit={handleSubmit} className="p-8 space-y-8">
@@ -264,7 +264,7 @@ const validateForm = () => {
               transition={{ duration: 0.5 }}
               className="space-y-6"
             >
-              <div className="border-l-4 border-blue-600 pl-4">
+              <div className="border-l-4 border-[#9C3B22] pl-4">
                 <h3 className="text-xl font-semibold text-gray-900">Basic Information</h3>
                 <p className="text-sm text-gray-500 mt-1">Provide the fundamental details of your publication</p>
               </div>
@@ -279,7 +279,7 @@ const validateForm = () => {
                   name="title"
                   value={formData.title}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200 text-gray-900"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-[#9C3B22] focus:border-transparent transition duration-200 text-gray-900"
                   placeholder="Enter your publication title"
                   required
                 />
@@ -306,7 +306,7 @@ const validateForm = () => {
                   name="category_name"
                   value={formData.category_name}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200 text-gray-900 bg-white"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-[#9C3B22] focus:border-transparent transition duration-200 text-gray-900 bg-white"
                   required
                 >
                   <option value="">Select a category</option>
@@ -333,7 +333,7 @@ const validateForm = () => {
                   name="keywords"
                   value={formData.keywords}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200 text-gray-900"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-[#9C3B22] focus:border-transparent transition duration-200 text-gray-900"
                   placeholder="e.g., machine learning, neural networks, AI (comma-separated)"
                 />
                 <p className="text-xs text-gray-500">Separate keywords with commas (maximum 10)</p>
@@ -347,7 +347,7 @@ const validateForm = () => {
               transition={{ duration: 0.5, delay: 0.1 }}
               className="space-y-6 pt-6 border-t border-gray-200"
             >
-              <div className="border-l-4 border-indigo-600 pl-4">
+              <div className="border-l-4 border-[#9C3B22] pl-4">
                 <h3 className="text-xl font-semibold text-gray-900">Content Details</h3>
                 <p className="text-sm text-gray-500 mt-1">Provide the abstract and full content of your work</p>
               </div>
@@ -361,7 +361,7 @@ const validateForm = () => {
                   name="abstract"
                   value={formData.abstract}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200 text-gray-900 resize-none"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-[#9C3B22] focus:border-transparent transition duration-200 text-gray-900 resize-none"
                   rows="5"
                   placeholder="Provide a concise summary of your publication"
                   required
@@ -391,7 +391,7 @@ const validateForm = () => {
                   name="content"
                   value={formData.content}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200 text-gray-900 resize-none"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-[#9C3B22] focus:border-transparent transition duration-200 text-gray-900 resize-none"
                   rows="10"
                   placeholder="Enter the complete content of your publication"
                   required
@@ -422,7 +422,7 @@ const validateForm = () => {
     name="co_authors_input"
     value={formData.co_authors_input}
     onChange={handleChange}
-    className="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500"
+    className="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-[#9C3B22]"
     placeholder="e.g. John Doe, Jane Smith (comma-separated names)"
   />
   <p className="text-xs text-gray-500">
@@ -441,7 +441,7 @@ const validateForm = () => {
     value={formData.volume}
     onChange={handleChange}
     className="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm 
-    focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200 text-gray-900"
+    focus:ring-2 focus:ring-[#9C3B22] focus:border-transparent transition duration-200 text-gray-900"
     placeholder="e.g., Volume 1, Vol. 2"
   />
   <p className="text-xs text-gray-500">Enter the book or journal volume.</p>
@@ -474,8 +474,8 @@ const validateForm = () => {
                     onChange={handleChange}
                     className="w-full px-4 py-3 border-2 border-dashed border-gray-300 rounded-lg text-sm text-gray-600 
                     file:mr-4 file:py-2 file:px-6 file:rounded-full file:border-0 file:text-sm file:font-semibold 
-                    file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 file:cursor-pointer cursor-pointer
-                    hover:border-blue-400 transition duration-200"
+                    file:bg-[#F6E8E2] file:text-[#7C2D18] hover:file:bg-[#F6E8E2] file:cursor-pointer cursor-pointer
+                    hover:border-[#9C3B22] transition duration-200"
                   />
                 </div>
                 <p className="text-xs text-gray-500">Accepted formats: PDF, DOC, DOCX</p>
@@ -538,8 +538,8 @@ const validateForm = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-linear-to-r from-blue-600 to-indigo-600 text-white font-semibold py-4 px-6 rounded-lg 
-                shadow-lg hover:shadow-xl hover:from-blue-700 hover:to-indigo-700 
+                className="w-full bg-linear-to-r from-[#9C3B22] to-[#9C3B22] text-white font-semibold py-4 px-6 rounded-lg 
+                shadow-lg hover:shadow-xl hover:from-[#7C2D18] hover:to-[#7C2D18] 
                 disabled:from-gray-400 disabled:to-gray-500 disabled:cursor-not-allowed 
                 transform transition duration-200 hover:scale-[1.02] active:scale-[0.98]
                 flex items-center justify-center gap-2"
@@ -571,7 +571,7 @@ const validateForm = () => {
         {/* Footer Note */}
         <div className="mt-8 text-center">
           <p className="text-sm text-gray-600">
-            Need help? Contact our support team at <span className="text-blue-600 font-medium">support@Scippra.com</span>
+            Need help? Contact our support team at <span className="text-[#9C3B22] font-medium">wisdomchukwuemeka97@gmail.com</span>
           </p>
         </div>
       </div>

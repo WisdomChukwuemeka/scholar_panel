@@ -85,7 +85,7 @@
 //         <p className="text-red-500">Error: {error}</p>
 //         <button
 //           onClick={() => setError(null)}
-//           className="mt-2 text-blue-600 underline"
+//           className="mt-2 text-[#9C3B22] underline"
 //         >
 //           Try Again
 //         </button>
@@ -103,7 +103,7 @@
 //           onClick={() => handlePayment('review_fee')}
 //           disabled={loading}
 //           className={`w-full p-2 rounded text-white font-medium ${
-//             loading ? 'bg-gray-400 cursor-not-allowed' : 'bg-blue-600 hover:bg-blue-700'
+//             loading ? 'bg-gray-400 cursor-not-allowed' : 'bg-[#9C3B22] hover:bg-[#7C2D18]'
 //           } transition duration-300`}
 //         >
 //           {loading ? 'Processing...' : 'Pay ₦3,000'}

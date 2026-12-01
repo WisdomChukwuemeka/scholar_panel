@@ -10,7 +10,7 @@ const Check = (props) => (
 );
 
 const Pill = ({ children }) => (
-  <span className="inline-flex items-center gap-2 bg-blue-700 text-white font-medium px-4 py-1.5 rounded-full shadow-md">
+  <span className="inline-flex items-center gap-2 bg-[#7C2D18] text-white font-medium px-4 py-1.5 rounded-full shadow-md">
     <Check className="w-4 h-4" />
     {children}
   </span>
@@ -55,12 +55,12 @@ export default function PlagiarismAndEthicsPolicyPage() {
       <header className="mb-16 text-center bg-white shadow-2xl rounded-3xl py-14 px-10 border-t-8 border-[#3a37ce]">
         <p className="text-sm text-gray-500">Resources</p>
 
-        <h1 className="text-5xl font-bold tracking-wide text-[#1a1a1a] mt-1">
+        <h1 className="h-section font-bold tracking-wide text-[#1a1a1a] mt-1">
           Plagiarism & Ethics Policy
         </h1>
 
         <p className="mt-5 text-gray-700 text-lg leading-relaxed max-w-3xl mx-auto">
-          This policy outlines <em>Scippra</em>&rsquo;s expectations for originality,
+          This policy outlines <em>Journivo</em>&rsquo;s expectations for originality,
           attribution, transparency, and research ethics. All authors must comply
           with these standards before submitting work for review.
         </p>
@@ -102,7 +102,7 @@ export default function PlagiarismAndEthicsPolicyPage() {
         {/* 1 */}
         <Section id="scope" title="1) Scope & Purpose">
           <p>
-            This policy governs all submissions to Scippra, including original
+            This policy governs all submissions to Journivo, including original
             articles, reviews, case studies, data papers, and supplementary
             materials such as figures, videos, datasets, and appendices.
           </p>
@@ -229,8 +229,8 @@ export default function PlagiarismAndEthicsPolicyPage() {
         <Section id="contact" title="13) Contact">
           <p>
             Questions about this policy may be directed to the editorial office at{" "}
-            <a href="mailto:editorial@Scippra.example" className="underline text-[#d4a64a]">
-              editorial@Scippra.example
+            <a href="mailto:wisdomchukwuemeka97@gmail.com" className="underline text-[#9C3B22]">
+              wisdomchukwuemeka97@gmail.com
             </a>.
           </p>
         </Section>

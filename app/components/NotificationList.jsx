@@ -75,7 +75,7 @@ export default function NotificationList() {
         <div className="space-y-4">
           <button
             onClick={handleMarkAllRead}
-            className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
+            className="bg-[#9C3B22] text-white px-4 py-2 rounded hover:bg-[#7C2D18]"
           >
             Mark All as Read
           </button>
@@ -99,7 +99,7 @@ export default function NotificationList() {
                     e.stopPropagation();
                     handleMarkRead(notification.id);
                   }}
-                  className="mt-2 text-blue-600 hover:underline"
+                  className="mt-2 text-[#9C3B22] hover:underline"
                 >
                   Mark as Read
                 </button>
@@ -107,7 +107,7 @@ export default function NotificationList() {
               {notification.related_publication && (
                 <a
                   href={`/publications/${notification.related_publication}`}
-                  className="text-blue-600 hover:underline"
+                  className="text-[#9C3B22] hover:underline"
                   onClick={(e) => e.stopPropagation()}
                 >
                   View Publication

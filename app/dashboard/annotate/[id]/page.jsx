@@ -199,7 +199,7 @@ export default function AnnotatePDFPage() {
 
           <button
             onClick={saveHighlights}
-            className="px-4 py-2 bg-blue-600 text-white rounded"
+            className="px-4 py-2 bg-[#9C3B22] text-white rounded"
           >
             Save
           </button>
@@ -256,7 +256,7 @@ export default function AnnotatePDFPage() {
                                 });
                               hideTip();
                             }}
-                            className="text-blue-600 underline"
+                            className="text-[#9C3B22] underline"
                           >
                             Edit
                           </button>
@@ -298,7 +298,7 @@ export default function AnnotatePDFPage() {
                 {h.content.text?.slice(0, 80)}…
               </p>
               {h.comment?.text && (
-                <p className="mt-2 italic text-blue-600">
+                <p className="mt-2 italic text-[#9C3B22]">
                   "{h.comment.text}"
                 </p>
               )}

@@ -55,7 +55,7 @@ export default function PlagiarismAndEthicsPolicyPage() {
       <header className="mb-16 text-center bg-white shadow-2xl rounded-3xl py-14 px-10 border-t-8 border-[#3a37ce]">
         <p className="text-sm text-gray-500">Resources</p>
 
-        <h1 className="text-5xl font-bold tracking-wide text-[#1a1a1a] mt-1">
+        <h1 className="h-section font-bold tracking-wide text-[#1a1a1a] mt-1">
           Plagiarism & Ethics Policy
         </h1>
 

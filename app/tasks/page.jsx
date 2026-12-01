@@ -244,7 +244,7 @@ export default function EditorTasks() {
         >
           <div className="flex items-center justify-center gap-3 mb-4">
             <FileText className="w-10 h-10 text-[#9C3B22]" />
-            <h1 className="text-5xl font-bold bg-gradient-to-r from-[#9C3B22] to-[#9C3B22] bg-clip-text text-transparent">
+            <h1 className="h-section font-bold bg-gradient-to-r from-[#9C3B22] to-[#1E4A38] bg-clip-text text-transparent">
               Editorial Tasks
             </h1>
           </div>

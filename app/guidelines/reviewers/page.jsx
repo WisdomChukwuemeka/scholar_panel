@@ -52,9 +52,8 @@ export default function ReviewerGuidelines() {
         transition={{ delay: 0.3, duration: 0.6 }}
         className="text-lg text-gray-700 mb-8 text-center"
       >
-        Thank you for serving as a reviewer for Journivo. Your evaluation helps
-        ensure the quality, credibility, and integrity of the research we
-        publish.
+        Thank you for reviewing for Journivo. Your careful reading is what
+        keeps the research we publish trustworthy and worth reading.
       </motion.p>
 
       <div className="space-y-8">
@@ -116,7 +115,7 @@ export default function ReviewerGuidelines() {
         <section>
           <h2 className="text-2xl font-semibold mb-4">5. Timeliness</h2>
           <p className="text-gray-700 leading-relaxed">
-            Reviews should be completed within <strong>2–4 weeks</strong>. If
+            Reviews should be completed within <strong>2 to 4 weeks</strong>. If
             more time is needed, please notify the editor as soon as possible.
           </p>
         </section>
@@ -135,7 +134,7 @@ export default function ReviewerGuidelines() {
         <section>
           <h2 className="text-2xl font-semibold mb-4">7. Anonymity</h2>
           <p className="text-gray-700 leading-relaxed">
-            Journivo uses a <strong>double-blind review process</strong>. Do not
+            Journivo uses a <strong>double blind review process</strong>. Do not
             include your name or identifying details in the review comments or
             document.
           </p>

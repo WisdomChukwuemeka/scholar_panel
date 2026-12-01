@@ -52,9 +52,9 @@ export default function EditorGuidelines() {
         transition={{ delay: 0.3, duration: 0.6 }}
         className="text-lg text-gray-700 mb-8 text-center"
       >
-        Journivo editors ensure the integrity, fairness, and quality of the
-        publication process. These guidelines outline the responsibilities and
-        standards expected of all editors.
+        Journivo editors keep the publication process fair and honest, and
+        make sure good work gets the careful handling it deserves. These
+        guidelines set out what we ask of every editor.
       </motion.p>
 
       <div className="space-y-8">
@@ -94,7 +94,7 @@ export default function EditorGuidelines() {
           <h2 className="text-2xl font-semibold mb-4">4. Managing Peer Review</h2>
           <ul className="list-disc list-inside space-y-2 text-gray-700">
             <li>Select qualified, impartial reviewers with expertise in the subject.</li>
-            <li>Ensure the <strong>double-blind process</strong> is strictly followed.</li>
+            <li>Ensure the <strong>double blind process</strong> is strictly followed.</li>
             <li>Monitor review timelines and send reminders when needed.</li>
             <li>Ensure reviewer comments are constructive and professional.</li>
           </ul>
@@ -102,7 +102,7 @@ export default function EditorGuidelines() {
 
         {/* Section 5 */}
         <section>
-          <h2 className="text-2xl font-semibold mb-4">5. Decision-Making</h2>
+          <h2 className="text-2xl font-semibold mb-4">5. Decision Making</h2>
           <p className="text-gray-700 leading-relaxed">
             Editorial decisions (Accept, Revise, Reject) should balance reviewer
             feedback, originality, and alignment with journal standards. Editors

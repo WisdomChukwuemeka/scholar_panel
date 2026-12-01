@@ -59,7 +59,7 @@ try {
   // Update header instantly
   window.dispatchEvent(new Event("authChange"));
 
-  toast.success("Login successful!");
+  toast.success("You are logged in. Welcome back!");
 
   // SIMPLE REDIRECT — NO redirectPath ANYMORE!
   setTimeout(() => {
@@ -84,7 +84,7 @@ try {
   } else if (status === 429) {
     toast.error("Too many attempts. Try again later.");
   } else {
-    toast.error(err?.detail || "Login failed. Try again.");
+    toast.error(err?.detail || "Log in failed. Please try again.");
   }
     } finally {
       setLoading(false);
@@ -94,12 +94,12 @@ try {
   return (
     <>
       <div className="mb-50 max-w-2xl mx-auto mt-20 p-6 bg-white text-black rounded-lg shadow-md">
-        <h2 className="text-2xl font-bold mb-6 text-center">Login to Your Account</h2>
+        <h2 className="text-2xl font-bold mb-6 text-center">Welcome back</h2>
         
         {/* ✅ Show redirect message if present */}
         {searchParams.get('expired') === '1' && (
           <div className="mb-4 p-3 bg-yellow-100 border border-yellow-400 text-yellow-700 rounded">
-            Your session has expired. Please login again.
+            Your session has expired. Please log in again.
           </div>
         )}
         

@@ -112,7 +112,7 @@ export default function PublicationForm() {
         </select>
         <button
           type="submit"
-          className="w-full py-2 px-4 bg-blue-600 text-white rounded hover:bg-blue-700"
+          className="w-full py-2 px-4 bg-[#9C3B22] text-white rounded hover:bg-[#7C2D18]"
         >
           Submit
         </button>

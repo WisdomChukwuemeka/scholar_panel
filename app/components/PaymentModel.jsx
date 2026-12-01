@@ -69,7 +69,7 @@ export default function PaymentModal({ publicationId, paymentType, onSuccess, on
             </p>
             <button
               onClick={handleRedirect}
-              className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 w-full"
+              className="bg-[#9C3B22] text-white px-4 py-2 rounded hover:bg-[#7C2D18] w-full"
             >
               Proceed to Payment
             </button>

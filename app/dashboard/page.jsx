@@ -165,7 +165,7 @@ export default function EditorDashboard() {
                 <p className={`text-sm font-medium ${
                   pub.status === "approved" ? "text-green-600" :
                   pub.status === "rejected" ? "text-red-600" :
-                  pub.status === "under_review" ? "text-blue-600" :
+                  pub.status === "under_review" ? "text-[#9C3B22]" :
                   "text-yellow-600"
                 }`}>
                   Status: {pub.status}
@@ -189,13 +189,13 @@ export default function EditorDashboard() {
 
                 <button
                   onClick={() => handleViewDocument(pub)}
-                  className="w-full bg-indigo-600 text-white py-2 rounded mt-4 hover:bg-indigo-700"
+                  className="w-full bg-[#9C3B22] text-white py-2 rounded mt-4 hover:bg-[#7C2D18]"
                 >
                   View Document
                 </button>
                 <Link href={`/dashboard/annotate/${pub.id}`}>
                 <div
-                  className="w-full bg-indigo-600 text-white py-2 rounded mt-4 hover:bg-indigo-700"
+                  className="w-full bg-[#9C3B22] text-white py-2 rounded mt-4 hover:bg-[#7C2D18]"
                 >
                   Annotate
                 </div>
@@ -209,7 +209,7 @@ export default function EditorDashboard() {
                     className={`flex-1 py-2 rounded text-white transition ${
                       pub.status === "under_review"
                         ? "bg-gray-400 cursor-not-allowed"
-                        : "bg-blue-600 hover:bg-blue-700"
+                        : "bg-[#9C3B22] hover:bg-[#7C2D18]"
                     }`}
                   >
                     Under Review
@@ -253,7 +253,7 @@ export default function EditorDashboard() {
                 <button
                   key={i}
                   onClick={() => setPage(i + 1)}
-                  className={`px-3 py-1 border rounded ${page === i + 1 ? "bg-blue-600 text-white" : ""}`}
+                  className={`px-3 py-1 border rounded ${page === i + 1 ? "bg-[#9C3B22] text-white" : ""}`}
                 >{i + 1}</button>
               ))}
               <button
@@ -345,7 +345,7 @@ export default function EditorDashboard() {
               duration: 1.2 + i * 0.2,
             }}
           >
-            <Book className="w-10 h-10 text-indigo-600 opacity-80" />
+            <Book className="w-10 h-10 text-[#9C3B22] opacity-80" />
           </motion.div>
         ))}
       </div>

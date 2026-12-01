@@ -14,7 +14,7 @@ export default function ServicesPage() {
   // }, []);
 
   // if (loading) {
-  //   const colors = ["bg-blue-500", "bg-red-500", "bg-green-500", "bg-yellow-500"];
+  //   const colors = ["bg-[#9C3B22]", "bg-red-500", "bg-green-500", "bg-yellow-500"];
 
   //   return (
   //     <div className="flex items-center justify-center h-screen space-x-4">
@@ -44,7 +44,7 @@ export default function ServicesPage() {
           Our Services
         </h2>
         <p className="text-center text-lg text-gray-600 mb-12">
-          At Scippra, we are committed to advancing knowledge through high-quality publishing,
+          At Journivo, we are committed to advancing knowledge through high-quality publishing,
           professional editorial services, and global research dissemination.
         </p>
 
@@ -73,7 +73,7 @@ export default function ServicesPage() {
               Indexing & Archiving
             </h3>
             <p className="text-gray-600">
-              Scippra ensures your research is indexed, discoverable, and preserved in leading databases and repositories for long-term academic visibility.
+              Journivo ensures your research is indexed, discoverable, and preserved in leading databases and repositories for long-term academic visibility.
             </p>
           </div>
 
@@ -91,7 +91,7 @@ export default function ServicesPage() {
               Research Promotion
             </h3>
             <p className="text-gray-600">
-              With digital marketing, open-access strategies, and collaborations, Scippra amplifies your research impact globally.
+              With digital marketing, open-access strategies, and collaborations, Journivo amplifies your research impact globally.
             </p>
           </div>
 
@@ -118,17 +118,17 @@ export default function ServicesPage() {
           <div className="grid gap-6 md:grid-cols-2 max-w-4xl mx-auto">
             <div className="bg-white shadow-lg rounded-2xl p-6 text-center">
               <h3 className="text-xl font-semibold text-gray-900 mb-2">Publication Fee</h3>
-              <p className="text-2xl font-bold text-blue-600 mb-4">₦25,000</p>
+              <p className="text-2xl font-bold text-[#9C3B22] mb-4">₦25,000</p>
               <p className="text-gray-600">One-time fee for initial publication submission.</p>
             </div>
             <div className="bg-white shadow-lg rounded-2xl p-6 text-center">
               <h3 className="text-xl font-semibold text-gray-900 mb-2">Review Fee</h3>
-              <p className="text-2xl font-bold text-blue-600 mb-4">₦3,000</p>
+              <p className="text-2xl font-bold text-[#9C3B22] mb-4">₦3,000</p>
               <p className="text-gray-600">Per review after two free reviews are used.</p>
             </div>
             {/* <div className="bg-white shadow-lg rounded-2xl p-6 text-center">
               <Link href="/publications/create" className="inline-block w-full">
-                <button className="w-full bg-blue-600 text-white p-2 rounded hover:bg-blue-700 transition">
+                <button className="w-full bg-[#9C3B22] text-white p-2 rounded hover:bg-[#7C2D18] transition">
                   Submit Publication
                 </button>
               </Link>

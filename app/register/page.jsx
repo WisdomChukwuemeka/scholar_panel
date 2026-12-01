@@ -125,7 +125,7 @@ export default function Register({ onRegister }) {
               onChange={handleChange}
               className={`mt-1 block w-full px-3 py-2 border ${
                 fieldErrors.full_name ? "border-red-500" : "border-gray-300"
-              } rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500`}
+              } rounded-md shadow-sm focus:outline-none focus:ring-[#9C3B22] focus:border-[#9C3B22]`}
               placeholder="John Doe"
               required
             />
@@ -152,7 +152,7 @@ export default function Register({ onRegister }) {
               onChange={handleChange}
               className={`mt-1 block w-full px-3 py-2 border ${
                 fieldErrors.email ? "border-red-500" : "border-gray-300"
-              } rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500`}
+              } rounded-md shadow-sm focus:outline-none focus:ring-[#9C3B22] focus:border-[#9C3B22]`}
               required
             />
             {fieldErrors.email && (
@@ -176,7 +176,7 @@ export default function Register({ onRegister }) {
               onChange={handleChange}
               className={`mt-1 block w-full px-3 py-2 border ${
                 fieldErrors.password ? "border-red-500" : "border-gray-300"
-              } rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500`}
+              } rounded-md shadow-sm focus:outline-none focus:ring-[#9C3B22] focus:border-[#9C3B22]`}
               placeholder="***"
               required
             />
@@ -201,7 +201,7 @@ export default function Register({ onRegister }) {
               onChange={handleChange}
               className={`mt-1 block w-full px-3 py-2 border ${
                 fieldErrors.confirm_password ? "border-red-500" : "border-gray-300"
-              } rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500`}
+              } rounded-md shadow-sm focus:outline-none focus:ring-[#9C3B22] focus:border-[#9C3B22]`}
               placeholder="****"
               required
             />
@@ -227,7 +227,7 @@ export default function Register({ onRegister }) {
               onChange={handleChange}
               className={`text mt-1 block w-full px-3 py-2 border ${
                 fieldErrors.role ? "border-red-500" : "border-gray-300"
-              } rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500`}
+              } rounded-md shadow-sm focus:outline-none focus:ring-[#9C3B22] focus:border-[#9C3B22]`}
               required
             >
               <option value="">Select your role</option>
@@ -248,7 +248,7 @@ export default function Register({ onRegister }) {
               name="is_scholar"
               checked={formData.is_scholar}
               onChange={handleChange}
-              className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+              className="h-4 w-4 text-[#9C3B22] focus:ring-[#9C3B22] border-gray-300 rounded"
               required
             />
             <label
@@ -270,7 +270,7 @@ export default function Register({ onRegister }) {
               name="agreement"
               checked={formData.agreement}
               onChange={handleChange}
-              className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+              className="h-4 w-4 text-[#9C3B22] focus:ring-[#9C3B22] border-gray-300 rounded"
               required
             />
             <label
@@ -280,7 +280,7 @@ export default function Register({ onRegister }) {
               I agree to the{" "}
               <Link
                 href={"/terms"}
-                className="text-blue-600 hover:text-blue-500"
+                className="text-[#9C3B22] hover:text-[#9C3B22]"
               >
                 Terms and Conditions
               </Link>
@@ -301,8 +301,8 @@ export default function Register({ onRegister }) {
               disabled={loading}
               className={`text w-full flex justify-center items-center py-2 px-4 border border-transparent rounded-md shadow-sm font-medium text-white ${
                 loading
-                  ? "bg-blue-400 cursor-not-allowed"
-                  : "bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+                  ? "bg-[#9C3B22] cursor-not-allowed"
+                  : "bg-[#9C3B22] hover:bg-[#7C2D18] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#9C3B22]"
               }`}
             >
               {loading ? (
@@ -340,7 +340,7 @@ export default function Register({ onRegister }) {
           Already have an account?{" "}
           <Link
             href={"/login"}
-            className="font-medium text-blue-600 hover:text-blue-500"
+            className="font-medium text-[#9C3B22] hover:text-[#9C3B22]"
           >
             Login
           </Link>

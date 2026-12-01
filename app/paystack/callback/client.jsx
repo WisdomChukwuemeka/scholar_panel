@@ -49,7 +49,7 @@ export default function PaystackCallbackPage() {
   }, [searchParams, router]);
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-indigo-50 to-gray-100 p-6 overflow-hidden">
+    <div className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-[#F6E8E2] to-gray-100 p-6 overflow-hidden">
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -63,7 +63,7 @@ export default function PaystackCallbackPage() {
             animate={{ opacity: 1 }}
             className="flex flex-col items-center justify-center space-y-4"
           >
-            <Loader2 className="w-12 h-12 text-indigo-600 animate-spin" />
+            <Loader2 className="w-12 h-12 text-[#9C3B22] animate-spin" />
             <h2 className="text-xl font-semibold text-gray-800">
               Processing Payment
             </h2>
@@ -127,7 +127,7 @@ export default function PaystackCallbackPage() {
                     <span className="font-medium">Date & Time</span>
                     <span>{new Date(paymentDetails.created_at || Date.now()).toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase()} | {new Date(paymentDetails.created_at || Date.now()).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}</span>
                   </div>
-                  <div className="mt-4 bg-blue-50 rounded-md p-2 text-sm text-gray-800 flex items-center justify-center">
+                  <div className="mt-4 bg-[#F6E8E2] rounded-md p-2 text-sm text-gray-800 flex items-center justify-center">
                     <span className="mr-2">💳</span>
                     {paymentDetails.authorization ? `${paymentDetails.authorization.brand || 'Card'} ending in ${paymentDetails.authorization.last4 || 'XXXX'} Expiry: ${paymentDetails.authorization.exp_month || 'XX'}/${(paymentDetails.authorization.exp_year || 2000) % 100}` : 'Card details not available'}
                   </div>
@@ -171,7 +171,7 @@ export default function PaystackCallbackPage() {
 
       {/* Footer */}
       <p className="text-gray-400 text-sm mt-6">
-        Powered by <span className="font-semibold text-indigo-600">Paystack</span>
+        Powered by <span className="font-semibold text-[#9C3B22]">Paystack</span>
       </p>
     </div>
   );

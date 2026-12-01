@@ -250,8 +250,8 @@ const handleSubmit = async (e) => {
   // ---------------------------
   return (
     <div className="flex flex-col gap-4">
-      <div className="bg-indigo-50 xl:min-w-4xl xl:mx-auto rounded-xl p-4 border border-indigo-100">
-        <h3 className="font-semibold text-indigo-800">Discussion</h3>
+      <div className="bg-[#F6E8E2] xl:min-w-4xl xl:mx-auto rounded-xl p-4 border border-[#F0EAE0]">
+        <h3 className="font-semibold text-[#7C2D18]">Discussion</h3>
       </div>
 
       <div className="h-150 md:min-h-screen xl:min-w-4xl xl:mx-auto overflow-y-auto p-3 bg-white/70 rounded-xl border border-gray-200 shadow-inner">
@@ -270,7 +270,7 @@ const handleSubmit = async (e) => {
                   transition={{ duration: 0.25 }}
                 >
                   {!isMe && (
-                    <div className="w-8 h-8 rounded-full bg-indigo-200 text-indigo-800 flex items-center justify-center font-bold text-sm">
+                    <div className="w-8 h-8 rounded-full bg-[#E3DACB] text-[#7C2D18] flex items-center justify-center font-bold text-sm">
                       {cmt.author_name?.[0]?.toUpperCase() || "A"}
                     </div>
                   )}
@@ -284,7 +284,7 @@ const handleSubmit = async (e) => {
                   >
                     <div className="space-y-1">
                       <div className="flex items-center justify-between gap-2">
-                        <p className="text-sm font-semibold text-indigo-700">{cmt.author_name}</p>
+                        <p className="text-sm font-semibold text-[#7C2D18]">{cmt.author_name}</p>
                         <span className="text-[11px] text-gray-400">
                           {formatDistanceToNow(new Date(cmt.created_at))} ago
                         </span>
@@ -303,7 +303,7 @@ const handleSubmit = async (e) => {
         setDraftAudioURL("");
         setEditingCommentId(cmt.id);
       }}
-      className="text-blue-600 hover:underline"
+      className="text-[#9C3B22] hover:underline"
     >
       Edit
     </button>
@@ -368,7 +368,7 @@ const handleSubmit = async (e) => {
                                   key={emojiKey}
                                   className={`flex items-center gap-1 px-2 py-0.5 rounded-full text-xs ${
                                     isUserReacted
-                                      ? "bg-blue-50 text-blue-700 border border-blue-300"
+                                      ? "bg-[#F6E8E2] text-[#7C2D18] border border-[#9C3B22]"
                                       : "bg-gray-100 text-gray-700 border border-gray-300"
                                   }`}
                                 >
@@ -461,7 +461,7 @@ const handleSubmit = async (e) => {
             value={newComment}
             onChange={(e) => setNewComment(e.target.value)}
             placeholder="Write a comment..."
-            className="w-full px-20 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400"
+            className="w-full px-20 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#9C3B22]"
           />
 
           <input
@@ -474,7 +474,7 @@ const handleSubmit = async (e) => {
 
           <button
             type="button"
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-indigo-500"
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9C3B22]"
             onClick={() => audioInputRef.current?.click()}
           >
             <Plus size={20} />
@@ -504,7 +504,7 @@ const handleSubmit = async (e) => {
   type="submit"
   disabled={isSending}
   className={`px-6 py-2 rounded-lg text-white 
-    ${isSending ? "bg-gray-400 cursor-not-allowed" : "bg-indigo-500 hover:bg-indigo-600"}
+    ${isSending ? "bg-gray-400 cursor-not-allowed" : "bg-[#9C3B22] hover:bg-[#9C3B22]"}
   `}
 >
   {isSending ? "Send" : "Send"}

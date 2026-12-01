@@ -10,7 +10,7 @@ const Check = (props) => (
 );
 
 const Pill = ({ children }) => (
-  <span className="inline-flex items-center gap-2 bg-blue-700 text-white font-medium px-4 py-1.5 rounded-full shadow-md">
+  <span className="inline-flex items-center gap-2 bg-[#7C2D18] text-white font-medium px-4 py-1.5 rounded-full shadow-md">
     <Check className="w-4 h-4" />
     {children}
   </span>
@@ -54,7 +54,7 @@ export default function OpenAccessPolicyPage() {
         </h1>
 
         <p className="mt-5 text-gray-700 text-lg leading-relaxed max-w-3xl mx-auto">
-          Scippra is committed to providing unrestricted and equitable access to scholarly research. 
+          Journivo is committed to providing unrestricted and equitable access to scholarly research. 
           Our Open Access Policy ensures global dissemination, transparency, and the free exchange of knowledge.
         </p>
 
@@ -77,7 +77,7 @@ export default function OpenAccessPolicyPage() {
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
-                  className="block rounded-xl border border-[#3a37ce] px-4 py-3 font-medium text-[#1a1a1a] hover:bg-blue-700 hover:text-white transition shadow-sm"
+                  className="block rounded-xl border border-[#3a37ce] px-4 py-3 font-medium text-[#1a1a1a] hover:bg-[#7C2D18] hover:text-white transition shadow-sm"
                 >
                   {item.label}
                 </a>
@@ -92,7 +92,7 @@ export default function OpenAccessPolicyPage() {
 
         <Section id="about" title="1) About This Policy">
           <p>
-            Scippra supports full Open Access publishing, meaning all articles are freely 
+            Journivo supports full Open Access publishing, meaning all articles are freely 
             available without subscription or paywall barriers. Our mission is to promote global 
             access to academic knowledge, enabling researchers, policymakers, educators, and 
             the public to benefit without limitation.
@@ -110,7 +110,7 @@ export default function OpenAccessPolicyPage() {
 
         <Section id="licensing" title="3) Licensing & Copyright">
           <p>
-            Scippra publishes under Creative Commons licenses, typically 
+            Journivo publishes under Creative Commons licenses, typically 
             <strong> CC BY 4.0</strong>, unless otherwise stated.
           </p>
           <ul className="space-y-3 pl-6 list-disc">
@@ -130,7 +130,7 @@ export default function OpenAccessPolicyPage() {
         </Section>
 
         <Section id="repository" title="5) Repository & Archiving">
-          <p>Scippra supports long-term digital preservation and repository storage.</p>
+          <p>Journivo supports long-term digital preservation and repository storage.</p>
           <ul className="space-y-3 pl-6 list-disc">
             <li>Authors may deposit preprints and postprints anywhere.</li>
             <li>Published versions are archived permanently.</li>
@@ -140,7 +140,7 @@ export default function OpenAccessPolicyPage() {
 
         <Section id="fees" title="6) Publication Fees">
           <p>
-            Scippra may charge Article Processing Charges (APCs) depending on 
+            Journivo may charge Article Processing Charges (APCs) depending on 
             article type and editorial requirements. Fee waivers are available for:
           </p>
           <ul className="space-y-3 pl-6 list-disc">
@@ -174,7 +174,7 @@ export default function OpenAccessPolicyPage() {
 
         <Section id="compliance" title="9) Funders & Compliance">
           <p>
-            Scippra’s Open Access Policy complies with major global funder 
+            Journivo’s Open Access Policy complies with major global funder 
             requirements, including:
           </p>
           <ul className="space-y-3 pl-6 list-disc">
@@ -188,8 +188,8 @@ export default function OpenAccessPolicyPage() {
         <Section id="contact" title="10) Contact">
           <p>
             Questions about Open Access? Contact us at{" "}
-            <a href="mailto:openaccess@Scippra.example" className="underline text-[#d4a64a]">
-              openaccess@Scippra.example
+            <a href="mailto:wisdomchukwuemeka97@gmail.com" className="underline text-[#9C3B22]">
+              wisdomchukwuemeka97@gmail.com
             </a>.
           </p>
         </Section>

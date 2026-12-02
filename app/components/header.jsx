@@ -296,11 +296,11 @@ export const Header = () => {
           {/* Role-specific Buttons */}
           {role === "editor" ? (
             <Link href="/dashboard">
-              <button className="btn btn-pine hidden px-4 py-2 text-sm xl:inline-flex">Dashboard</button>
+              <button className="btn btn-pine inline-flex px-3 py-2 text-xs sm:px-4 sm:text-sm">Dashboard</button>
             </Link>
           ) : (
             <Link href="/publications/create">
-              <button className="btn btn-primary hidden px-4 py-2 text-sm xl:inline-flex">Submit Article</button>
+              <button className="btn btn-primary inline-flex px-3 py-2 text-xs sm:px-4 sm:text-sm">Submit Article</button>
             </Link>
           )}
 

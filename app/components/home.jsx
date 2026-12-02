@@ -1,1 +1,477 @@
-InVzZSBjbGllbnQiOwppbXBvcnQgSW1hZ2UgZnJvbSAibmV4dC9pbWFnZSI7CmltcG9ydCB7IG1vdGlvbiwgQW5pbWF0ZVByZXNlbmNlIH0gZnJvbSAiZnJhbWVyLW1vdGlvbiI7CmltcG9ydCB7IHVzZVN0YXRlLCB1c2VFZmZlY3QgfSBmcm9tICJyZWFjdCI7CmltcG9ydCBMaW5rIGZyb20gIm5leHQvbGluayI7CmltcG9ydCB7IGhpZ2hsaWdodHMsIHNlY3Rpb25zLCBlZGl0b3JpYWxCb2FyZCwgYXJ0aWNsZXMgfSBmcm9tICIuL2ltYWdlIjsKaW1wb3J0IHsgVVBDT01JTkdfQ09ORkVSRU5DRVMgfSBmcm9tICIuLi9jb25mZXJlbmNlL2NvbmZlcmVuY2VzLWRhdGEiOwoKLy8gQ2FyZCBhbmltYXRpb24gdmFyaWFudHMgKGJlbG93LXRoZS1mb2xkIHNlY3Rpb25zIG9ubHkg4oCUIHRoZSBoZXJvCi8vIHJlbmRlcnMgaW1tZWRpYXRlbHkgd2l0aCBubyBmYWRlLWluLCBzbyBpdHMgaGVhZGxpbmUgaXMgcmVhZGFibGUKLy8gYXQgb25jZSBvbiBldmVyeSBzY3JlZW4pLgpjb25zdCBjYXJkVmFyaWFudHMgPSB7CiAgaGlkZGVuOiB7IG9wYWNpdHk6IDAsIHk6IDUwIH0sCiAgdmlzaWJsZTogeyBvcGFjaXR5OiAxLCB5OiAwLCB0cmFuc2l0aW9uOiB7IGR1cmF0aW9uOiAwLjYgfSB9LAogIGhvdmVyOiB7IHNjYWxlOiAxLjAyLCBib3hTaGFkb3c6ICIwcHggOHB4IDIwcHggcmdiYSgyOCwyNiwyMiwwLjEyKSIgfSwKfTsKCi8vIEFuaW1hdGlvbiB2YXJpYW50cwpjb25zdCBzbGlkZVZhcmlhbnRzID0gewogIGhpZGRlbjogeyBvcGFjaXR5OiAwLCB4OiAxMDAgfSwKICB2aXNpYmxlOiB7IG9wYWNpdHk6IDEsIHg6IDAsIHRyYW5zaXRpb246IHsgZHVyYXRpb246IDEgfSB9LAogIGV4aXQ6IHsgb3BhY2l0eTogMCwgeDogLTEwMCwgdHJhbnNpdGlvbjogeyBkdXJhdGlvbjogMSB9IH0sCn07Cgpjb25zdCBmYWRlVXAgPSB7CiAgaGlkZGVuOiB7IG9wYWNpdHk6IDAsIHk6IDI4IH0sCiAgdmlzaWJsZTogeyBvcGFjaXR5OiAxLCB5OiAwLCB0cmFuc2l0aW9uOiB7IGR1cmF0aW9uOiAwLjYsIGVhc2U6ICJlYXNlT3V0IiB9IH0sCn07Cgpjb25zdCBmb3JtYXRDb25mRGF0ZSA9IChpc28pID0+CiAgbmV3IERhdGUoaXNvKS50b0xvY2FsZURhdGVTdHJpbmcoImVuLVVTIiwgewogICAgeWVhcjogIm51bWVyaWMiLAogICAgbW9udGg6ICJsb25nIiwKICAgIGRheTogIm51bWVyaWMiLAogIH0pOwoKZXhwb3J0IGRlZmF1bHQgZnVuY3Rpb24gSG9tZVBhZ2UoKSB7CiAgY29uc3QgW2N1cnJlbnRJbmRleCwgc2V0Q3VycmVudEluZGV4XSA9IHVzZVN0YXRlKDApOwogIGNvbnN0IFtpc0xvZ2dpbiwgc2V0SXNMb2dnaW5dID0gdXNlU3RhdGUoZmFsc2UpOwoKICAvLyBBdXRvIGNoYW5nZSBoaWdobGlnaHQgZXZlcnkgMTAgc2Vjb25kcwogIHVzZUVmZmVjdCgoKSA9PiB7CiAgICBjb25zdCBpbnRlcnZhbCA9IHNldEludGVydmFsKCgpID0+IHsKICAgICAgc2V0Q3VycmVudEluZGV4KChwcmV2KSA9PiAocHJldiArIDEpICUgaGlnaGxpZ2h0cy5sZW5ndGgpOwogICAgfSwgMTAwMDApOyAvLyAxMCBzZWNvbmRzCiAgICByZXR1cm4gKCkgPT4gY2xlYXJJbnRlcnZhbChpbnRlcnZhbCk7CiAgfSwgW10pOwoKICByZXR1cm4gKAogICAgPD4KICAgICAgey8qIEhlcm8g4oCUIGZ1bGwtYmxlZWQgZGltbWVkIGJhY2tncm91bmQgaW1hZ2UsIGZpdHRlZCB0byB0aGUgd2hvbGUKICAgICAgICAgIGhlcm8gKG9iamVjdC1jb3ZlciwgbmV2ZXIgc3RyZXRjaGVkKS4gVGhlIHBob3RvIGlzCiAgICAgICAgICAvaGVyby9oZXJvLXJlc2VhcmNoZXJzLmpwZywgZGltbWVkIHdpdGggYSBkYXJrIGluayBvdmVybGF5IHNvCiAgICAgICAgICB0aGUgd2hpdGUgaGVhZGxpbmUgYW5kIGJ1dHRvbnMgc2l0IGNsZWFybHkgb24gdG9wIG9mIGl0LgogICAgICAgICAgSGVhZGxpbmUgcmVuZGVycyBpbW1lZGlhdGVseSB3aXRoIG5vIGZhZGUtaW4uICovfQogICAgICA8c2VjdGlvbiBpZD0iaGVybyIgZGF0YS10b3VyPSJoZXJvIiBjbGFzc05hbWU9InJlbGF0aXZlIG92ZXJmbG93LWhpZGRlbiBiZy1bIzE0MzUyN10gdGV4dC13aGl0ZSI+CiAgICAgICAgPGRpdiBjbGFzc05hbWU9ImFic29sdXRlIGluc2V0LTAiPgogICAgICAgICAgPEltYWdlCiAgICAgICAgICAgIHNyYz0iL2hlcm8vaGVyby1yZXNlYXJjaGVycy5qcGciCiAgICAgICAgICAgIGFsdD0iRGl2ZXJzZSByZXNlYXJjaGVycyBjb2xsYWJvcmF0aW5nIGluIGEgYnJpZ2h0IG1vZGVybiBsaWJyYXJ5IgogICAgICAgICAgICBmaWxsCiAgICAgICAgICAgIHByaW9yaXR5CiAgICAgICAgICAgIHNpemVzPSIxMDB2dyIKICAgICAgICAgICAgY2xhc3NOYW1lPSJvYmplY3QtY292ZXIgb2JqZWN0LWNlbnRlciIKICAgICAgICAgIC8+CiAgICAgICAgICB7LyogRGltIHRoZSBwaG90byBzbyB0aGUgdGV4dCBzaG93cyBjbGVhcmx5IG9uIHRvcCBvZiBpdC4gKi99CiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iYWJzb2x1dGUgaW5zZXQtMCBiZy1bIzFDMUExNl0vNjUiIC8+CiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iYWJzb2x1dGUgaW5zZXQtMCBiZy1ncmFkaWVudC10by1yIGZyb20tWyMxQzFBMTZdLzg1IHZpYS1bIzFDMUExNl0vNTUgdG8tWyMxQzFBMTZdLzMwIiAvPgogICAgICAgICAgPGRpdiBjbGFzc05hbWU9ImFic29sdXRlIGluc2V0LTAgYmctZ3JhZGllbnQtdG8tdCBmcm9tLVsjMUMxQTE2XS83MCB2aWEtdHJhbnNwYXJlbnQgdG8tWyMxQzFBMTZdLzMwIiAvPgogICAgICAgIDwvZGl2PgogICAgICAgIDxkaXYgY2xhc3NOYW1lPSJ3cmFwIHJlbGF0aXZlIHB5LTE2IG1kOnB5LTI0Ij4KICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJtYXgtdy0zeGwiPgogICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9ImlubGluZS1mbGV4IGl0ZW1zLWNlbnRlciBnYXAtMiByb3VuZGVkLWZ1bGwgYm9yZGVyIGJvcmRlci13aGl0ZS8zMCBiZy13aGl0ZS8xMCBweC0zLjUgcHktMS41IHRleHQteHMgZm9udC1zZW1pYm9sZCB1cHBlcmNhc2UgdHJhY2tpbmctWzAuMThlbV0gdGV4dC1bI0YwRUFFMF0gYmFja2Ryb3AtYmx1ciI+CiAgICAgICAgICAgICAgT3BlbiBBY2Nlc3MgJmJ1bGw7IFBlZXItUmV2aWV3ZWQgJmJ1bGw7IEdsb2JhbAogICAgICAgICAgICA8L3NwYW4+CiAgICAgICAgICAgIDxoMSBjbGFzc05hbWU9ImgtZGlzcGxheSBtdC02IHRleHQtd2hpdGUiPgogICAgICAgICAgICAgIFB1YmxpY2F0aW9ucywgcmVpbWFnaW5lZAogICAgICAgICAgICAgIDxiciAvPgogICAgICAgICAgICAgIGZvciB0aGUgPHNwYW4gY2xhc3NOYW1lPSJ0ZXh0LVsjRTlDODkzXSI+ZnV0dXJlIG9mIHJlc2VhcmNoPC9zcGFuPi4KICAgICAgICAgICAgPC9oMT4KICAgICAgICAgICAgPHAgY2xhc3NOYW1lPSJsZWFkIG10LTUgbWF4LXcteGwgdGV4dC13aGl0ZS84NSI+CiAgICAgICAgICAgICAgSm91cm5pdm8gaXMgd2hlcmUgcHJvZmVzc29ycyBhbmQgc2Nob2xhcnMgcHVibGlzaCB0aGVpciB3b3JrIOKAlAogICAgICAgICAgICAgIGpvdXJuYWxzLCBhcnRpY2xlcyBhbmQgYm9va3MsIHJldmlld2VkIHdpdGggY2FyZSBhbmQgc2hhcmVkCiAgICAgICAgICAgICAgb3Blbmx5IHdpdGggdGhlIHdvcmxkLCBmcm9tIHRoZSBjb21mb3J0IG9mIGhvbWUuCiAgICAgICAgICAgIDwvcD4KICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9Im10LTggZmxleCBmbGV4LXdyYXAgaXRlbXMtY2VudGVyIGdhcC0zIHNtOmdhcC00Ij4KICAgICAgICAgICAgICA8TGluayBocmVmPSIvcHVibGljYXRpb25zL2NyZWF0ZSIgaWQ9InRvdXItc3VibWl0Ij4KICAgICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT0iYnRuIGJ0bi1wcmltYXJ5IHB4LTYgcHktMyB0ZXh0LWJhc2UiPgogICAgICAgICAgICAgICAgICBTdWJtaXQgQXJ0aWNsZQogICAgICAgICAgICAgICAgPC9zcGFuPgogICAgICAgICAgICAgIDwvTGluaz4KICAgICAgICAgICAgICA8TGluayBocmVmPSIvcHVibGljYXRpb25zL2xpc3QiIGlkPSJ0b3VyLXB1YmxpY2F0aW9ucyI+CiAgICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9ImJ0biBidG4tZ2hvc3QtbGlnaHQgcHgtNiBweS0zIHRleHQtYmFzZSI+CiAgICAgICAgICAgICAgICAgIFZpZXcgQWxsIFB1YmxpY2F0aW9ucwogICAgICAgICAgICAgICAgPC9zcGFuPgogICAgICAgICAgICAgIDwvTGluaz4KICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJtdC0xMCBmbGV4IGZsZXgtd3JhcCBpdGVtcy1jZW50ZXIgZ2FwLXgtNiBnYXAteS0zIHRleHQtc20gZm9udC1tZWRpdW0gdGV4dC13aGl0ZS84NSI+CiAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPSJmbGV4IGl0ZW1zLWNlbnRlciBnYXAtMiI+PGkgY2xhc3NOYW1lPSJiaSBiaS1wYXRjaC1jaGVjayB0ZXh0LVsjRTlDODkzXSIgLz4gUmlnb3JvdXMgcGVlciByZXZpZXc8L3NwYW4+CiAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPSJmbGV4IGl0ZW1zLWNlbnRlciBnYXAtMiI+PGkgY2xhc3NOYW1lPSJiaSBiaS1nbG9iZSB0ZXh0LVsjRTlDODkzXSIgLz4gT3BlbiB0byB0aGUgd29ybGQ8L3NwYW4+CiAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPSJmbGV4IGl0ZW1zLWNlbnRlciBnYXAtMiI+PGkgY2xhc3NOYW1lPSJiaSBiaS1saWdodG5pbmctY2hhcmdlIHRleHQtWyNFOUM4OTNdIiAvPiBQcm9tcHQgcHVibGlzaGluZzwvc3Bhbj4KICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJtdC04IGZsZXggbWF4LXctMnhsIGZsZXgtd3JhcCBpdGVtcy1jZW50ZXIgZ2FwLXgtNiBnYXAteS0yIHJvdW5kZWQtMnhsIGJvcmRlciBib3JkZXItd2hpdGUvMTUgYmctd2hpdGUvMTAgcHgtNSBweS00IGJhY2tkcm9wLWJsdXIiPgogICAgICAgICAgICAgIDxwIGNsYXNzTmFtZT0idGV4dC1zbSBsZWFkaW5nLXJlbGF4ZWQgdGV4dC13aGl0ZS84NSI+CiAgICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9ImZvbnQtc2VtaWJvbGQgdGV4dC13aGl0ZSI+Rm9yIGF1dGhvcnMsIHJldmlld2VycyBhbmQgZWRpdG9yczwvc3Bhbj4KICAgICAgICAgICAgICAgIHsiIOKAlCAifWEgY2xlYXIgcGF0aCBmcm9tIG1hbnVzY3JpcHQgdG8gcHVibGljYXRpb24sIHdpdGgKICAgICAgICAgICAgICAgIGd1aWRlbGluZXMgZm9yIGV2ZXJ5IHJvbGUuCiAgICAgICAgICAgICAgPC9wPgogICAgICAgICAgICAgIDxMaW5rIGhyZWY9Ii9ndWlkZWxpbmVzL2F1dGhvciIgY2xhc3NOYW1lPSJ3aGl0ZXNwYWNlLW5vd3JhcCB0ZXh0LXNtIGZvbnQtYm9sZCB1cHBlcmNhc2UgdHJhY2tpbmctWzAuMTJlbV0gdGV4dC1bI0U5Qzg5M10gdW5kZXJsaW5lIHVuZGVybGluZS1vZmZzZXQtNCBob3Zlcjp0ZXh0LXdoaXRlIj4KICAgICAgICAgICAgICAgIEF1dGhvciBndWlkZWxpbmVzCiAgICAgICAgICAgICAgPC9MaW5rPgogICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgIDwvZGl2PgogICAgICAgIDwvZGl2PgoKICAgICAgICB7LyogSW50cm8gbGluZSDigJQgdGhlIGpvdXJuYWwncyBwcm9taXNlLCBpbiBvbmUgY2xlYXIgc2VudGVuY2UuICovfQogICAgICAgIDxkaXYgY2xhc3NOYW1lPSJ3cmFwIHJlbGF0aXZlIHBiLTEyIG1kOnBiLTE2Ij4KICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJjYXJkIGZsZXggZmxleC13cmFwIGl0ZW1zLWNlbnRlciBqdXN0aWZ5LWJldHdlZW4gZ2FwLTYgcHgtNiBweS04IG1kOnB4LTEwIj4KICAgICAgICAgICAgPHAgY2xhc3NOYW1lPSJtYXgtdy0zeGwgZm9udC1kaXNwbGF5IHRleHQtMnhsIGZvbnQtc2VtaWJvbGQgbGVhZGluZy1zbnVnIHRleHQtWyMxQzFBMTZdIG1kOnRleHQtNHhsIj4KICAgICAgICAgICAgICBSZXNlYXJjaCwgcmV2aWV3ZWQgd2l0aCBjYXJlIOKAlCBhbmQgc2hhcmVkIHdpdGggdGhlIHdvcmxkLgogICAgICAgICAgICA8L3A+CiAgICAgICAgICAgIDxMaW5rIGhyZWY9Ii9hYm91dCIgY2xhc3NOYW1lPSJ3aGl0ZXNwYWNlLW5vd3JhcCB0ZXh0LXNtIGZvbnQtYm9sZCB1cHBlcmNhc2UgdHJhY2tpbmctWzAuMTRlbV0gdGV4dC1bIzlDM0IyMl0gdW5kZXJsaW5lIHVuZGVybGluZS1vZmZzZXQtNCBob3Zlcjp0ZXh0LVsjN0MyRDE4XSI+CiAgICAgICAgICAgICAgTGVhcm4gbW9yZQogICAgICAgICAgICA8L0xpbms+CiAgICAgICAgICA8L2Rpdj4KICAgICAgICA8L2Rpdj4KICAgICAgPC9zZWN0aW9uPgoKICAgICAgey8qIFdoeSBKb3Vybml2byAqL30KICAgICAgPHNlY3Rpb24gY2xhc3NOYW1lPSJ3cmFwIGdyaWQgZ3JpZC1jb2xzLTEgaXRlbXMtY2VudGVyIGdhcC0xMCBweS0xMiBsZzpncmlkLWNvbHMtMiBsZzpweS0xNiI+CiAgICAgICAgey8qIExlZnQgSW1hZ2VzIOKAlCBzbWFsbGVyLCBmaXR0ZWQsIHdpdGggYSBzaG9ydCBjYXB0aW9uIGJlc2lkZSBlYWNoIG9uZSAqL30KICAgICAgICA8bW90aW9uLmRpdgogICAgICAgICAgdmFyaWFudHM9e2ZhZGVVcH0KICAgICAgICAgIGluaXRpYWw9ImhpZGRlbiIKICAgICAgICAgIHdoaWxlSW5WaWV3PSJ2aXNpYmxlIgogICAgICAgICAgdmlld3BvcnQ9e3sgb25jZTogdHJ1ZSwgbWFyZ2luOiAiLTgwcHgiIH19CiAgICAgICAgICBjbGFzc05hbWU9Im14LWF1dG8gZ3JpZCB3LWZ1bGwgbWF4LXcteGwgZ3JpZC1jb2xzLTIgZ2FwLTMiCiAgICAgICAgPgogICAgICAgICAgPGRpdiBjbGFzc05hbWU9ImNhcmQgY29sLXNwYW4tMiBvdmVyZmxvdy1oaWRkZW4iPgogICAgICAgICAgICA8SW1hZ2UKICAgICAgICAgICAgICBzcmM9Ii9saWJyYXJ5L2Jvb2tmb3VyLnBuZyIKICAgICAgICAgICAgICBhbHQ9Ik9wZW4gQm9vayIKICAgICAgICAgICAgICB3aWR0aD17NTAwfQogICAgICAgICAgICAgIGhlaWdodD17MjgxfQogICAgICAgICAgICAgIGNsYXNzTmFtZT0iYXNwZWN0LVsxNi85XSB3LWZ1bGwgb2JqZWN0LWNvdmVyIHRyYW5zaXRpb24tdHJhbnNmb3JtIGR1cmF0aW9uLTcwMCBob3ZlcjpzY2FsZS0xMDUiCiAgICAgICAgICAgIC8+CiAgICAgICAgICAgIDxwIGNsYXNzTmFtZT0icHgtNCBweS0zIHRleHQtc20gbGVhZGluZy1zbnVnIHRleHQtWyM1QjUzNDRdIj4KICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9ImZvbnQtc2VtaWJvbGQgdGV4dC1bIzFDMUExNl0iPk9wZW4gYm9va3MuPC9zcGFuPnsiICJ9CiAgICAgICAgICAgICAgUmVhZGluZywgcmV2aWV3ZWQgd2l0aCBjYXJlIGJlZm9yZSBpdCByZWFjaGVzIHlvdS4KICAgICAgICAgICAgPC9wPgogICAgICAgICAgPC9kaXY+CiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iY2FyZCBvdmVyZmxvdy1oaWRkZW4iPgogICAgICAgICAgICA8SW1hZ2UKICAgICAgICAgICAgICBzcmM9Ii9saWJyYXJ5L2Jvb2t0d28ucG5nIgogICAgICAgICAgICAgIGFsdD0iTGFiIEV4cGVyaW1lbnQiCiAgICAgICAgICAgICAgd2lkdGg9ezI1MH0KICAgICAgICAgICAgICBoZWlnaHQ9ezE4OH0KICAgICAgICAgICAgICBjbGFzc05hbWU9ImFzcGVjdC1bNC8zXSB3LWZ1bGwgb2JqZWN0LWNvdmVyIHRyYW5zaXRpb24tdHJhbnNmb3JtIGR1cmF0aW9uLTcwMCBob3ZlcjpzY2FsZS0xMDUiCiAgICAgICAgICAgIC8+CiAgICAgICAgICAgIDxwIGNsYXNzTmFtZT0icHgtNCBweS0zIHRleHQtc20gbGVhZGluZy1zbnVnIHRleHQtWyM1QjUzNDRdIj4KICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9ImZvbnQtc2VtaWJvbGQgdGV4dC1bIzFDMUExNl0iPkluIHRoZSBsYWIuPC9zcGFuPnsiICJ9CiAgICAgICAgICAgICAgUmVzZWFyY2ggaW4gcHJvZ3Jlc3MsIGNoZWNrZWQgc3RlcCBieSBzdGVwLgogICAgICAgICAgICA8L3A+CiAgICAgICAgICA8L2Rpdj4KICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJjYXJkIG92ZXJmbG93LWhpZGRlbiI+CiAgICAgICAgICAgIDxJbWFnZQogICAgICAgICAgICAgIHNyYz0iL2xpYnJhcnkvYm9va3RocmVlLnBuZyIKICAgICAgICAgICAgICBhbHQ9Ik1vbGVjdWxhciBSZXNlYXJjaCIKICAgICAgICAgICAgICB3aWR0aD17MjUwfQogICAgICAgICAgICAgIGhlaWdodD17MTg4fQogICAgICAgICAgICAgIGNsYXNzTmFtZT0iYXNwZWN0LVs0LzNdIHctZnVsbCBvYmplY3QtY292ZXIgdHJhbnNpdGlvbi10cmFuc2Zvcm0gZHVyYXRpb24tNzAwIGhvdmVyOnNjYWxlLTEwNSIKICAgICAgICAgICAgLz4KICAgICAgICAgICAgPHAgY2xhc3NOYW1lPSJweC00IHB5LTMgdGV4dC1zbSBsZWFkaW5nLXNudWcgdGV4dC1bIzVCNTM0NF0iPgogICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT0iZm9udC1zZW1pYm9sZCB0ZXh0LVsjMUMxQTE2XSI+TmV3IGRpc2NvdmVyaWVzLjwvc3Bhbj57IiAifQogICAgICAgICAgICAgIFNoYXJlZCBvcGVubHkgd2l0aCB0aGUgd29ybGQuCiAgICAgICAgICAgIDwvcD4KICAgICAgICAgIDwvZGl2PgogICAgICAgIDwvbW90aW9uLmRpdj4KCiAgICAgICAgey8qIFJpZ2h0IFRleHQgKHNsaWRlc2hvdyB3aXRoIGFuaW1hdGlvbikgKi99CiAgICAgICAgPGRpdiBjbGFzc05hbWU9ImZsZXggdy1mdWxsIGZsZXgtY29sIGl0ZW1zLWNlbnRlciBzcGFjZS15LTIgb3ZlcmZsb3ctaGlkZGVuIj4KICAgICAgICAgIDxzZWN0aW9uIGNsYXNzTmFtZT0icmVsYXRpdmUgZmxleCBtaW4taC1bMjUwcHhdIHctZnVsbCBpdGVtcy1jZW50ZXIganVzdGlmeS1jZW50ZXIgcHgtMSBweS0xMiBtZDpweC0wIj4KICAgICAgICAgICAgPEFuaW1hdGVQcmVzZW5jZSBtb2RlPSJ3YWl0Ij4KICAgICAgICAgICAgICA8bW90aW9uLmRpdgogICAgICAgICAgICAgICAga2V5PXtjdXJyZW50SW5kZXh9CiAgICAgICAgICAgICAgICB2YXJpYW50cz17c2xpZGVWYXJpYW50c30KICAgICAgICAgICAgICAgIGluaXRpYWw9ImhpZGRlbiIKICAgICAgICAgICAgICAgIGFuaW1hdGU9InZpc2libGUiCiAgICAgICAgICAgICAgICBleGl0PSJleGl0IgogICAgICAgICAgICAgICAgY2xhc3NOYW1lPSJtYi0xMCBmbGV4IHctZnVsbCBmbGV4LWNvbCBpdGVtcy1jZW50ZXIganVzdGlmeS1jZW50ZXIgc3BhY2UteS00IHBiLTUgdGV4dC1jZW50ZXIiCiAgICAgICAgICAgICAgPgogICAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPSJleWVicm93Ij5XaHkgSm91cm5pdm88L3NwYW4+CiAgICAgICAgICAgICAgICA8aDIgY2xhc3NOYW1lPSJoLXNlY3Rpb24gdGV4dC1bIzFDMUExNl0iPgogICAgICAgICAgICAgICAgICB7aGlnaGxpZ2h0c1tjdXJyZW50SW5kZXhdLnRpdGxlfQogICAgICAgICAgICAgICAgPC9oMj4KICAgICAgICAgICAgICAgIDxwIGNsYXNzTmFtZT0ibWF4LXcteGwgbGVhZGluZy1yZWxheGVkIHRleHQtWyM1QjUzNDRdIj4KICAgICAgICAgICAgICAgICAge2hpZ2hsaWdodHNbY3VycmVudEluZGV4XS5kZXNjcmlwdGlvbn0KICAgICAgICAgICAgICAgIDwvcD4KICAgICAgICAgICAgICA8L21vdGlvbi5kaXY+CiAgICAgICAgICAgIDwvQW5pbWF0ZVByZXNlbmNlPgoKICAgICAgICAgICAgey8qIEJ1dHRvbnMgKi99CiAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJhYnNvbHV0ZSBib3R0b20tMCBmbGV4IGZsZXgtd3JhcCBqdXN0aWZ5LWNlbnRlciBnYXAtNCBwdC00Ij4KICAgICAgICAgICAgICA8TGluayBocmVmPSIvcHVibGljYXRpb25zL2NyZWF0ZSI+CiAgICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9ImJ0biBidG4tcHJpbWFyeSBweC00IHB5LTIuNSB0ZXh0LXNtIG1kOnRleHQtYmFzZSI+CiAgICAgICAgICAgICAgICAgIFN1Ym1pdCBBcnRpY2xlCiAgICAgICAgICAgICAgICA8L3NwYW4+CiAgICAgICAgICAgICAgPC9MaW5rPgogICAgICAgICAgICAgIDxMaW5rIGhyZWY9Ii9wdWJsaWNhdGlvbnMvbGlzdCI+CiAgICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9ImJ0biBidG4tb3V0bGluZSBweC00IHB5LTIuNSB0ZXh0LXNtIG1kOnRleHQtYmFzZSI+CiAgICAgICAgICAgICAgICAgIFZpZXcgQWxsIFB1YmxpY2F0aW9ucwogICAgICAgICAgICAgICAgPC9zcGFuPgogICAgICAgICAgICAgIDwvTGluaz4KICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICA8L3NlY3Rpb24+CiAgICAgICAgPC9kaXY+CiAgICAgIDwvc2VjdGlvbj4KCiAgICAgIHsvKiBQaG90byBmZWF0dXJlIOKAlCByZXNlYXJjaGVycyBhdCB3b3JrICovfQogICAgICA8c2VjdGlvbiBjbGFzc05hbWU9IndyYXAgcGItNCI+CiAgICAgICAgPGRpdiBjbGFzc05hbWU9InJlbGF0aXZlIGgtNjQgb3ZlcmZsb3ctaGlkZGVuIHJvdW5kZWQtM3hsIGJvcmRlciBib3JkZXItWyNFM0RBQ0JdIG1kOmgtODAiPgogICAgICAgICAgPEltYWdlCiAgICAgICAgICAgIHNyYz0iL2hlcm8vbGFiLWNvbGxhYm9yYXRpb24uanBnIgogICAgICAgICAgICBhbHQ9IlR3byByZXNlYXJjaGVycyByZXZpZXdpbmcgYSBwYXBlciB0b2dldGhlciBpbiBhIGJyaWdodCBtb2Rlcm4gc3R1ZHkgc3BhY2UiCiAgICAgICAgICAgIGZpbGwKICAgICAgICAgICAgc2l6ZXM9IihtYXgtd2lkdGg6IDc2OHB4KSAxMDB2dywgMTIwMHB4IgogICAgICAgICAgICBjbGFzc05hbWU9Im9iamVjdC1jb3ZlciBvYmplY3QtY2VudGVyIgogICAgICAgICAgLz4KICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJhYnNvbHV0ZSBpbnNldC0wIGJnLWdyYWRpZW50LXRvLXIgZnJvbS1bIzE0MzUyN10vODUgdmlhLVsjMTQzNTI3XS8zNSB0by10cmFuc3BhcmVudCIgLz4KICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJhYnNvbHV0ZSBib3R0b20tMCBsZWZ0LTAgbWF4LXcteGwgcC02IG1kOnAtOCI+CiAgICAgICAgICAgIDxwIGNsYXNzTmFtZT0iZm9udC1kaXNwbGF5IHRleHQtMnhsIGZvbnQtc2VtaWJvbGQgbGVhZGluZy1zbnVnIHRleHQtd2hpdGUgbWQ6dGV4dC0zeGwiPgogICAgICAgICAgICAgIFJlc2VhcmNoLCByZXZpZXdlZCB3aXRoIGNhcmUg4oCUIGFuZCBzaGFyZWQgd2l0aCB0aGUgd29ybGQuCiAgICAgICAgICAgIDwvcD4KICAgICAgICAgIDwvZGl2PgogICAgICAgIDwvZGl2PgogICAgICA8L3NlY3Rpb24+CgogICAgICB7LyogUmVjZW50IFB1YmxpY2F0aW9ucyAqL30KICAgICAgPHNlY3Rpb24gaWQ9InRvdXItYXJ0aWNsZXMiIGRhdGEtdG91cj0iYXJ0aWNsZXMiIGNsYXNzTmFtZT0iYmctWyNGQUY4RjNdIHB5LTE2Ij4KICAgICAgICA8ZGl2IGNsYXNzTmFtZT0id3JhcCI+CiAgICAgICAgICB7LyogU2VjdGlvbiBIZWFkaW5nICovfQogICAgICAgICAgPG1vdGlvbi5kaXYKICAgICAgICAgICAgdmFyaWFudHM9e2ZhZGVVcH0KICAgICAgICAgICAgaW5pdGlhbD0iaGlkZGVuIgogICAgICAgICAgICB3aGlsZUluVmlldz0idmlzaWJsZSIKICAgICAgICAgICAgdmlld3BvcnQ9e3sgb25jZTogdHJ1ZSwgbWFyZ2luOiAiLTgwcHgiIH19CiAgICAgICAgICAgIGNsYXNzTmFtZT0ibWItMTAgZmxleCBmbGV4LXdyYXAgaXRlbXMtZW5kIGp1c3RpZnktYmV0d2VlbiBnYXAtNCIKICAgICAgICAgID4KICAgICAgICAgICAgPGRpdj4KICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9ImV5ZWJyb3ciPkxhdGVzdCByZXNlYXJjaDwvc3Bhbj4KICAgICAgICAgICAgICA8aDIgY2xhc3NOYW1lPSJoLXNlY3Rpb24gbXQtMyB0ZXh0LVsjMUMxQTE2XSI+CiAgICAgICAgICAgICAgICBSZWNlbnQgQXJ0aWNsZXMKICAgICAgICAgICAgICA8L2gyPgogICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICAgPExpbmsgaHJlZj0iL3B1YmxpY2F0aW9ucy9saXN0IiBjbGFzc05hbWU9InRleHQtc20gZm9udC1zZW1pYm9sZCB0ZXh0LVsjOUMzQjIyXSBob3Zlcjp1bmRlcmxpbmUiPgogICAgICAgICAgICAgIFZpZXcgQWxsIOKGkgogICAgICAgICAgICA8L0xpbms+CiAgICAgICAgICA8L21vdGlvbi5kaXY+CgogICAgICAgICAgey8qIEFydGljbGVzIEdyaWQgKi99CiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZ3JpZCBncmlkLWNvbHMtMSBnYXAtNiBzbTpncmlkLWNvbHMtMiBsZzpncmlkLWNvbHMtMyBsZzpnYXAtOCI+CiAgICAgICAgICAgIHthcnRpY2xlcy5tYXAoKGFydGljbGUsIGluZGV4KSA9PiAoCiAgICAgICAgICAgICAgPG1vdGlvbi5hcnRpY2xlCiAgICAgICAgICAgICAgICBrZXk9e2FydGljbGUuaWR9CiAgICAgICAgICAgICAgICB2YXJpYW50cz17Y2FyZFZhcmlhbnRzfQogICAgICAgICAgICAgICAgaW5pdGlhbD0iaGlkZGVuIgogICAgICAgICAgICAgICAgd2hpbGVJblZpZXc9InZpc2libGUiCiAgICAgICAgICAgICAgICB2aWV3cG9ydD17eyBvbmNlOiB0cnVlLCBtYXJnaW46ICItNjBweCIgfX0KICAgICAgICAgICAgICAgIHdoaWxlSG92ZXI9ImhvdmVyIgogICAgICAgICAgICAgICAgdHJhbnNpdGlvbj17eyBkZWxheTogKGluZGV4ICUgMykgKiAwLjEyIH19CiAgICAgICAgICAgICAgICBjbGFzc05hbWU9ImNhcmQgY2FyZC1ob3ZlciBncm91cCBmbGV4IGZsZXgtY29sIG92ZXJmbG93LWhpZGRlbiIKICAgICAgICAgICAgICA+CiAgICAgICAgICAgICAgICB7LyogVGh1bWJuYWlsIOKAlCBmaXhlZCBoZWlnaHQsIG9iamVjdC1jb3ZlciAqL30KICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJyZWxhdGl2ZSBoLTUyIHctZnVsbCBvdmVyZmxvdy1oaWRkZW4gYmctWyNGMEVBRTBdIj4KICAgICAgICAgICAgICAgICAgPEltYWdlCiAgICAgICAgICAgICAgICAgICAgc3JjPXthcnRpY2xlLmltYWdlfQogICAgICAgICAgICAgICAgICAgIGFsdD17YXJ0aWNsZS50aXRsZX0KICAgICAgICAgICAgICAgICAgICBmaWxsCiAgICAgICAgICAgICAgICAgICAgc2l6ZXM9IihtYXgtd2lkdGg6IDc2OHB4KSAxMDB2dywgKG1heC13aWR0aDogMTIwMHB4KSA1MHZ3LCAzM3Z3IgogICAgICAgICAgICAgICAgICAgIGNsYXNzTmFtZT0ib2JqZWN0LWNvdmVyIHRyYW5zaXRpb24tdHJhbnNmb3JtIGR1cmF0aW9uLTcwMCBncm91cC1ob3ZlcjpzY2FsZS0xMDUiCiAgICAgICAgICAgICAgICAgIC8+CiAgICAgICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT0iYWJzb2x1dGUgbGVmdC00IHRvcC00IHJvdW5kZWQtZnVsbCBiZy1bIzFFNEEzOF0vOTAgcHgtMyBweS0xIHRleHQteHMgZm9udC1zZW1pYm9sZCB0ZXh0LXdoaXRlIGJhY2tkcm9wLWJsdXIiPgogICAgICAgICAgICAgICAgICAgIFBlZXItcmV2aWV3ZWQKICAgICAgICAgICAgICAgICAgPC9zcGFuPgogICAgICAgICAgICAgICAgPC9kaXY+CgogICAgICAgICAgICAgICAgey8qIENvbnRlbnQgKi99CiAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZmxleCBncm93IGZsZXgtY29sIGp1c3RpZnktYmV0d2VlbiBwLTYiPgogICAgICAgICAgICAgICAgICA8aDMgY2xhc3NOYW1lPSJoLWNhcmQgbWItMyBsZWFkaW5nLXNudWcgdGV4dC1bIzFDMUExNl0iPgogICAgICAgICAgICAgICAgICAgIHthcnRpY2xlLnRpdGxlfQogICAgICAgICAgICAgICAgICA8L2gzPgogICAgICAgICAgICAgICAgICA8cCBjbGFzc05hbWU9Im1iLTUgZm9udC1tZWRpdW0gdGV4dC1bIzVCNTM0NF0iPgogICAgICAgICAgICAgICAgICAgIHthcnRpY2xlLmF1dGhvcn0KICAgICAgICAgICAgICAgICAgPC9wPgogICAgICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9InNlbGYtc3RhcnQgcm91bmRlZC14bCBib3JkZXIgYm9yZGVyLVsjOUMzQjIyXSBweC00IHB5LTIgdGV4dC1zbSBmb250LXNlbWlib2xkIHRleHQtWyM5QzNCMjJdIHRyYW5zaXRpb24gZ3JvdXAtaG92ZXI6YmctWyM5QzNCMjJdIGdyb3VwLWhvdmVyOnRleHQtd2hpdGUiPgogICAgICAgICAgICAgICAgICAgIFZJRVcgRlVMTCBBUlRJQ0xFCiAgICAgICAgICAgICAgICAgIDwvc3Bhbj4KICAgICAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICAgIDwvbW90aW9uLmFydGljbGU+CiAgICAgICAgICAgICkpfQogICAgICAgICAgPC9kaXY+CiAgICAgICAgPC9kaXY+CiAgICAgIDwvc2VjdGlvbj4KCiAgICAgIHsvKiBQdWJsaXNoaW5nIGNvbW1pdG1lbnRzICovfQogICAgICA8c2VjdGlvbj4KICAgICAgICA8ZGl2IGNsYXNzTmFtZT0id3JhcCB3LWZ1bGwgcHktMTYiPgogICAgICAgICAgey8qIFNlY3Rpb24gVGl0bGUgKi99CiAgICAgICAgICA8bW90aW9uLmRpdgogICAgICAgICAgICB2YXJpYW50cz17ZmFkZVVwfQogICAgICAgICAgICBpbml0aWFsPSJoaWRkZW4iCiAgICAgICAgICAgIHdoaWxlSW5WaWV3PSJ2aXNpYmxlIgogICAgICAgICAgICB2aWV3cG9ydD17eyBvbmNlOiB0cnVlLCBtYXJnaW46ICItODBweCIgfX0KICAgICAgICAgICAgY2xhc3NOYW1lPSJtYi0xMCB0ZXh0LWNlbnRlciIKICAgICAgICAgID4KICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPSJleWVicm93Ij5PdXIgcHJvbWlzZTwvc3Bhbj4KICAgICAgICAgICAgPGgyIGNsYXNzTmFtZT0iaC1zZWN0aW9uIG10LTMgdGV4dC1bIzFDMUExNl0iPgogICAgICAgICAgICAgIE91ciBQdWJsaXNoaW5nIENvbW1pdG1lbnRzCiAgICAgICAgICAgIDwvaDI+CiAgICAgICAgICA8L21vdGlvbi5kaXY+CgogICAgICAgICAgey8qIEdyaWQgU2VjdGlvbiAqL30KICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJncmlkIGdyaWQtY29scy0xIGdhcC02IHNtOmdyaWQtY29scy0yIGxnOmdyaWQtY29scy0zIGxnOmdhcC04Ij4KICAgICAgICAgICAge3NlY3Rpb25zLm1hcCgoc2VjdGlvbiwgaW5kZXgpID0+ICgKICAgICAgICAgICAgICA8bW90aW9uLmRpdgogICAgICAgICAgICAgICAga2V5PXtpbmRleH0KICAgICAgICAgICAgICAgIHZhcmlhbnRzPXtmYWRlVXB9CiAgICAgICAgICAgICAgICBpbml0aWFsPSJoaWRkZW4iCiAgICAgICAgICAgICAgICB3aGlsZUluVmlldz0idmlzaWJsZSIKICAgICAgICAgICAgICAgIHZpZXdwb3J0PXt7IG9uY2U6IHRydWUsIG1hcmdpbjogIi02MHB4IiB9fQogICAgICAgICAgICAgICAgdHJhbnNpdGlvbj17eyBkZWxheTogKGluZGV4ICUgMykgKiAwLjEgfX0KICAgICAgICAgICAgICAgIGNsYXNzTmFtZT0iY2FyZCBjYXJkLWhvdmVyIGdyb3VwIGZsZXggZmxleC1jb2wgaXRlbXMtc3RhcnQgcC02IgogICAgICAgICAgICAgID4KICAgICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT0ibWItNSBmbGV4IGgtMTIgdy0xMiBpdGVtcy1jZW50ZXIganVzdGlmeS1jZW50ZXIgcm91bmRlZC0yeGwgYmctWyM5QzNCMjJdIHRleHQtd2hpdGUiPgogICAgICAgICAgICAgICAgICA8aSBjbGFzc05hbWU9e2Ake3NlY3Rpb24uaWNvbn0gdGV4dC14bGB9PjwvaT4KICAgICAgICAgICAgICAgIDwvc3Bhbj4KICAgICAgICAgICAgICAgIDxoMyBjbGFzc05hbWU9ImgtY2FyZCBtYi0yIGxlYWRpbmctdGlnaHQgdGV4dC1bIzFDMUExNl0iPgogICAgICAgICAgICAgICAgICB7c2VjdGlvbi50aXRsZX0KICAgICAgICAgICAgICAgIDwvaDM+CiAgICAgICAgICAgICAgICA8cCBjbGFzc05hbWU9Imdyb3cgdGV4dC1zbSBsZWFkaW5nLXJlbGF4ZWQgdGV4dC1bIzVCNTM0NF0iPgogICAgICAgICAgICAgICAgICB7c2VjdGlvbi5kZXNjcmlwdGlvbn0KICAgICAgICAgICAgICAgIDwvcD4KICAgICAgICAgICAgICA8L21vdGlvbi5kaXY+CiAgICAgICAgICAgICkpfQogICAgICAgICAgPC9kaXY+CiAgICAgICAgPC9kaXY+CiAgICAgIDwvc2VjdGlvbj4KCiAgICAgIHsvKiBFZGl0b3JpYWwgYm9hcmQg4oCUIGVhY2ggZWRpdG9yIHNob3duIGV4YWN0bHkgb25jZSwgaW4gYQogICAgICAgICAgcmVzcG9uc2l2ZSBncmlkLiAoVGhlIG9sZCBtYXJxdWVlIGR1cGxpY2F0ZWQgdGhlIHNhbWUgNCBwZW9wbGUKICAgICAgICAgIHRvIGZpbGwgdGhlIGxvb3AsIHNvIHRoZSBib2FyZCBsb29rZWQgcmVwZWF0ZWQuKSAqL30KICAgICAgPHNlY3Rpb24gaWQ9InRvdXItYXV0aG9ycyIgZGF0YS10b3VyPSJhdXRob3JzIiBjbGFzc05hbWU9Im92ZXJmbG93LWhpZGRlbiBiZy1bIzE0MzUyN10gcHktMTYgdGV4dC13aGl0ZSI+CiAgICAgICAgPGRpdiBjbGFzc05hbWU9IndyYXAiPgogICAgICAgICAgPGRpdiBjbGFzc05hbWU9Im1iLTEwIGZsZXggZmxleC1jb2wgaXRlbXMtY2VudGVyIGdhcC00IHRleHQtY2VudGVyIj4KICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPSJpbmxpbmUtZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTIgcm91bmRlZC1mdWxsIGJvcmRlciBib3JkZXItd2hpdGUvMjUgYmctd2hpdGUvMTAgcHgtNCBweS0xLjUgdGV4dC14cyBmb250LXNlbWlib2xkIHVwcGVyY2FzZSB0cmFja2luZy1bMC4xOGVtXSB0ZXh0LVsjRjBFQUUwXSI+CiAgICAgICAgICAgICAgRWRpdG9yaWFsIGJvYXJkCiAgICAgICAgICAgIDwvc3Bhbj4KICAgICAgICAgICAgPGgyIGNsYXNzTmFtZT0iaC1zZWN0aW9uIHRleHQtd2hpdGUiPgogICAgICAgICAgICAgIEd1aWRlZCBieSBsZWFkaW5nIHNjaG9sYXJzCiAgICAgICAgICAgIDwvaDI+CiAgICAgICAgICAgIDxwIGNsYXNzTmFtZT0ibWF4LXctMnhsIGxlYWRpbmctcmVsYXhlZCB0ZXh0LXdoaXRlLzc1Ij4KICAgICAgICAgICAgICBFZGl0b3JzLWluLWNoaWVmIGFjcm9zcyBtZWRpY2luZSwgc3VyZ2VyeSwgbnVyc2luZyBhbmQgaGVhbHRoCiAgICAgICAgICAgICAgc2NpZW5jZSBvdmVyc2VlIHBlZXIgcmV2aWV3IGF0IEpvdXJuaXZvLgogICAgICAgICAgICA8L3A+CiAgICAgICAgICAgIDxMaW5rIGhyZWY9eyIvYXV0aG9yc3BhZ2UifT4KICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9ImJ0biBtdC0yIGJnLXdoaXRlIHB4LTUgcHktMyB0ZXh0LVsjMTQzNTI3XSBob3ZlcjpiZy1bI0YwRUFFMF0iPgogICAgICAgICAgICAgICAgVmlldyBGdWxsIEVkaXRvcmlhbCBCb2FyZAogICAgICAgICAgICAgIDwvc3Bhbj4KICAgICAgICAgICAgPC9MaW5rPgogICAgICAgICAgPC9kaXY+CgogICAgICAgICAgPGRpdiBjbGFzc05hbWU9ImdyaWQgZ3JpZC1jb2xzLTEgZ2FwLTYgc206Z3JpZC1jb2xzLTIgbGc6Z3JpZC1jb2xzLTQiPgogICAgICAgICAgICB7ZWRpdG9yaWFsQm9hcmQubWFwKChtZW1iZXIpID0+ICgKICAgICAgICAgICAgICA8ZGl2CiAgICAgICAgICAgICAgICBrZXk9e21lbWJlci5uYW1lfQogICAgICAgICAgICAgICAgY2xhc3NOYW1lPSJmbGV4IGZsZXgtY29sIGl0ZW1zLWNlbnRlciByb3VuZGVkLTJ4bCBib3JkZXIgYm9yZGVyLXdoaXRlLzEwIGJnLXdoaXRlLzUgcC02IHRleHQtY2VudGVyIGJhY2tkcm9wLWJsdXIgdHJhbnNpdGlvbiBob3ZlcjpiZy13aGl0ZS8xMCIKICAgICAgICAgICAgICA+CiAgICAgICAgICAgICAgICA8aW1nCiAgICAgICAgICAgICAgICAgIHNyYz17bWVtYmVyLmltYWdlfQogICAgICAgICAgICAgICAgICBhbHQ9e21lbWJlci5uYW1lfQogICAgICAgICAgICAgICAgICBsb2FkaW5nPSJsYXp5IgogICAgICAgICAgICAgICAgICBkZWNvZGluZz0iYXN5bmMiCiAgICAgICAgICAgICAgICAgIGNsYXNzTmFtZT0ibWItNCBoLTI4IHctMjggcm91bmRlZC1mdWxsIG9iamVjdC1jb3ZlciByaW5nLTQgcmluZy13aGl0ZS8yMCIKICAgICAgICAgICAgICAgIC8+CiAgICAgICAgICAgICAgICA8aDMgY2xhc3NOYW1lPSJmb250LXNlbWlib2xkIHRleHQtWyNGMEVBRTBdIj57bWVtYmVyLm5hbWV9PC9oMz4KICAgICAgICAgICAgICAgIDxwIGNsYXNzTmFtZT0iZm9udC1ib2xkIHRleHQtd2hpdGUiPnttZW1iZXIudGl0bGV9PC9wPgogICAgICAgICAgICAgICAgPHAgY2xhc3NOYW1lPSJtdC0yIHRleHQtc20gdGV4dC13aGl0ZS83MCI+CiAgICAgICAgICAgICAgICAgIHttZW1iZXIuZGVzY3JpcHRpb259CiAgICAgICAgICAgICAgICA8L3A+CiAgICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgICkpfQogICAgICAgICAgPC9kaXY+CiAgICAgICAgPC9kaXY+CiAgICAgIDwvc2VjdGlvbj4KCiAgICAgIHsvKiBDb25mZXJlbmNlcyDigJQgdGhlIHZlcmlmaWVkIGV4dGVybmFsIGRpcmVjdG9yeSwgZmlyc3QgdGhyZWUuCiAgICAgICAgICBUaGVzZSBhcmUgd2VsbC1rbm93biBjb25mZXJlbmNlcyBsaXN0ZWQgYXMgYSBkaXJlY3Rvcnk7IHRoZXkKICAgICAgICAgIGFyZSBub3QgaG9zdGVkIG9yIG9yZ2FuaXNlZCBieSBKb3Vybml2by4gKi99CiAgICAgIDxzZWN0aW9uIGNsYXNzTmFtZT0id3JhcCBweS0xNiI+CiAgICAgICAgPG1vdGlvbi5kaXYKICAgICAgICAgIHZhcmlhbnRzPXtmYWRlVXB9CiAgICAgICAgICBpbml0aWFsPSJoaWRkZW4iCiAgICAgICAgICB3aGlsZUluVmlldz0idmlzaWJsZSIKICAgICAgICAgIHZpZXdwb3J0PXt7IG9uY2U6IHRydWUsIG1hcmdpbjogIi04MHB4IiB9fQogICAgICAgICAgY2xhc3NOYW1lPSJtYi0xMCBmbGV4IGZsZXgtd3JhcCBpdGVtcy1lbmQganVzdGlmeS1iZXR3ZWVuIGdhcC00IgogICAgICAgID4KICAgICAgICAgIDxkaXY+CiAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT0iZXllYnJvdyI+Q29uZmVyZW5jZXM8L3NwYW4+CiAgICAgICAgICAgIDxoMiBjbGFzc05hbWU9Imgtc2VjdGlvbiBtdC0zIHRleHQtWyMxQzFBMTZdIj4KICAgICAgICAgICAgICBXaGVyZSBzY2hvbGFycyBtZWV0CiAgICAgICAgICAgIDwvaDI+CiAgICAgICAgICAgIDxwIGNsYXNzTmFtZT0ibXQtMyBtYXgtdy0yeGwgbGVhZGluZy1yZWxheGVkIHRleHQtWyM1QjUzNDRdIj4KICAgICAgICAgICAgICBBIGRpcmVjdG9yeSBvZiBtYWpvciBhY2FkZW1pYyBjb25mZXJlbmNlcyDigJQgY2hlY2sgZGF0ZXMgYW5kCiAgICAgICAgICAgICAgcmVnaXN0cmF0aW9uIG9uIGVhY2ggY29uZmVyZW5jZSZhcG9zO3Mgb2ZmaWNpYWwgd2Vic2l0ZS4KICAgICAgICAgICAgPC9wPgogICAgICAgICAgPC9kaXY+CiAgICAgICAgICA8TGluayBocmVmPSIvY29uZmVyZW5jZS91cGNvbWluZyIgY2xhc3NOYW1lPSJ0ZXh0LXNtIGZvbnQtc2VtaWJvbGQgdGV4dC1bIzlDM0IyMl0gaG92ZXI6dW5kZXJsaW5lIj4KICAgICAgICAgICAgQWxsIHVwY29taW5nIGNvbmZlcmVuY2VzIOKGkgogICAgICAgICAgPC9MaW5rPgogICAgICAgIDwvbW90aW9uLmRpdj4KCiAgICAgICAgPGRpdiBjbGFzc05hbWU9ImdyaWQgZ3JpZC1jb2xzLTEgZ2FwLTYgbWQ6Z3JpZC1jb2xzLTMiPgogICAgICAgICAge1VQQ09NSU5HX0NPTkZFUkVOQ0VTLnNsaWNlKDAsIDMpLm1hcCgoY29uZikgPT4gKAogICAgICAgICAgICA8YXJ0aWNsZSBrZXk9e2NvbmYuaWR9IGNsYXNzTmFtZT0iY2FyZCBjYXJkLWhvdmVyIGZsZXggZmxleC1jb2wgcC02Ij4KICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0ibWItNCBmbGV4IGZsZXgtd3JhcCBnYXAtMiI+CiAgICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9InJvdW5kZWQtZnVsbCBiZy1bI0Y2RThFMl0gcHgtMyBweS0xIHRleHQteHMgZm9udC1ib2xkIHRleHQtWyM5QzNCMjJdIj57Y29uZi50eXBlfTwvc3Bhbj4KICAgICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT0icm91bmRlZC1mdWxsIGJnLVsjRjBFQUUwXSBweC0zIHB5LTEgdGV4dC14cyBmb250LWJvbGQgdGV4dC1bIzVCNTM0NF0iPntjb25mLm1vZGV9PC9zcGFuPgogICAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICAgIDxoMyBjbGFzc05hbWU9ImgtY2FyZCBsZWFkaW5nLXNudWcgdGV4dC1bIzFDMUExNl0iPntjb25mLm5hbWV9PC9oMz4KICAgICAgICAgICAgICA8cCBjbGFzc05hbWU9Im10LTMgZ3JvdyB0ZXh0LXNtIGxlYWRpbmctcmVsYXhlZCB0ZXh0LVsjNUI1MzQ0XSI+e2NvbmYuZGVzY3JpcHRpb259PC9wPgogICAgICAgICAgICAgIDxwIGNsYXNzTmFtZT0ibXQtNCB0ZXh0LXNtIGZvbnQtbWVkaXVtIHRleHQtWyMxQzFBMTZdIj4KICAgICAgICAgICAgICAgIDxpIGNsYXNzTmFtZT0iYmkgYmktY2FsZW5kYXIzIG1yLTIgdGV4dC1bIzlDM0IyMl0iPjwvaT4KICAgICAgICAgICAgICAgIHtmb3JtYXRDb25mRGF0ZShjb25mLnN0YXJ0X2RhdGUpfSDigJQge2Zvcm1hdENvbmZEYXRlKGNvbmYuZW5kX2RhdGUpfQogICAgICAgICAgICAgIDwvcD4KICAgICAgICAgICAgICA8cCBjbGFzc05hbWU9Im10LTEgdGV4dC1zbSB0ZXh0LVsjNUI1MzQ0XSI+CiAgICAgICAgICAgICAgICA8aSBjbGFzc05hbWU9ImJpIGJpLWdlby1hbHQgbXItMiB0ZXh0LVsjOUMzQjIyXSI+PC9pPgogICAgICAgICAgICAgICAge2NvbmYubG9jYXRpb259CiAgICAgICAgICAgICAgPC9wPgogICAgICAgICAgICAgIDxhIGhyZWY9e2NvbmYud2Vic2l0ZX0gdGFyZ2V0PSJfYmxhbmsiIHJlbD0ibm9vcGVuZXIgbm9yZWZlcnJlciIgY2xhc3NOYW1lPSJtdC01IHRleHQtc20gZm9udC1zZW1pYm9sZCB0ZXh0LVsjOUMzQjIyXSBob3Zlcjp1bmRlcmxpbmUiPgogICAgICAgICAgICAgICAgVmlzaXQgY29uZmVyZW5jZSB3ZWJzaXRlIOKGkgogICAgICAgICAgICAgIDwvYT4KICAgICAgICAgICAgPC9hcnRpY2xlPgogICAgICAgICAgKSl9CiAgICAgICAgPC9kaXY+CiAgICAgIDwvc2VjdGlvbj4KCiAgICAgIHsvKiBGaW5hbCBjYWxsIHRvIGFjdGlvbiAqL30KICAgICAgPHNlY3Rpb24gY2xhc3NOYW1lPSJ3cmFwIHBiLTE2IG1kOnBiLTIwIj4KICAgICAgICA8ZGl2IGNsYXNzTmFtZT0icmVsYXRpdmUgb3ZlcmZsb3ctaGlkZGVuIHJvdW5kZWQtM3hsIGJnLVsjMUU0QTM4XSBweC02IHB5LTEyIHRleHQtY2VudGVyIHRleHQtd2hpdGUgbWQ6cHgtMTIiPgogICAgICAgICAgPGRpdiBjbGFzc05hbWU9InBvaW50ZXItZXZlbnRzLW5vbmUgYWJzb2x1dGUgLXJpZ2h0LTE2IC10b3AtMTYgaC01NiB3LTU2IHJvdW5kZWQtZnVsbCBiZy13aGl0ZS8xMCBibHVyLTN4bCIgLz4KICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJwb2ludGVyLWV2ZW50cy1ub25lIGFic29sdXRlIC1ib3R0b20tMTYgLWxlZnQtMTYgaC01NiB3LTU2IHJvdW5kZWQtZnVsbCBiZy1bIzlDM0IyMl0vMzAgYmx1ci0zeGwiIC8+CiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0icmVsYXRpdmUiPgogICAgICAgICAgICA8aDIgY2xhc3NOYW1lPSJoLXNlY3Rpb24gbXgtYXV0byBtYXgtdy0yeGwgdGV4dC13aGl0ZSI+CiAgICAgICAgICAgICAgUmVhZHkgdG8gcHVibGlzaCB5b3VyIHdvcms/CiAgICAgICAgICAgIDwvaDI+CiAgICAgICAgICAgIDxwIGNsYXNzTmFtZT0ibXgtYXV0byBtdC0zIG1heC13LXhsIGxlYWRpbmctcmVsYXhlZCB0ZXh0LXdoaXRlLzgwIj4KICAgICAgICAgICAgICBTdWJtaXQgeW91ciBtYW51c2NyaXB0IGZvciBwZWVyIHJldmlldywgb3IgcmVhZCB0aGUgYXV0aG9yCiAgICAgICAgICAgICAgZ3VpZGVsaW5lcyBmaXJzdCDigJQgZXZlcnkgc3RlcCBpcyBleHBsYWluZWQuCiAgICAgICAgICAgIDwvcD4KICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9Im10LTggZmxleCBmbGV4LXdyYXAganVzdGlmeS1jZW50ZXIgZ2FwLTQiPgogICAgICAgICAgICAgIDxMaW5rIGhyZWY9Ii9wdWJsaWNhdGlvbnMvY3JlYXRlIj4KICAgICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT0iYnRuIGJnLXdoaXRlIHB4LTYgcHktMyB0ZXh0LVsjMTQzNTI3XSBob3ZlcjpiZy1bI0YwRUFFMF0iPgogICAgICAgICAgICAgICAgICBTdWJtaXQgQXJ0aWNsZQogICAgICAgICAgICAgICAgPC9zcGFuPgogICAgICAgICAgICAgIDwvTGluaz4KICAgICAgICAgICAgICA8TGluayBocmVmPSIvZ3VpZGVsaW5lcy9hdXRob3IiPgogICAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPSJidG4gYnRuLWdob3N0LWxpZ2h0IHB4LTYgcHktMyI+CiAgICAgICAgICAgICAgICAgIFJlYWQgYXV0aG9yIGd1aWRlbGluZXMKICAgICAgICAgICAgICAgIDwvc3Bhbj4KICAgICAgICAgICAgICA8L0xpbms+CiAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgPC9kaXY+CiAgICAgICAgPC9kaXY+CiAgICAgIDwvc2VjdGlvbj4KICAgIDwvPgogICk7Cn0K
+"use client";
+import Image from "next/image";
+import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect } from "react";
+import Link from "next/link";
+import { highlights, sections, editorialBoard, articles } from "./image";
+import { UPCOMING_CONFERENCES } from "../conference/conferences-data";
+
+// Card animation variants (below-the-fold sections only — the hero
+// renders immediately with no fade-in, so its headline is readable
+// at once on every screen).
+const cardVariants = {
+  hidden: { opacity: 0, y: 50 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
+  hover: { scale: 1.02, boxShadow: "0px 8px 20px rgba(28,26,22,0.12)" },
+};
+
+// Animation variants
+const slideVariants = {
+  hidden: { opacity: 0, x: 100 },
+  visible: { opacity: 1, x: 0, transition: { duration: 1 } },
+  exit: { opacity: 0, x: -100, transition: { duration: 1 } },
+};
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 28 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+};
+
+const formatConfDate = (iso) =>
+  new Date(iso).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+
+export default function HomePage() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isLoggin, setIsLoggin] = useState(false);
+
+  // Auto change highlight every 10 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % highlights.length);
+    }, 10000); // 10 seconds
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <>
+      {/* Hero — full-bleed dimmed background image, fitted to the whole
+          hero (object-cover, never stretched). The photo is
+          /hero/hero-researchers.jpg, dimmed with a dark ink overlay so
+          the white headline and buttons sit clearly on top of it.
+          Headline renders immediately with no fade-in. */}
+      <section id="hero" data-tour="hero" className="relative overflow-hidden bg-[#143527] text-white">
+        <div className="absolute inset-0">
+          <Image
+            src="/hero/hero-researchers.jpg"
+            alt="Diverse researchers collaborating in a bright modern library"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          {/* Dim the photo so the text shows clearly on top of it. */}
+          <div className="absolute inset-0 bg-[#1C1A16]/65" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#1C1A16]/85 via-[#1C1A16]/55 to-[#1C1A16]/30" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#1C1A16]/70 via-transparent to-[#1C1A16]/30" />
+        </div>
+        <div className="wrap relative py-16 md:py-24">
+          <div className="max-w-3xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#F0EAE0] backdrop-blur">
+              Open Access &bull; Peer-Reviewed &bull; Global
+            </span>
+            <h1 className="h-display mt-6 text-white">
+              Publications, reimagined
+              <br />
+              for the <span className="text-[#E9C893]">future of research</span>.
+            </h1>
+            <p className="lead mt-5 max-w-xl text-white/85">
+              Journivo is where professors and scholars publish their work —
+              journals, articles and books, reviewed with care and shared
+              openly with the world, from the comfort of home.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
+              <Link href="/publications/create" id="tour-submit">
+                <span className="btn btn-primary px-6 py-3 text-base">
+                  Submit Article
+                </span>
+              </Link>
+              <Link href="/publications/list" id="tour-publications">
+                <span className="btn btn-ghost-light px-6 py-3 text-base">
+                  View All Publications
+                </span>
+              </Link>
+            </div>
+            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium text-white/85">
+              <span className="flex items-center gap-2"><i className="bi bi-patch-check text-[#E9C893]" /> Rigorous peer review</span>
+              <span className="flex items-center gap-2"><i className="bi bi-globe text-[#E9C893]" /> Open to the world</span>
+              <span className="flex items-center gap-2"><i className="bi bi-lightning-charge text-[#E9C893]" /> Prompt publishing</span>
+            </div>
+            <div className="mt-8 flex max-w-2xl flex-wrap items-center gap-x-6 gap-y-2 rounded-2xl border border-white/15 bg-white/10 px-5 py-4 backdrop-blur">
+              <p className="text-sm leading-relaxed text-white/85">
+                <span className="font-semibold text-white">For authors, reviewers and editors</span>
+                {" — "}a clear path from manuscript to publication, with
+                guidelines for every role.
+              </p>
+              <Link href="/guidelines/author" className="whitespace-nowrap text-sm font-bold uppercase tracking-[0.12em] text-[#E9C893] underline underline-offset-4 hover:text-white">
+                Author guidelines
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Intro line — the journal promise, in one clear sentence. */}
+        <div className="wrap relative pb-12 md:pb-16">
+          <div className="card flex flex-wrap items-center justify-between gap-6 px-6 py-8 md:px-10">
+            <p className="max-w-3xl font-display text-2xl font-semibold leading-snug text-[#1C1A16] md:text-4xl">
+              Research, reviewed with care — and shared with the world.
+            </p>
+            <Link href="/about" className="whitespace-nowrap text-sm font-bold uppercase tracking-[0.14em] text-[#9C3B22] underline underline-offset-4 hover:text-[#7C2D18]">
+              Learn more
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Why Journivo */}
+      <section className="wrap grid grid-cols-1 items-center gap-10 py-12 lg:grid-cols-2 lg:py-16">
+        {/* Left Images — smaller, fitted, with a short caption beside each one */}
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          className="mx-auto grid w-full max-w-xl grid-cols-2 gap-3"
+        >
+          <div className="card col-span-2 overflow-hidden">
+            <Image
+              src="/library/bookfour.png"
+              alt="Open Book"
+              width={500}
+              height={281}
+              className="aspect-[16/9] w-full object-cover transition-transform duration-700 hover:scale-105"
+            />
+            <p className="px-4 py-3 text-sm leading-snug text-[#5B5344]">
+              <span className="font-semibold text-[#1C1A16]">Open books.</span>{" "}
+              Reading, reviewed with care before it reaches you.
+            </p>
+          </div>
+          <div className="card overflow-hidden">
+            <Image
+              src="/library/booktwo.png"
+              alt="Lab Experiment"
+              width={250}
+              height={188}
+              className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-105"
+            />
+            <p className="px-4 py-3 text-sm leading-snug text-[#5B5344]">
+              <span className="font-semibold text-[#1C1A16]">In the lab.</span>{" "}
+              Research in progress, checked step by step.
+            </p>
+          </div>
+          <div className="card overflow-hidden">
+            <Image
+              src="/library/bookthree.png"
+              alt="Molecular Research"
+              width={250}
+              height={188}
+              className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-105"
+            />
+            <p className="px-4 py-3 text-sm leading-snug text-[#5B5344]">
+              <span className="font-semibold text-[#1C1A16]">New discoveries.</span>{" "}
+              Shared openly with the world.
+            </p>
+          </div>
+        </motion.div>
+
+        {/* Right Text (slideshow with animation) */}
+        <div className="flex w-full flex-col items-center space-y-2 overflow-hidden">
+          <section className="relative flex min-h-[250px] w-full items-center justify-center px-1 py-12 md:px-0">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentIndex}
+                variants={slideVariants}
+                initial="hidden"
+                animate="visible"
+                exit="exit"
+                className="mb-10 flex w-full flex-col items-center justify-center space-y-4 pb-5 text-center"
+              >
+                <span className="eyebrow">Why Journivo</span>
+                <h2 className="h-section text-[#1C1A16]">
+                  {highlights[currentIndex].title}
+                </h2>
+                <p className="max-w-xl leading-relaxed text-[#5B5344]">
+                  {highlights[currentIndex].description}
+                </p>
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Buttons */}
+            <div className="absolute bottom-0 flex flex-wrap justify-center gap-4 pt-4">
+              <Link href="/publications/create">
+                <span className="btn btn-primary px-4 py-2.5 text-sm md:text-base">
+                  Submit Article
+                </span>
+              </Link>
+              <Link href="/publications/list">
+                <span className="btn btn-outline px-4 py-2.5 text-sm md:text-base">
+                  View All Publications
+                </span>
+              </Link>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      {/* Photo feature — researchers at work */}
+      <section className="wrap pb-4">
+        <div className="relative h-64 overflow-hidden rounded-3xl border border-[#E3DACB] md:h-80">
+          <Image
+            src="/hero/lab-collaboration.jpg"
+            alt="Two researchers reviewing a paper together in a bright modern study space"
+            fill
+            sizes="(max-width: 768px) 100vw, 1200px"
+            className="object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#143527]/85 via-[#143527]/35 to-transparent" />
+          <div className="absolute bottom-0 left-0 max-w-xl p-6 md:p-8">
+            <p className="font-display text-2xl font-semibold leading-snug text-white md:text-3xl">
+              Research, reviewed with care — and shared with the world.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Recent Publications */}
+      <section id="tour-articles" data-tour="articles" className="bg-[#FAF8F3] py-16">
+        <div className="wrap">
+          {/* Section Heading */}
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-80px" }}
+            className="mb-10 flex flex-wrap items-end justify-between gap-4"
+          >
+            <div>
+              <span className="eyebrow">Latest research</span>
+              <h2 className="h-section mt-3 text-[#1C1A16]">
+                Recent Articles
+              </h2>
+            </div>
+            <Link href="/publications/list" className="text-sm font-semibold text-[#9C3B22] hover:underline">
+              View All →
+            </Link>
+          </motion.div>
+
+          {/* Articles Grid */}
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+            {articles.map((article, index) => (
+              <motion.article
+                key={article.id}
+                variants={cardVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, margin: "-60px" }}
+                whileHover="hover"
+                transition={{ delay: (index % 3) * 0.12 }}
+                className="card card-hover group flex flex-col overflow-hidden"
+              >
+                {/* Thumbnail — fixed height, object-cover */}
+                <div className="relative h-52 w-full overflow-hidden bg-[#F0EAE0]">
+                  <Image
+                    src={article.image}
+                    alt={article.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <span className="absolute left-4 top-4 rounded-full bg-[#1E4A38]/90 px-3 py-1 text-xs font-semibold text-white backdrop-blur">
+                    Peer-reviewed
+                  </span>
+                </div>
+
+                {/* Content */}
+                <div className="flex grow flex-col justify-between p-6">
+                  <h3 className="h-card mb-3 leading-snug text-[#1C1A16]">
+                    {article.title}
+                  </h3>
+                  <p className="mb-5 font-medium text-[#5B5344]">
+                    {article.author}
+                  </p>
+                  <span className="self-start rounded-xl border border-[#9C3B22] px-4 py-2 text-sm font-semibold text-[#9C3B22] transition group-hover:bg-[#9C3B22] group-hover:text-white">
+                    VIEW FULL ARTICLE
+                  </span>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Publishing commitments */}
+      <section>
+        <div className="wrap w-full py-16">
+          {/* Section Title */}
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-80px" }}
+            className="mb-10 text-center"
+          >
+            <span className="eyebrow">Our promise</span>
+            <h2 className="h-section mt-3 text-[#1C1A16]">
+              Our Publishing Commitments
+            </h2>
+          </motion.div>
+
+          {/* Grid Section */}
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+            {sections.map((section, index) => (
+              <motion.div
+                key={index}
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ delay: (index % 3) * 0.1 }}
+                className="card card-hover group flex flex-col items-start p-6"
+              >
+                <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#9C3B22] text-white">
+                  <i className={`${section.icon} text-xl`}></i>
+                </span>
+                <h3 className="h-card mb-2 leading-tight text-[#1C1A16]">
+                  {section.title}
+                </h3>
+                <p className="grow text-sm leading-relaxed text-[#5B5344]">
+                  {section.description}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Editorial board — each editor shown exactly once, in a
+          responsive grid. (The old marquee duplicated the same 4 people
+          to fill the loop, so the board looked repeated.) */}
+      <section id="tour-authors" data-tour="authors" className="overflow-hidden bg-[#143527] py-16 text-white">
+        <div className="wrap">
+          <div className="mb-10 flex flex-col items-center gap-4 text-center">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#F0EAE0]">
+              Editorial board
+            </span>
+            <h2 className="h-section text-white">
+              Guided by leading scholars
+            </h2>
+            <p className="max-w-2xl leading-relaxed text-white/75">
+              Editors-in-chief across medicine, surgery, nursing and health
+              science oversee peer review at Journivo.
+            </p>
+            <Link href={"/authorspage"}>
+              <span className="btn mt-2 bg-white px-5 py-3 text-[#143527] hover:bg-[#F0EAE0]">
+                View Full Editorial Board
+              </span>
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {editorialBoard.map((member) => (
+              <div
+                key={member.name}
+                className="flex flex-col items-center rounded-2xl border border-white/10 bg-white/5 p-6 text-center backdrop-blur transition hover:bg-white/10"
+              >
+                <img
+                  src={member.image}
+                  alt={member.name}
+                  loading="lazy"
+                  decoding="async"
+                  className="mb-4 h-28 w-28 rounded-full object-cover ring-4 ring-white/20"
+                />
+                <h3 className="font-semibold text-[#F0EAE0]">{member.name}</h3>
+                <p className="font-bold text-white">{member.title}</p>
+                <p className="mt-2 text-sm text-white/70">
+                  {member.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Conferences — the verified external directory, first three.
+          These are well-known conferences listed as a directory; they
+          are not hosted or organised by Journivo. */}
+      <section className="wrap py-16">
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          className="mb-10 flex flex-wrap items-end justify-between gap-4"
+        >
+          <div>
+            <span className="eyebrow">Conferences</span>
+            <h2 className="h-section mt-3 text-[#1C1A16]">
+              Where scholars meet
+            </h2>
+            <p className="mt-3 max-w-2xl leading-relaxed text-[#5B5344]">
+              A directory of major academic conferences — check dates and
+              registration on each conference&apos;s official website.
+            </p>
+          </div>
+          <Link href="/conference/upcoming" className="text-sm font-semibold text-[#9C3B22] hover:underline">
+            All upcoming conferences →
+          </Link>
+        </motion.div>
+
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          {UPCOMING_CONFERENCES.slice(0, 3).map((conf) => (
+            <article key={conf.id} className="card card-hover flex flex-col p-6">
+              <div className="mb-4 flex flex-wrap gap-2">
+                <span className="rounded-full bg-[#F6E8E2] px-3 py-1 text-xs font-bold text-[#9C3B22]">{conf.type}</span>
+                <span className="rounded-full bg-[#F0EAE0] px-3 py-1 text-xs font-bold text-[#5B5344]">{conf.mode}</span>
+              </div>
+              <h3 className="h-card leading-snug text-[#1C1A16]">{conf.name}</h3>
+              <p className="mt-3 grow text-sm leading-relaxed text-[#5B5344]">{conf.description}</p>
+              <p className="mt-4 text-sm font-medium text-[#1C1A16]">
+                <i className="bi bi-calendar3 mr-2 text-[#9C3B22]"></i>
+                {formatConfDate(conf.start_date)} — {formatConfDate(conf.end_date)}
+              </p>
+              <p className="mt-1 text-sm text-[#5B5344]">
+                <i className="bi bi-geo-alt mr-2 text-[#9C3B22]"></i>
+                {conf.location}
+              </p>
+              <a href={conf.website} target="_blank" rel="noopener noreferrer" className="mt-5 text-sm font-semibold text-[#9C3B22] hover:underline">
+                Visit conference website →
+              </a>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Final call to action */}
+      <section className="wrap pb-16 md:pb-20">
+        <div className="relative overflow-hidden rounded-3xl bg-[#1E4A38] px-6 py-12 text-center text-white md:px-12">
+          <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-white/10 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-16 -left-16 h-56 w-56 rounded-full bg-[#9C3B22]/30 blur-3xl" />
+          <div className="relative">
+            <h2 className="h-section mx-auto max-w-2xl text-white">
+              Ready to publish your work?
+            </h2>
+            <p className="mx-auto mt-3 max-w-xl leading-relaxed text-white/80">
+              Submit your manuscript for peer review, or read the author
+              guidelines first — every step is explained.
+            </p>
+            <div className="mt-8 flex flex-wrap justify-center gap-4">
+              <Link href="/publications/create">
+                <span className="btn bg-white px-6 py-3 text-[#143527] hover:bg-[#F0EAE0]">
+                  Submit Article
+                </span>
+              </Link>
+              <Link href="/guidelines/author">
+                <span className="btn btn-ghost-light px-6 py-3">
+                  Read author guidelines
+                </span>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

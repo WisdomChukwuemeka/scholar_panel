@@ -113,7 +113,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Intro line — the journal's promise, in one clear sentence. */}
+        {/* Intro line — the journal&apos;s promise, in one clear sentence. */}
         <div className="wrap relative pb-12 md:pb-16">
           <div className="card flex flex-wrap items-center justify-between gap-6 px-6 py-8 md:px-10">
             <p className="max-w-3xl font-display text-2xl font-semibold leading-snug text-[#1C1A16] md:text-4xl">
@@ -126,19 +126,19 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SIPPROA teleprompter app download */}
+      {/* Just Read teleprompter app download */}
       <section className="wrap py-12">
         <div className="card flex flex-col items-start gap-6 px-6 py-8 md:flex-row md:items-center md:justify-between md:px-10">
           <div className="max-w-2xl">
-            <span className="eyebrow">SIPPROA teleprompter</span>
+            <span className="eyebrow">Just Read teleprompter</span>
             <h2 className="h-section mt-3 text-[#1C1A16]">
               Read your script with ease
             </h2>
             <p className="mt-3 leading-relaxed text-[#5B5344]">
-              SIPPROA is a simple teleprompter for your phone. Paste your
-              script, press play, and read it as it scrolls gently on the
-              screen. It works even without internet, and your scripts stay
-              on your phone.
+              Read is a teleprompter for your phone. Paste your script,
+              press play, and read it as it scrolls gently on the screen.
+              Sign in to save your scripts and books, and float the words
+              on screen while you read.
             </p>
             <p className="mt-2 text-sm leading-relaxed text-[#5B5344]">
               Free download for Android, about 0.4 MB. Your phone will ask
@@ -147,11 +147,11 @@ export default function HomePage() {
             </p>
           </div>
           <a
-            href="/downloads/sipproa.apk"
-            download="SIPPROA.apk"
+            href="/downloads/read.apk"
+            download="Read.apk"
             className="btn btn-primary shrink-0 px-6 py-3 text-base"
           >
-            Download SIPPROA App
+            Download Read App
           </a>
         </div>
       </section>

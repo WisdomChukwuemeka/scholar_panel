@@ -113,7 +113,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Intro line — the journal promise, in one clear sentence. */}
+        {/* Intro line — the journal's promise, in one clear sentence. */}
         <div className="wrap relative pb-12 md:pb-16">
           <div className="card flex flex-wrap items-center justify-between gap-6 px-6 py-8 md:px-10">
             <p className="max-w-3xl font-display text-2xl font-semibold leading-snug text-[#1C1A16] md:text-4xl">

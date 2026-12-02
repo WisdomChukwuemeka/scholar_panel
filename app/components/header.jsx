@@ -1,1 +1,455 @@
-InVzZSBjbGllbnQiOwoKaW1wb3J0IEltYWdlIGZyb20gIm5leHQvaW1hZ2UiOwppbXBvcnQgeyB1c2VTdGF0ZSwgdXNlRWZmZWN0IH0gZnJvbSAicmVhY3QiOwppbXBvcnQgeyBtb3Rpb24sIEFuaW1hdGVQcmVzZW5jZSB9IGZyb20gImZyYW1lci1tb3Rpb24iOwppbXBvcnQgTGluayBmcm9tICJuZXh0L2xpbmsiOwppbXBvcnQgeyB1c2VSb3V0ZXIgfSBmcm9tICJuZXh0L25hdmlnYXRpb24iOwppbXBvcnQgeyBOb3RpZmljYXRpb25BUEkgfSBmcm9tICIuLi9zZXJ2aWNlcy9hcGkiOwppbXBvcnQgeyBQcm9maWxlQVBJIH0gZnJvbSAiLi4vc2VydmljZXMvYXBpIjsKaW1wb3J0IHsgQXV0aEFQSSB9IGZyb20gIi4uL3NlcnZpY2VzL2FwaSI7CgovKgogIEhlYWRlciDigJQgSm91cm5pdm8gIlBhcGVyICYgSW5rIiByZXN0eWxlICgyMDI2LTEyLTAxKQogIE9uZSBjbGVhbiB3aGl0ZSBzdGlja3kgYmFyIChsb2dvLCBuYXYsIGFjdGlvbnMpIG9uIHdhcm0gcGFwZXIuCiAgSW5rIHRleHQsIHJ1c3QgaG92ZXIgdW5kZXJsaW5lcy4gTW9iaWxlIG1lbnUgaXMgYSBmdWxsLXdpZHRoIHBhbmVsCiAgdW5kZXIgdGhlIGJhciAobmV2ZXIgYSBmbG9hdGluZyB3LWZpdCBib3gpLCBzbyBpdCBmaXRzIGV2ZXJ5IHBob25lLgogIEF1dGgsIG5vdGlmaWNhdGlvbnMgYW5kIHByb2ZpbGUgbG9naWMgYXJlIHVuY2hhbmdlZCBmcm9tIGJlZm9yZS4KKi8KCmV4cG9ydCBjb25zdCBIZWFkZXIgPSAoKSA9PiB7CiAgY29uc3QgW2lzTWVudU9wZW4sIHNldElzTWVudU9wZW5dID0gdXNlU3RhdGUoZmFsc2UpOwogIGNvbnN0IFtpc0xvZ2dpbiwgc2V0SXNMb2dnaW5dID0gdXNlU3RhdGUoZmFsc2UpOwogIGNvbnN0IFtyb2xlLCBzZXRSb2xlXSA9IHVzZVN0YXRlKCIiKTsKICBjb25zdCBbbm90aWZpY2F0aW9ucywgc2V0Tm90aWZpY2F0aW9uc10gPSB1c2VTdGF0ZShbXSk7CiAgY29uc3QgW3VucmVhZENvdW50LCBzZXRVbnJlYWRDb3VudF0gPSB1c2VTdGF0ZSgwKTsKICBjb25zdCBbaXNOb3RpZmljYXRpb25PcGVuLCBzZXRJc05vdGlmaWNhdGlvbk9wZW5dID0gdXNlU3RhdGUoZmFsc2UpOwogIGNvbnN0IFtpc1B1YmxpY2F0aW9uc09wZW4sIHNldElzUHVibGljYXRpb25zT3Blbl0gPSB1c2VTdGF0ZShmYWxzZSk7CiAgY29uc3QgW2lzQ29uZmVyZW5jZXNPcGVuLCBzZXRJc0NvbmZlcmVuY2VzT3Blbl0gPSB1c2VTdGF0ZShmYWxzZSk7CiAgY29uc3QgW2lzR3VpZGVsaW5lc09wZW4sIHNldElzR3VpZGVsaW5lc09wZW5dID0gdXNlU3RhdGUoZmFsc2UpOwogIGNvbnN0IFtpc01hcmtpbmdSZWFkLCBzZXRJc01hcmtpbmdSZWFkXSA9IHVzZVN0YXRlKGZhbHNlKTsKICBjb25zdCBbcHJvZmlsZUltYWdlLCBzZXRQcm9maWxlSW1hZ2VdID0gdXNlU3RhdGUobnVsbCk7CiAgY29uc3QgW2h5ZHJhdGVkLCBzZXRIeWRyYXRlZF0gPSB1c2VTdGF0ZShmYWxzZSk7CgogIGNvbnN0IHJvdXRlciA9IHVzZVJvdXRlcigpOwoKICAvLyDinIUgQ2hlY2sgdXNlciBhdXRoZW50aWNhdGlvbiBhbmQgcm9sZQogIHVzZUVmZmVjdCgoKSA9PiB7CiAgICBjb25zdCB1cGRhdGVBdXRoU3RhdGUgPSAoKSA9PiB7CiAgICAgIGNvbnN0IHN0b3JlZFJvbGUgPSBsb2NhbFN0b3JhZ2UuZ2V0SXRlbSgicm9sZSIpOwogICAgICBzZXRJc0xvZ2dpbighIXN0b3JlZFJvbGUpOwogICAgICBzZXRSb2xlKHN0b3JlZFJvbGU/LnRyaW0oKS50b0xvd2VyQ2FzZSgpIHx8ICIiKTsKICAgIH07CgogICAgdXBkYXRlQXV0aFN0YXRlKCk7CiAgICB3aW5kb3cuYWRkRXZlbnRMaXN0ZW5lcigiYXV0aENoYW5nZSIsIHVwZGF0ZUF1dGhTdGF0ZSk7CgogICAgcmV0dXJuICgpID0+IHsKICAgICAgd2luZG93LnJlbW92ZUV2ZW50TGlzdGVuZXIoImF1dGhDaGFuZ2UiLCB1cGRhdGVBdXRoU3RhdGUpOwogICAgfTsKICB9LCBbXSk7CgogIHVzZUVmZmVjdCgoKSA9PiB7CiAgICBzZXRIeWRyYXRlZCh0cnVlKTsKICB9LCBbXSk7CgogIC8vIOKchSBGZXRjaCBub3RpZmljYXRpb25zIHdpdGhvdXQgZmxpY2tlcgogIHVzZUVmZmVjdCgoKSA9PiB7CiAgICBpZiAoIWlzTG9nZ2luIHx8IGlzTWFya2luZ1JlYWQpIHJldHVybjsKCiAgICBjb25zdCBmZXRjaE5vdGlmaWNhdGlvbnMgPSBhc3luYyAoKSA9PiB7CiAgICAgIHRyeSB7CiAgICAgICAgY29uc3QgcmVzID0gYXdhaXQgTm90aWZpY2F0aW9uQVBJLmxpc3RVbnJlYWQoKTsKICAgICAgICBjb25zdCB1bnJlYWQgPSAocmVzLmRhdGEucmVzdWx0cyB8fCByZXMuZGF0YSB8fCBbXSkuZmlsdGVyKAogICAgICAgICAgKG4pID0+ICFuLmlzX3JlYWQKICAgICAgICApOwoKICAgICAgICBjb25zdCBpc1Rhc2tOb3RpZmljYXRpb24gPSAobikgPT4gewogICAgICAgICAgcmV0dXJuICgKICAgICAgICAgICAgbi50eXBlID09PSAidGFzayIgfHwKICAgICAgICAgICAgbi5yZWxhdGVkX3Rhc2sgfHwKICAgICAgICAgICAgbi5tZXNzYWdlLnRvTG93ZXJDYXNlKCkuaW5jbHVkZXMoInRhc2siKQogICAgICAgICAgKTsKICAgICAgICB9OwoKICAgICAgICBsZXQgZmlsdGVyZWQgPSB1bnJlYWQ7CgogICAgICAgIGlmIChyb2xlICE9PSAiZWRpdG9yIikgewogICAgICAgICAgZmlsdGVyZWQgPSB1bnJlYWQuZmlsdGVyKChuKSA9PiAhaXNUYXNrTm90aWZpY2F0aW9uKG4pKTsKICAgICAgICB9CgogICAgICAgIHNldE5vdGlmaWNhdGlvbnMoZmlsdGVyZWQpOwogICAgICAgIHNldFVucmVhZENvdW50KGZpbHRlcmVkLmxlbmd0aCk7CiAgICAgIH0gY2F0Y2ggKGVycm9yKSB7CiAgICAgICAgaWYgKGVycm9yLnJlc3BvbnNlPy5zdGF0dXMgPT09IDQwMSB8fCBlcnJvci5yZXNwb25zZT8uc3RhdHVzID09PSA0MDMpIHsKICAgICAgICAgIGxvY2FsU3RvcmFnZS5yZW1vdmVJdGVtKCJyb2xlIik7CiAgICAgICAgICB3aW5kb3cuZGlzcGF0Y2hFdmVudChuZXcgRXZlbnQoImF1dGhDaGFuZ2UiKSk7CiAgICAgICAgICBzZXRJc0xvZ2dpbihmYWxzZSk7CiAgICAgICAgICBzZXRSb2xlKCIiKTsKICAgICAgICAgIHJvdXRlci5wdXNoKCIvbG9naW4iKTsKICAgICAgICB9CiAgICAgIH0KICAgIH07CgogICAgZmV0Y2hOb3RpZmljYXRpb25zKCk7CiAgICBjb25zdCBpbnRlcnZhbCA9IHNldEludGVydmFsKGZldGNoTm90aWZpY2F0aW9ucywgMTAwMDApOwogICAgcmV0dXJuICgpID0+IGNsZWFySW50ZXJ2YWwoaW50ZXJ2YWwpOwogIH0sIFtpc0xvZ2dpbiwgaXNNYXJraW5nUmVhZCwgcm9sZSwgcm91dGVyXSk7CgogIHVzZUVmZmVjdCgoKSA9PiB7CiAgICBjb25zdCBsb2FkUHJvZmlsZSA9IGFzeW5jICgpID0+IHsKICAgICAgaWYgKCFpc0xvZ2dpbikgcmV0dXJuOwogICAgICBjb25zdCByZXMgPSBhd2FpdCBQcm9maWxlQVBJLmxpc3QoKTsKICAgICAgY29uc3QgcHJvZmlsZXMgPSByZXMuZGF0YS5yZXN1bHRzOwogICAgICBzZXRQcm9maWxlSW1hZ2UocHJvZmlsZXM/LlswXT8ucHJvZmlsZV9pbWFnZSB8fCBudWxsKTsKICAgIH07CgogICAgbG9hZFByb2ZpbGUoKTsKCiAgICB3aW5kb3cuYWRkRXZlbnRMaXN0ZW5lcigicHJvZmlsZVVwZGF0ZWQiLCBsb2FkUHJvZmlsZSk7CiAgICByZXR1cm4gKCkgPT4gd2luZG93LnJlbW92ZUV2ZW50TGlzdGVuZXIoInByb2ZpbGVVcGRhdGVkIiwgbG9hZFByb2ZpbGUpOwogIH0sIFtpc0xvZ2dpbl0pOwoKICAvLyDinIUgSGFuZGxlIGNsaWNrIG9uIG5vdGlmaWNhdGlvbiBpdGVtCiAgY29uc3QgaGFuZGxlTm90aWZpY2F0aW9uQ2xpY2sgPSBhc3luYyAobm90aWZpY2F0aW9uKSA9PiB7CiAgICB0cnkgewogICAgICBzZXRJc01hcmtpbmdSZWFkKHRydWUpOwogICAgICBhd2FpdCBOb3RpZmljYXRpb25BUEkubWFya1JlYWQobm90aWZpY2F0aW9uLmlkKTsKCiAgICAgIC8vIFJlbW92ZSBmcm9tIGN1cnJlbnQgbGlzdCBpbW1lZGlhdGVseQogICAgICBzZXROb3RpZmljYXRpb25zKChwcmV2KSA9PiBwcmV2LmZpbHRlcigobikgPT4gbi5pZCAhPT0gbm90aWZpY2F0aW9uLmlkKSk7CiAgICAgIHNldFVucmVhZENvdW50KChwcmV2KSA9PiBNYXRoLm1heChwcmV2IC0gMSwgMCkpOwoKICAgICAgcm91dGVyLnB1c2goCiAgICAgICAgbm90aWZpY2F0aW9uLnJlbGF0ZWRfcHVibGljYXRpb24KICAgICAgICAgID8gYC9wdWJsaWNhdGlvbnMvJHtub3RpZmljYXRpb24ucmVsYXRlZF9wdWJsaWNhdGlvbn1gCiAgICAgICAgICA6IG5vdGlmaWNhdGlvbi5yZWxhdGVkX3Rhc2sKICAgICAgICAgID8gYC90YXNrcy8ke25vdGlmaWNhdGlvbi5yZWxhdGVkX3Rhc2t9YAogICAgICAgICAgOiAiL3Rhc2tzIiAvLyBEZWZhdWx0IGZhbGxiYWNrIGZvciB0YXNrIG5vdGlmaWNhdGlvbnMgd2l0aG91dCBJRAogICAgICApOwogICAgfSBjYXRjaCAoZXJyb3IpIHsKICAgICAgY29uc29sZS5lcnJvcigiRmFpbGVkIHRvIG1hcmsgbm90aWZpY2F0aW9uIGFzIHJlYWQ6IiwgZXJyb3IpOwogICAgICBzZXRJc01hcmtpbmdSZWFkKGZhbHNlKTsKICAgIH0KICB9OwoKICAvLyDinIUgTG9nb3V0CiAgY29uc3QgaGFuZGxlTG9nb3V0ID0gYXN5bmMgKCkgPT4gewogICAgYXdhaXQgQXV0aEFQSS5sb2dvdXQoKTsKCiAgICBsb2NhbFN0b3JhZ2UucmVtb3ZlSXRlbSgicm9sZSIpOwogICAgd2luZG93LmRpc3BhdGNoRXZlbnQobmV3IEV2ZW50KCJhdXRoQ2hhbmdlIikpOwoKICAgIHJvdXRlci5wdXNoKCIvbG9naW4iKTsKICB9OwoKICAvLyDinIUgTWVudSB0b2dnbGVzCiAgY29uc3QgdG9nZ2xlTWVudSA9ICgpID0+IHsKICAgIHNldElzTWVudU9wZW4oIWlzTWVudU9wZW4pOwogICAgc2V0SXNQdWJsaWNhdGlvbnNPcGVuKGZhbHNlKTsKICAgIHNldElzQ29uZmVyZW5jZXNPcGVuKGZhbHNlKTsKICAgIHNldElzR3VpZGVsaW5lc09wZW4oZmFsc2UpOwogIH07CgogIGNvbnN0IHRvZ2dsZU5vdGlmaWNhdGlvbnMgPSAoKSA9PiBzZXRJc05vdGlmaWNhdGlvbk9wZW4oIWlzTm90aWZpY2F0aW9uT3Blbik7CiAgY29uc3QgdG9nZ2xlUHVibGljYXRpb25zID0gKCkgPT4gewogICAgc2V0SXNQdWJsaWNhdGlvbnNPcGVuKCFpc1B1YmxpY2F0aW9uc09wZW4pOwogICAgc2V0SXNDb25mZXJlbmNlc09wZW4oZmFsc2UpOwogICAgc2V0SXNHdWlkZWxpbmVzT3BlbihmYWxzZSk7CiAgfTsKICBjb25zdCB0b2dnbGVDb25mZXJlbmNlcyA9ICgpID0+IHsKICAgIHNldElzQ29uZmVyZW5jZXNPcGVuKCFpc0NvbmZlcmVuY2VzT3Blbik7CiAgICBzZXRJc1B1YmxpY2F0aW9uc09wZW4oZmFsc2UpOwogICAgc2V0SXNHdWlkZWxpbmVzT3BlbihmYWxzZSk7CiAgfTsKICBjb25zdCB0b2dnbGVHdWlkZWxpbmVzID0gKCkgPT4gewogICAgc2V0SXNHdWlkZWxpbmVzT3BlbighaXNHdWlkZWxpbmVzT3Blbik7CiAgICBzZXRJc1B1YmxpY2F0aW9uc09wZW4oZmFsc2UpOwogICAgc2V0SXNDb25mZXJlbmNlc09wZW4oZmFsc2UpOwogIH07CgogIGlmICghaHlkcmF0ZWQpIHJldHVybiBudWxsOwoKICBjb25zdCBkcm9wZG93bkNsYXNzID0KICAgICJhYnNvbHV0ZSB0b3AtZnVsbCBsZWZ0LTAgbXQtMiB3LTU2IG1heC13LVtjYWxjKDEwMHZ3LTJyZW0pXSByb3VuZGVkLTJ4bCBib3JkZXIgYm9yZGVyLVsjRTNEQUNCXSBiZy13aGl0ZSBzaGFkb3cteGwgc2hhZG93LVsjMUMxQTE2XS8xMCB6LTEwIjsKICBjb25zdCBkcm9wZG93bkl0ZW0gPQogICAgImJsb2NrIHB4LTQgcHktMi41IHRleHQtc20gdGV4dC1bIzFDMUExNl0gaG92ZXI6YmctWyNGQUY4RjNdIGhvdmVyOnRleHQtWyM5QzNCMjJdIGN1cnNvci1wb2ludGVyIjsKCiAgcmV0dXJuICgKICAgIDxoZWFkZXIgY2xhc3NOYW1lPSJzdGlja3kgdG9wLTAgei01MCBib3JkZXItYiBib3JkZXItWyNFM0RBQ0JdIGJnLXdoaXRlLzk1IGJhY2tkcm9wLWJsdXIiPgogICAgICA8ZGl2IGNsYXNzTmFtZT0id3JhcCBmbGV4IGl0ZW1zLWNlbnRlciBqdXN0aWZ5LWJldHdlZW4gZ2FwLTMgcHktMyI+CiAgICAgICAgPExpbmsgaHJlZj0iLyIgY2xhc3NOYW1lPSJzaHJpbmstMCIgYXJpYS1sYWJlbD0iSm91cm5pdm8gaG9tZSI+CiAgICAgICAgICA8SW1hZ2UKICAgICAgICAgICAgc3JjPSIvbG9nby9sb2dvLnBuZyIKICAgICAgICAgICAgYWx0PSJKb3Vybml2byBsb2dvIgogICAgICAgICAgICB3aWR0aD17MTUwfQogICAgICAgICAgICBoZWlnaHQ9ezEwMH0KICAgICAgICAgICAgcHJpb3JpdHkKICAgICAgICAgICAgY2xhc3NOYW1lPSJoLTEwIHctYXV0byBvYmplY3QtY29udGFpbiIKICAgICAgICAgIC8+CiAgICAgICAgPC9MaW5rPgoKICAgICAgICB7LyogRGVza3RvcCBOYXYgKi99CiAgICAgICAgPG5hdiBjbGFzc05hbWU9ImhpZGRlbiBtaW4tdy0wIGZsZXgtMSBpdGVtcy1jZW50ZXIganVzdGlmeS1jZW50ZXIgeGw6ZmxleCIgYXJpYS1sYWJlbD0iTWFpbiBuYXZpZ2F0aW9uIj4KICAgICAgICAgIDx1bCBjbGFzc05hbWU9ImZsZXggZmxleC13cmFwIGl0ZW1zLWNlbnRlciBqdXN0aWZ5LWNlbnRlciBnYXAteC02IGdhcC15LTIgdGV4dC1bMTVweF0gZm9udC1tZWRpdW0gdGV4dC1bIzFDMUExNl0iPgogICAgICAgICAgICA8TGluayBocmVmPSIvIj48bGkgY2xhc3NOYW1lPSJsaS1ob3ZlciI+SG9tZTwvbGk+PC9MaW5rPgogICAgICAgICAgICA8TGluayBocmVmPSIvYWJvdXQiPjxsaSBjbGFzc05hbWU9ImxpLWhvdmVyIj5BYm91dDwvbGk+PC9MaW5rPgogICAgICAgICAgICA8TGluayBocmVmPSIvcHVibGljYXRpb25zL2xpc3QiPjxsaSBjbGFzc05hbWU9ImxpLWhvdmVyIj5QdWJsaWNhdGlvbnM8L2xpPjwvTGluaz4KCiAgICAgICAgICAgIHsvKiBDb25mZXJlbmNlcyBEcm9wZG93biAqL30KICAgICAgICAgICAgPGxpIGNsYXNzTmFtZT0icmVsYXRpdmUiPgogICAgICAgICAgICAgIDxidXR0b24gY2xhc3NOYW1lPSJsaS1ob3ZlciBmbGV4IGl0ZW1zLWNlbnRlciIgb25DbGljaz17dG9nZ2xlQ29uZmVyZW5jZXN9IGFyaWEtZXhwYW5kZWQ9e2lzQ29uZmVyZW5jZXNPcGVufT4KICAgICAgICAgICAgICAgIENvbmZlcmVuY2VzeyIgIn0KICAgICAgICAgICAgICAgIDxpIGNsYXNzTmFtZT17YGJpIGJpLWNoZXZyb24tJHtpc0NvbmZlcmVuY2VzT3BlbiA/ICJ1cCIgOiAiZG93biJ9IG1sLTEgdGV4dC1zbWB9PjwvaT4KICAgICAgICAgICAgICA8L2J1dHRvbj4KICAgICAgICAgICAgICA8QW5pbWF0ZVByZXNlbmNlPgogICAgICAgICAgICAgICAge2lzQ29uZmVyZW5jZXNPcGVuICYmICgKICAgICAgICAgICAgICAgICAgPG1vdGlvbi5kaXYKICAgICAgICAgICAgICAgICAgICBjbGFzc05hbWU9e2Ryb3Bkb3duQ2xhc3N9CiAgICAgICAgICAgICAgICAgICAgaW5pdGlhbD17eyBvcGFjaXR5OiAwLCB5OiAtMTAgfX0KICAgICAgICAgICAgICAgICAgICBhbmltYXRlPXt7IG9wYWNpdHk6IDEsIHk6IDAgfX0KICAgICAgICAgICAgICAgICAgICBleGl0PXt7IG9wYWNpdHk6IDAsIHk6IC0xMCB9fQogICAgICAgICAgICAgICAgICAgIHRyYW5zaXRpb249e3sgZHVyYXRpb246IDAuMjUgfX0KICAgICAgICAgICAgICAgICAgPgogICAgICAgICAgICAgICAgICAgIDx1bCBjbGFzc05hbWU9InB5LTIiPgogICAgICAgICAgICAgICAgICAgICAgPExpbmsgaHJlZj0iL2NvbmZlcmVuY2UvdXBjb21pbmciPjxsaSBjbGFzc05hbWU9e2Ryb3Bkb3duSXRlbX0+VXBjb21pbmcgQ29uZmVyZW5jZXM8L2xpPjwvTGluaz4KICAgICAgICAgICAgICAgICAgICAgIDxMaW5rIGhyZWY9Ii9jb25mZXJlbmNlL3Bhc3QiPjxsaSBjbGFzc05hbWU9e2Ryb3Bkb3duSXRlbX0+UGFzdCBDb25mZXJlbmNlczwvbGk+PC9MaW5rPgogICAgICAgICAgICAgICAgICAgIDwvdWw+CiAgICAgICAgICAgICAgICAgIDwvbW90aW9uLmRpdj4KICAgICAgICAgICAgICAgICl9CiAgICAgICAgICAgICAgPC9BbmltYXRlUHJlc2VuY2U+CiAgICAgICAgICAgIDwvbGk+CgogICAgICAgICAgICA8TGluayBocmVmPSIvY29udGFjdCI+PGxpIGNsYXNzTmFtZT0ibGktaG92ZXIiPkNvbnRhY3Q8L2xpPjwvTGluaz4KCiAgICAgICAgICAgIHsvKiBHdWlkZWxpbmVzIERyb3Bkb3duICovfQogICAgICAgICAgICA8bGkgY2xhc3NOYW1lPSJyZWxhdGl2ZSI+CiAgICAgICAgICAgICAgPGJ1dHRvbiBjbGFzc05hbWU9ImxpLWhvdmVyIGZsZXggaXRlbXMtY2VudGVyIiBvbkNsaWNrPXt0b2dnbGVHdWlkZWxpbmVzfSBhcmlhLWV4cGFuZGVkPXtpc0d1aWRlbGluZXNPcGVufT4KICAgICAgICAgICAgICAgIEd1aWRlbGluZXN7IiAifQogICAgICAgICAgICAgICAgPGkgY2xhc3NOYW1lPXtgYmkgYmktY2hldnJvbi0ke2lzR3VpZGVsaW5lc09wZW4gPyAidXAiIDogImRvd24ifSBtbC0xIHRleHQtc21gfT48L2k+CiAgICAgICAgICAgICAgPC9idXR0b24+CiAgICAgICAgICAgICAgPEFuaW1hdGVQcmVzZW5jZT4KICAgICAgICAgICAgICAgIHtpc0d1aWRlbGluZXNPcGVuICYmICgKICAgICAgICAgICAgICAgICAgPG1vdGlvbi5kaXYKICAgICAgICAgICAgICAgICAgICBjbGFzc05hbWU9e2Ryb3Bkb3duQ2xhc3N9CiAgICAgICAgICAgICAgICAgICAgaW5pdGlhbD17eyBvcGFjaXR5OiAwLCB5OiAtMTAgfX0KICAgICAgICAgICAgICAgICAgICBhbmltYXRlPXt7IG9wYWNpdHk6IDEsIHk6IDAgfX0KICAgICAgICAgICAgICAgICAgICBleGl0PXt7IG9wYWNpdHk6IDAsIHk6IC0xMCB9fQogICAgICAgICAgICAgICAgICAgIHRyYW5zaXRpb249e3sgZHVyYXRpb246IDAuMjUgfX0KICAgICAgICAgICAgICAgICAgPgogICAgICAgICAgICAgICAgICAgIDx1bCBjbGFzc05hbWU9InB5LTIiPgogICAgICAgICAgICAgICAgICAgICAgPExpbmsgaHJlZj0iL2d1aWRlbGluZXMvYXV0aG9yIj48bGkgY2xhc3NOYW1lPXtkcm9wZG93bkl0ZW19PkZvciBBdXRob3JzPC9saT48L0xpbms+CiAgICAgICAgICAgICAgICAgICAgICA8TGluayBocmVmPSIvZ3VpZGVsaW5lcy9yZXZpZXdlcnMiPjxsaSBjbGFzc05hbWU9e2Ryb3Bkb3duSXRlbX0+Rm9yIFJldmlld2VyczwvbGk+PC9MaW5rPgogICAgICAgICAgICAgICAgICAgICAgPExpbmsgaHJlZj0iL2d1aWRlbGluZXMvZWRpdG9ycyI+PGxpIGNsYXNzTmFtZT17ZHJvcGRvd25JdGVtfT5Gb3IgRWRpdG9yczwvbGk+PC9MaW5rPgogICAgICAgICAgICAgICAgICAgIDwvdWw+CiAgICAgICAgICAgICAgICAgIDwvbW90aW9uLmRpdj4KICAgICAgICAgICAgICAgICl9CiAgICAgICAgICAgICAgPC9BbmltYXRlUHJlc2VuY2U+CiAgICAgICAgICAgIDwvbGk+CgogICAgICAgICAgICA8TGluayBocmVmPSIvb3VyLXNlcnZpY2VzIj48bGkgY2xhc3NOYW1lPSJsaS1ob3ZlciI+U2VydmljZXM8L2xpPjwvTGluaz4KICAgICAgICAgICAgPExpbmsgaHJlZj0iL3Jlc291cmNlcyI+PGxpIGNsYXNzTmFtZT0ibGktaG92ZXIiPlJlc291cmNlczwvbGk+PC9MaW5rPgogICAgICAgICAgPC91bD4KICAgICAgICA8L25hdj4KCiAgICAgICAgey8qIFJpZ2h0IFNlY3Rpb24gKi99CiAgICAgICAgPGRpdiBjbGFzc05hbWU9ImZsZXggc2hyaW5rLTAgaXRlbXMtY2VudGVyIGdhcC0yIHNtOmdhcC0zIj4KICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJoaWRkZW4gdGV4dC1yaWdodCB0ZXh0LXhzIGxlYWRpbmctdGlnaHQgdGV4dC1bIzVCNTM0NF0gMnhsOmJsb2NrIj4KICAgICAgICAgICAgPGEgaHJlZj0ibWFpbHRvOndpc2RvbWNodWt3dWVtZWthOTdAZ21haWwuY29tIiBjbGFzc05hbWU9ImJsb2NrIGZvbnQtc2VtaWJvbGQgdGV4dC1bIzFDMUExNl0gaG92ZXI6dGV4dC1bIzlDM0IyMl0iPndpc2RvbWNodWt3dWVtZWthOTdAZ21haWwuY29tPC9hPgogICAgICAgICAgICA8YSBocmVmPSJ0ZWw6KzIzNDkwNTk5ODc2NTAiIGNsYXNzTmFtZT0iYmxvY2sgaG92ZXI6dGV4dC1bIzlDM0IyMl0iPisyMzQgOTA1IDk5OCA3NjUwPC9hPgogICAgICAgICAgPC9kaXY+CgogICAgICAgICAge2lzTG9nZ2luICYmICgKICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9ImhpZGRlbiBtZDpmbGV4Ij4KICAgICAgICAgICAgICA8TGluayBocmVmPSIvcHJvZmlsZSI+CiAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0icmVsYXRpdmUgaW5saW5lLWJsb2NrIj4KICAgICAgICAgICAgICAgICAge3Byb2ZpbGVJbWFnZSA/ICgKICAgICAgICAgICAgICAgICAgICA8aW1nIHNyYz17cHJvZmlsZUltYWdlfSBhbHQ9IlByb2ZpbGUiIGNsYXNzTmFtZT0iaC05IHctOSByb3VuZGVkLWZ1bGwgb2JqZWN0LWNvdmVyIHJpbmctMiByaW5nLVsjRTNEQUNCXSIgLz4KICAgICAgICAgICAgICAgICAgKSA6ICgKICAgICAgICAgICAgICAgICAgICA8aSBjbGFzc05hbWU9ImJpIGJpLXBlcnNvbi1jaXJjbGUgdGV4dC0yeGwgdGV4dC1bIzFDMUExNl0iPjwvaT4KICAgICAgICAgICAgICAgICAgKX0KICAgICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9ImFic29sdXRlIGJvdHRvbS0wIHJpZ2h0LTAgaC0yLjUgdy0yLjUgcm91bmRlZC1mdWxsIGJvcmRlci0yIGJvcmRlci13aGl0ZSBiZy1ncmVlbi01MDAiPjwvZGl2PgogICAgICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgICAgPC9MaW5rPgogICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICl9CgogICAgICAgICAgey8qIPCflJQgTm90aWZpY2F0aW9ucyAqL30KICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJyZWxhdGl2ZSBmbGV4IGN1cnNvci1wb2ludGVyIGl0ZW1zLWNlbnRlciIgb25DbGljaz17dG9nZ2xlTm90aWZpY2F0aW9uc30gcm9sZT0iYnV0dG9uIiBhcmlhLWxhYmVsPSJOb3RpZmljYXRpb25zIj4KICAgICAgICAgICAgPGkgY2xhc3NOYW1lPSJiaSBiaS1iZWxsIHRleHQtMnhsIHRleHQtWyMxQzFBMTZdIj48L2k+CiAgICAgICAgICAgIDxBbmltYXRlUHJlc2VuY2U+CiAgICAgICAgICAgICAge3VucmVhZENvdW50ID4gMCAmJiAoCiAgICAgICAgICAgICAgICA8bW90aW9uLnNwYW4KICAgICAgICAgICAgICAgICAga2V5PXt1bnJlYWRDb3VudH0KICAgICAgICAgICAgICAgICAgaW5pdGlhbD17eyBzY2FsZTogMCwgb3BhY2l0eTogMCB9fQogICAgICAgICAgICAgICAgICBhbmltYXRlPXt7IHNjYWxlOiAxLCBvcGFjaXR5OiAxIH19CiAgICAgICAgICAgICAgICAgIGV4aXQ9e3sgc2NhbGU6IDAsIG9wYWNpdHk6IDAgfX0KICAgICAgICAgICAgICAgICAgdHJhbnNpdGlvbj17eyBkdXJhdGlvbjogMC4yIH19CiAgICAgICAgICAgICAgICAgIGNsYXNzTmFtZT0iYWJzb2x1dGUgLXRvcC0xIC1yaWdodC0xIHJvdW5kZWQtZnVsbCBiZy1bIzlDM0IyMl0gcHgtMS41IHRleHQteHMgZm9udC1ib2xkIHRleHQtd2hpdGUiCiAgICAgICAgICAgICAgICA+CiAgICAgICAgICAgICAgICAgIHt1bnJlYWRDb3VudH0KICAgICAgICAgICAgICAgIDwvbW90aW9uLnNwYW4+CiAgICAgICAgICAgICAgKX0KICAgICAgICAgICAgPC9BbmltYXRlUHJlc2VuY2U+CiAgICAgICAgICA8L2Rpdj4KCiAgICAgICAgICB7LyogUm9sZS1zcGVjaWZpYyBCdXR0b25zICovfQogICAgICAgICAge3JvbGUgPT09ICJlZGl0b3IiID8gKAogICAgICAgICAgICA8TGluayBocmVmPSIvZGFzaGJvYXJkIj4KICAgICAgICAgICAgICA8YnV0dG9uIGNsYXNzTmFtZT0iYnRuIGJ0bi1waW5lIGhpZGRlbiBweC00IHB5LTIgdGV4dC1zbSB4bDppbmxpbmUtZmxleCI+RGFzaGJvYXJkPC9idXR0b24+CiAgICAgICAgICAgIDwvTGluaz4KICAgICAgICAgICkgOiAoCiAgICAgICAgICAgIDxMaW5rIGhyZWY9Ii9wdWJsaWNhdGlvbnMvY3JlYXRlIj4KICAgICAgICAgICAgICA8YnV0dG9uIGNsYXNzTmFtZT0iYnRuIGJ0bi1wcmltYXJ5IGhpZGRlbiBweC00IHB5LTIgdGV4dC1zbSB4bDppbmxpbmUtZmxleCI+U3VibWl0IEFydGljbGU8L2J1dHRvbj4KICAgICAgICAgICAgPC9MaW5rPgogICAgICAgICAgKX0KCiAgICAgICAgICB7aXNMb2dnaW4gPyAoCiAgICAgICAgICAgIDxidXR0b24gY2xhc3NOYW1lPSJidG4gYnRuLW91dGxpbmUgaGlkZGVuIHB4LTQgcHktMiB0ZXh0LXNtIHhsOmlubGluZS1mbGV4IiBvbkNsaWNrPXtoYW5kbGVMb2dvdXR9PkxvZ291dDwvYnV0dG9uPgogICAgICAgICAgKSA6ICgKICAgICAgICAgICAgPExpbmsgaHJlZj0iL2xvZ2luIj48YnV0dG9uIGNsYXNzTmFtZT0iYnRuIGJ0bi1vdXRsaW5lIGhpZGRlbiBweC00IHB5LTIgdGV4dC1zbSB4bDppbmxpbmUtZmxleCI+TG9naW48L2J1dHRvbj48L0xpbms+CiAgICAgICAgICApfQoKICAgICAgICAgIHsvKiBNb2JpbGUgTWVudSBUb2dnbGUgKi99CiAgICAgICAgICA8YnV0dG9uIGNsYXNzTmFtZT0iY3Vyc29yLXBvaW50ZXIgdGV4dC1bIzFDMUExNl0geGw6aGlkZGVuIiBvbkNsaWNrPXt0b2dnbGVNZW51fSBhcmlhLWxhYmVsPXtpc01lbnVPcGVuID8gIkNsb3NlIG1lbnUiIDogIk9wZW4gbWVudSJ9IGFyaWEtZXhwYW5kZWQ9e2lzTWVudU9wZW59PgogICAgICAgICAgICB7aXNNZW51T3BlbiA/ICgKICAgICAgICAgICAgICA8aSBjbGFzc05hbWU9ImJpIGJpLXgtbGcgdGV4dC0yeGwiPjwvaT4KICAgICAgICAgICAgKSA6ICgKICAgICAgICAgICAgICA8aSBjbGFzc05hbWU9ImJpIGJpLWxpc3QgdGV4dC0yeGwiPjwvaT4KICAgICAgICAgICAgKX0KICAgICAgICAgIDwvYnV0dG9uPgogICAgICAgIDwvZGl2PgogICAgICA8L2Rpdj4KCiAgICAgIHsvKiDwn5SUIE5vdGlmaWNhdGlvbiBEcm9wZG93biDigJQgZml0cyB0aGUgc2NyZWVuLCBuZXZlciBvdmVyZmxvd3MgKi99CiAgICAgIDxBbmltYXRlUHJlc2VuY2U+CiAgICAgICAge2lzTm90aWZpY2F0aW9uT3BlbiAmJiAoCiAgICAgICAgICA8bW90aW9uLmRpdgogICAgICAgICAgICBjbGFzc05hbWU9ImFic29sdXRlIHJpZ2h0LTMgbGVmdC0zIHotNTAgbXQtMSByb3VuZGVkLTJ4bCBib3JkZXIgYm9yZGVyLVsjRTNEQUNCXSBiZy13aGl0ZSBzaGFkb3cteGwgc2hhZG93LVsjMUMxQTE2XS8xMCBzbTpsZWZ0LWF1dG8gc206dy05NiIKICAgICAgICAgICAgaW5pdGlhbD17eyBvcGFjaXR5OiAwLCB5OiAtMTAgfX0KICAgICAgICAgICAgYW5pbWF0ZT17eyBvcGFjaXR5OiAxLCB5OiAwIH19CiAgICAgICAgICAgIGV4aXQ9e3sgb3BhY2l0eTogMCwgeTogLTEwIH19CiAgICAgICAgICAgIHRyYW5zaXRpb249e3sgZHVyYXRpb246IDAuMjUgfX0KICAgICAgICAgID4KICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9InAtNCI+CiAgICAgICAgICAgICAgPGgzIGNsYXNzTmFtZT0idGV4dC1sZyBmb250LXNlbWlib2xkIHRleHQtWyMxQzFBMTZdIj5Ob3RpZmljYXRpb25zPC9oMz4KICAgICAgICAgICAgICB7bm90aWZpY2F0aW9ucy5sZW5ndGggPiAwID8gKAogICAgICAgICAgICAgICAgPHVsIGNsYXNzTmFtZT0ibXQtMiBtYXgtaC04MCBzcGFjZS15LTIgb3ZlcmZsb3cteS1hdXRvIj4KICAgICAgICAgICAgICAgICAge25vdGlmaWNhdGlvbnMubWFwKChub3RpZmljYXRpb24pID0+ICgKICAgICAgICAgICAgICAgICAgICA8bGkKICAgICAgICAgICAgICAgICAgICAgIGtleT17bm90aWZpY2F0aW9uLmlkfQogICAgICAgICAgICAgICAgICAgICAgY2xhc3NOYW1lPSJjdXJzb3ItcG9pbnRlciByb3VuZGVkLXhsIGJnLVsjRkFGOEYzXSBwLTMgaG92ZXI6YmctWyNGMEVBRTBdIgogICAgICAgICAgICAgICAgICAgICAgb25DbGljaz17KCkgPT4gaGFuZGxlTm90aWZpY2F0aW9uQ2xpY2sobm90aWZpY2F0aW9uKX0KICAgICAgICAgICAgICAgICAgICA+CiAgICAgICAgICAgICAgICAgICAgICA8cCBjbGFzc05hbWU9InRleHQtc20gdGV4dC1bIzFDMUExNl0iPntub3RpZmljYXRpb24ubWVzc2FnZX08L3A+CiAgICAgICAgICAgICAgICAgICAgICA8cCBjbGFzc05hbWU9InRleHQteHMgdGV4dC1bIzVCNTM0NF0iPgogICAgICAgICAgICAgICAgICAgICAgICB7bmV3IERhdGUobm90aWZpY2F0aW9uLmNyZWF0ZWRfYXQpLnRvTG9jYWxlU3RyaW5nKCJlbi1VUyIsIHsKICAgICAgICAgICAgICAgICAgICAgICAgICB0aW1lWm9uZTogIkFmcmljYS9MYWdvcyIsCiAgICAgICAgICAgICAgICAgICAgICAgICAgaG91cjEyOiB0cnVlLAogICAgICAgICAgICAgICAgICAgICAgICAgIGhvdXI6ICJudW1lcmljIiwKICAgICAgICAgICAgICAgICAgICAgICAgICBtaW51dGU6ICJudW1lcmljIiwKICAgICAgICAgICAgICAgICAgICAgICAgICBkYXk6ICJudW1lcmljIiwKICAgICAgICAgICAgICAgICAgICAgICAgICBtb250aDogImxvbmciLAogICAgICAgICAgICAgICAgICAgICAgICAgIHllYXI6ICJudW1lcmljIiwKICAgICAgICAgICAgICAgICAgICAgICAgfSl9CiAgICAgICAgICAgICAgICAgICAgICA8L3A+CiAgICAgICAgICAgICAgICAgICAgPC9saT4KICAgICAgICAgICAgICAgICAgKSl9CiAgICAgICAgICAgICAgICA8L3VsPgogICAgICAgICAgICAgICkgOiAoCiAgICAgICAgICAgICAgICA8cCBjbGFzc05hbWU9Im10LTIgdGV4dC1zbSB0ZXh0LVsjNUI1MzQ0XSI+Tm8gbmV3IG5vdGlmaWNhdGlvbnM8L3A+CiAgICAgICAgICAgICAgKX0KICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICA8L21vdGlvbi5kaXY+CiAgICAgICAgKX0KICAgICAgPC9BbmltYXRlUHJlc2VuY2U+CgogICAgICB7Lyog8J+TsSBNb2JpbGUgTWVudSDigJQgZnVsbC13aWR0aCBwYW5lbCB1bmRlciB0aGUgaGVhZGVyICovfQogICAgICA8QW5pbWF0ZVByZXNlbmNlPgogICAgICAgIHtpc01lbnVPcGVuICYmICgKICAgICAgICAgIDxtb3Rpb24ubmF2CiAgICAgICAgICAgIGNsYXNzTmFtZT0ibWF4LWgtW2NhbGMoMTAwZHZoLTQuNXJlbSldIG92ZXJmbG93LXktYXV0byBib3JkZXItdCBib3JkZXItWyNFM0RBQ0JdIGJnLXdoaXRlIHhsOmhpZGRlbiIKICAgICAgICAgICAgaW5pdGlhbD17eyBvcGFjaXR5OiAwLCBoZWlnaHQ6IDAgfX0KICAgICAgICAgICAgYW5pbWF0ZT17eyBvcGFjaXR5OiAxLCBoZWlnaHQ6ICJhdXRvIiB9fQogICAgICAgICAgICBleGl0PXt7IG9wYWNpdHk6IDAsIGhlaWdodDogMCB9fQogICAgICAgICAgICB0cmFuc2l0aW9uPXt7IGR1cmF0aW9uOiAwLjMsIGVhc2U6ICJlYXNlSW5PdXQiIH19CiAgICAgICAgICAgIGFyaWEtbGFiZWw9Ik1vYmlsZSBuYXZpZ2F0aW9uIgogICAgICAgICAgPgogICAgICAgICAgICA8dWwgY2xhc3NOYW1lPSJ3cmFwIGZsZXggZmxleC1jb2wgZ2FwLTEgcHktNCB0ZXh0LWJhc2UgZm9udC1tZWRpdW0gdGV4dC1bIzFDMUExNl0iPgogICAgICAgICAgICAgIDxMaW5rIGhyZWY9Ii8iIG9uQ2xpY2s9e3RvZ2dsZU1lbnV9PjxsaSBjbGFzc05hbWU9InJvdW5kZWQteGwgcHgtNCBweS0zIGhvdmVyOmJnLVsjRkFGOEYzXSI+SG9tZTwvbGk+PC9MaW5rPgogICAgICAgICAgICAgIDxMaW5rIGhyZWY9Ii9hYm91dCIgb25DbGljaz17dG9nZ2xlTWVudX0+PGxpIGNsYXNzTmFtZT0icm91bmRlZC14bCBweC00IHB5LTMgaG92ZXI6YmctWyNGQUY4RjNdIj5BYm91dDwvbGk+PC9MaW5rPgogICAgICAgICAgICAgIDxMaW5rIGhyZWY9Ii9wdWJsaWNhdGlvbnMvbGlzdCIgb25DbGljaz17dG9nZ2xlTWVudX0+PGxpIGNsYXNzTmFtZT0icm91bmRlZC14bCBweC00IHB5LTMgaG92ZXI6YmctWyNGQUY4RjNdIj5QdWJsaWNhdGlvbnM8L2xpPjwvTGluaz4KCiAgICAgICAgICAgICAgPGxpPgogICAgICAgICAgICAgICAgPGJ1dHRvbgogICAgICAgICAgICAgICAgICBjbGFzc05hbWU9ImZsZXggdy1mdWxsIGl0ZW1zLWNlbnRlciBqdXN0aWZ5LWJldHdlZW4gcm91bmRlZC14bCBweC00IHB5LTMgaG92ZXI6YmctWyNGQUY4RjNdIgogICAgICAgICAgICAgICAgICBvbkNsaWNrPXt0b2dnbGVDb25mZXJlbmNlc30KICAgICAgICAgICAgICAgICAgYXJpYS1leHBhbmRlZD17aXNDb25mZXJlbmNlc09wZW59CiAgICAgICAgICAgICAgICA+CiAgICAgICAgICAgICAgICAgIENvbmZlcmVuY2VzCiAgICAgICAgICAgICAgICAgIDxpIGNsYXNzTmFtZT17YGJpIGJpLWNoZXZyb24tJHtpc0NvbmZlcmVuY2VzT3BlbiA/ICJ1cCIgOiAiZG93biJ9IHRleHQtc21gfT48L2k+CiAgICAgICAgICAgICAgICA8L2J1dHRvbj4KICAgICAgICAgICAgICAgIHtpc0NvbmZlcmVuY2VzT3BlbiAmJiAoCiAgICAgICAgICAgICAgICAgIDx1bCBjbGFzc05hbWU9Im1sLTQgYm9yZGVyLWwtMiBib3JkZXItWyNFM0RBQ0JdIHBsLTQiPgogICAgICAgICAgICAgICAgICAgIDxMaW5rIGhyZWY9Ii9jb25mZXJlbmNlL3VwY29taW5nIiBvbkNsaWNrPXt0b2dnbGVNZW51fT48bGkgY2xhc3NOYW1lPSJyb3VuZGVkLXhsIHB4LTQgcHktMi41IGhvdmVyOmJnLVsjRkFGOEYzXSI+VXBjb21pbmcgQ29uZmVyZW5jZXM8L2xpPjwvTGluaz4KICAgICAgICAgICAgICAgICAgICA8TGluayBocmVmPSIvY29uZmVyZW5jZS9wYXN0IiBvbkNsaWNrPXt0b2dnbGVNZW51fT48bGkgY2xhc3NOYW1lPSJyb3VuZGVkLXhsIHB4LTQgcHktMi41IGhvdmVyOmJnLVsjRkFGOEYzXSI+UGFzdCBDb25mZXJlbmNlczwvbGk+PC9MaW5rPgogICAgICAgICAgICAgICAgICA8L3VsPgogICAgICAgICAgICAgICAgKX0KICAgICAgICAgICAgICA8L2xpPgoKICAgICAgICAgICAgICA8TGluayBocmVmPSIvY29udGFjdCIgb25DbGljaz17dG9nZ2xlTWVudX0+PGxpIGNsYXNzTmFtZT0icm91bmRlZC14bCBweC00IHB5LTMgaG92ZXI6YmctWyNGQUY4RjNdIj5Db250YWN0PC9saT48L0xpbms+CgogICAgICAgICAgICAgIDxsaT4KICAgICAgICAgICAgICAgIDxidXR0b24KICAgICAgICAgICAgICAgICAgY2xhc3NOYW1lPSJmbGV4IHctZnVsbCBpdGVtcy1jZW50ZXIganVzdGlmeS1iZXR3ZWVuIHJvdW5kZWQteGwgcHgtNCBweS0zIGhvdmVyOmJnLVsjRkFGOEYzXSIKICAgICAgICAgICAgICAgICAgb25DbGljaz17dG9nZ2xlR3VpZGVsaW5lc30KICAgICAgICAgICAgICAgICAgYXJpYS1leHBhbmRlZD17aXNHdWlkZWxpbmVzT3Blbn0KICAgICAgICAgICAgICAgID4KICAgICAgICAgICAgICAgICAgR3VpZGVsaW5lcwogICAgICAgICAgICAgICAgICA8aSBjbGFzc05hbWU9e2BiaSBiaS1jaGV2cm9uLSR7aXNHdWlkZWxpbmVzT3BlbiA/ICJ1cCIgOiAiZG93biJ9IHRleHQtc21gfT48L2k+CiAgICAgICAgICAgICAgICA8L2J1dHRvbj4KICAgICAgICAgICAgICAgIHtpc0d1aWRlbGluZXNPcGVuICYmICgKICAgICAgICAgICAgICAgICAgPHVsIGNsYXNzTmFtZT0ibWwtNCBib3JkZXItbC0yIGJvcmRlci1bI0UzREFDQl0gcGwtNCI+CiAgICAgICAgICAgICAgICAgICAgPExpbmsgaHJlZj0iL2d1aWRlbGluZXMvYXV0aG9yIiBvbkNsaWNrPXt0b2dnbGVNZW51fT48bGkgY2xhc3NOYW1lPSJyb3VuZGVkLXhsIHB4LTQgcHktMi41IGhvdmVyOmJnLVsjRkFGOEYzXSI+Rm9yIEF1dGhvcnM8L2xpPjwvTGluaz4KICAgICAgICAgICAgICAgICAgICA8TGluayBocmVmPSIvZ3VpZGVsaW5lcy9yZXZpZXdlcnMiIG9uQ2xpY2s9e3RvZ2dsZU1lbnV9PjxsaSBjbGFzc05hbWU9InJvdW5kZWQteGwgcHgtNCBweS0yLjUgaG92ZXI6YmctWyNGQUY4RjNdIj5Gb3IgUmV2aWV3ZXJzPC9saT48L0xpbms+CiAgICAgICAgICAgICAgICAgICAgPExpbmsgaHJlZj0iL2d1aWRlbGluZXMvZWRpdG9ycyIgb25DbGljaz17dG9nZ2xlTWVudX0+PGxpIGNsYXNzTmFtZT0icm91bmRlZC14bCBweC00IHB5LTIuNSBob3ZlcjpiZy1bI0ZBRjhGM10iPkZvciBFZGl0b3JzPC9saT48L0xpbms+CiAgICAgICAgICAgICAgICAgIDwvdWw+CiAgICAgICAgICAgICAgICApfQogICAgICAgICAgICAgIDwvbGk+CgogICAgICAgICAgICAgIDxMaW5rIGhyZWY9Ii9vdXItc2VydmljZXMiIG9uQ2xpY2s9e3RvZ2dsZU1lbnV9PjxsaSBjbGFzc05hbWU9InJvdW5kZWQteGwgcHgtNCBweS0zIGhvdmVyOmJnLVsjRkFGOEYzXSI+U2VydmljZXM8L2xpPjwvTGluaz4KICAgICAgICAgICAgICA8TGluayBocmVmPSIvcmVzb3VyY2VzIiBvbkNsaWNrPXt0b2dnbGVNZW51fT48bGkgY2xhc3NOYW1lPSJyb3VuZGVkLXhsIHB4LTQgcHktMyBob3ZlcjpiZy1bI0ZBRjhGM10iPlJlc291cmNlczwvbGk+PC9MaW5rPgogICAgICAgICAgICAgIHtpc0xvZ2dpbiAmJiAoCiAgICAgICAgICAgICAgICA8TGluayBocmVmPSIvcGF5bWVudC9oaXN0b3J5IiBvbkNsaWNrPXt0b2dnbGVNZW51fT48bGkgY2xhc3NOYW1lPSJyb3VuZGVkLXhsIHB4LTQgcHktMyBob3ZlcjpiZy1bI0ZBRjhGM10iPlBheW1lbnQgSGlzdG9yeTwvbGk+PC9MaW5rPgogICAgICAgICAgICAgICl9CiAgICAgICAgICAgICAge2lzTG9nZ2luICYmIHJvbGUgPT09ICJlZGl0b3IiICYmICgKICAgICAgICAgICAgICAgIDxMaW5rIGhyZWY9Ii90YXNrcyIgb25DbGljaz17dG9nZ2xlTWVudX0+PGxpIGNsYXNzTmFtZT0icm91bmRlZC14bCBweC00IHB5LTMgaG92ZXI6YmctWyNGQUY4RjNdIj5UYXNrczwvbGk+PC9MaW5rPgogICAgICAgICAgICAgICl9CgogICAgICAgICAgICAgIDxsaSBjbGFzc05hbWU9InB0LTMiPgogICAgICAgICAgICAgICAge3JvbGUgPT09ICJlZGl0b3IiID8gKAogICAgICAgICAgICAgICAgICA8TGluayBocmVmPSIvZGFzaGJvYXJkIiBvbkNsaWNrPXt0b2dnbGVNZW51fT4KICAgICAgICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9ImJ0biBidG4tcGluZSB3LWZ1bGwgcHgtNCBweS0zIj5EYXNoYm9hcmQ8L3NwYW4+CiAgICAgICAgICAgICAgICAgIDwvTGluaz4KICAgICAgICAgICAgICAgICkgOiAoCiAgICAgICAgICAgICAgICAgIDxMaW5rIGhyZWY9Ii9wdWJsaWNhdGlvbnMvY3JlYXRlIiBvbkNsaWNrPXt0b2dnbGVNZW51fT4KICAgICAgICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9ImJ0biBidG4tcHJpbWFyeSB3LWZ1bGwgcHgtNCBweS0zIj5TdWJtaXQgQXJ0aWNsZTwvc3Bhbj4KICAgICAgICAgICAgICAgICAgPC9MaW5rPgogICAgICAgICAgICAgICAgKX0KICAgICAgICAgICAgICA8L2xpPgogICAgICAgICAgICAgIDxsaSBjbGFzc05hbWU9InB0LTIiPgogICAgICAgICAgICAgICAge2lzTG9nZ2luID8gKAogICAgICAgICAgICAgICAgICA8YnV0dG9uIGNsYXNzTmFtZT0iYnRuIGJ0bi1vdXRsaW5lIHctZnVsbCBweC00IHB5LTMiIG9uQ2xpY2s9eygpID0+IHsgdG9nZ2xlTWVudSgpOyBoYW5kbGVMb2dvdXQoKTsgfX0+TG9nb3V0PC9idXR0b24+CiAgICAgICAgICAgICAgICApIDogKAogICAgICAgICAgICAgICAgICA8TGluayBocmVmPSIvbG9naW4iIG9uQ2xpY2s9e3RvZ2dsZU1lbnV9PgogICAgICAgICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT0iYnRuIGJ0bi1vdXRsaW5lIHctZnVsbCBweC00IHB5LTMiPkxvZ2luPC9zcGFuPgogICAgICAgICAgICAgICAgICA8L0xpbms+CiAgICAgICAgICAgICAgICApfQogICAgICAgICAgICAgIDwvbGk+CiAgICAgICAgICAgIDwvdWw+CiAgICAgICAgICA8L21vdGlvbi5uYXY+CiAgICAgICAgKX0KICAgICAgPC9BbmltYXRlUHJlc2VuY2U+CiAgICA8L2hlYWRlcj4KICApOwp9Owo=
+"use client";
+
+import Image from "next/image";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { NotificationAPI } from "../services/api";
+import { ProfileAPI } from "../services/api";
+import { AuthAPI } from "../services/api";
+
+/*
+  Header — Journivo "Paper & Ink" restyle (2026-12-01)
+  One clean white sticky bar (logo, nav, actions) on warm paper.
+  Ink text, rust hover underlines. Mobile menu is a full-width panel
+  under the bar (never a floating w-fit box), so it fits every phone.
+  Auth, notifications and profile logic are unchanged from before.
+*/
+
+export const Header = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isLoggin, setIsLoggin] = useState(false);
+  const [role, setRole] = useState("");
+  const [notifications, setNotifications] = useState([]);
+  const [unreadCount, setUnreadCount] = useState(0);
+  const [isNotificationOpen, setIsNotificationOpen] = useState(false);
+  const [isPublicationsOpen, setIsPublicationsOpen] = useState(false);
+  const [isConferencesOpen, setIsConferencesOpen] = useState(false);
+  const [isGuidelinesOpen, setIsGuidelinesOpen] = useState(false);
+  const [isMarkingRead, setIsMarkingRead] = useState(false);
+  const [profileImage, setProfileImage] = useState(null);
+  const [hydrated, setHydrated] = useState(false);
+
+  const router = useRouter();
+
+  // ✅ Check user authentication and role
+  useEffect(() => {
+    const updateAuthState = () => {
+      const storedRole = localStorage.getItem("role");
+      setIsLoggin(!!storedRole);
+      setRole(storedRole?.trim().toLowerCase() || "");
+    };
+
+    updateAuthState();
+    window.addEventListener("authChange", updateAuthState);
+
+    return () => {
+      window.removeEventListener("authChange", updateAuthState);
+    };
+  }, []);
+
+  useEffect(() => {
+    setHydrated(true);
+  }, []);
+
+  // ✅ Fetch notifications without flicker
+  useEffect(() => {
+    if (!isLoggin || isMarkingRead) return;
+
+    const fetchNotifications = async () => {
+      try {
+        const res = await NotificationAPI.listUnread();
+        const unread = (res.data.results || res.data || []).filter(
+          (n) => !n.is_read
+        );
+
+        const isTaskNotification = (n) => {
+          return (
+            n.type === "task" ||
+            n.related_task ||
+            n.message.toLowerCase().includes("task")
+          );
+        };
+
+        let filtered = unread;
+
+        if (role !== "editor") {
+          filtered = unread.filter((n) => !isTaskNotification(n));
+        }
+
+        setNotifications(filtered);
+        setUnreadCount(filtered.length);
+      } catch (error) {
+        if (error.response?.status === 401 || error.response?.status === 403) {
+          localStorage.removeItem("role");
+          window.dispatchEvent(new Event("authChange"));
+          setIsLoggin(false);
+          setRole("");
+          router.push("/login");
+        }
+      }
+    };
+
+    fetchNotifications();
+    const interval = setInterval(fetchNotifications, 10000);
+    return () => clearInterval(interval);
+  }, [isLoggin, isMarkingRead, role, router]);
+
+  useEffect(() => {
+    const loadProfile = async () => {
+      if (!isLoggin) return;
+      const res = await ProfileAPI.list();
+      const profiles = res.data.results;
+      setProfileImage(profiles?.[0]?.profile_image || null);
+    };
+
+    loadProfile();
+
+    window.addEventListener("profileUpdated", loadProfile);
+    return () => window.removeEventListener("profileUpdated", loadProfile);
+  }, [isLoggin]);
+
+  // ✅ Handle click on notification item
+  const handleNotificationClick = async (notification) => {
+    try {
+      setIsMarkingRead(true);
+      await NotificationAPI.markRead(notification.id);
+
+      // Remove from current list immediately
+      setNotifications((prev) => prev.filter((n) => n.id !== notification.id));
+      setUnreadCount((prev) => Math.max(prev - 1, 0));
+
+      router.push(
+        notification.related_publication
+          ? `/publications/${notification.related_publication}`
+          : notification.related_task
+          ? `/tasks/${notification.related_task}`
+          : "/tasks" // Default fallback for task notifications without ID
+      );
+    } catch (error) {
+      console.error("Failed to mark notification as read:", error);
+      setIsMarkingRead(false);
+    }
+  };
+
+  // ✅ Logout
+  const handleLogout = async () => {
+    await AuthAPI.logout();
+
+    localStorage.removeItem("role");
+    window.dispatchEvent(new Event("authChange"));
+
+    router.push("/login");
+  };
+
+  // ✅ Menu toggles
+  const toggleMenu = () => {
+    setIsMenuOpen(!isMenuOpen);
+    setIsPublicationsOpen(false);
+    setIsConferencesOpen(false);
+    setIsGuidelinesOpen(false);
+  };
+
+  const toggleNotifications = () => setIsNotificationOpen(!isNotificationOpen);
+  const togglePublications = () => {
+    setIsPublicationsOpen(!isPublicationsOpen);
+    setIsConferencesOpen(false);
+    setIsGuidelinesOpen(false);
+  };
+  const toggleConferences = () => {
+    setIsConferencesOpen(!isConferencesOpen);
+    setIsPublicationsOpen(false);
+    setIsGuidelinesOpen(false);
+  };
+  const toggleGuidelines = () => {
+    setIsGuidelinesOpen(!isGuidelinesOpen);
+    setIsPublicationsOpen(false);
+    setIsConferencesOpen(false);
+  };
+
+  if (!hydrated) return null;
+
+  const dropdownClass =
+    "absolute top-full left-0 mt-2 w-56 max-w-[calc(100vw-2rem)] rounded-2xl border border-[#E3DACB] bg-white shadow-xl shadow-[#1C1A16]/10 z-10";
+  const dropdownItem =
+    "block px-4 py-2.5 text-sm text-[#1C1A16] hover:bg-[#FAF8F3] hover:text-[#9C3B22] cursor-pointer";
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-[#E3DACB] bg-white/95 backdrop-blur">
+      <div className="wrap flex items-center justify-between gap-3 py-3">
+        <Link href="/" className="shrink-0" aria-label="Journivo home">
+          <Image
+            src="/logo/logo.png"
+            alt="Journivo logo"
+            width={150}
+            height={100}
+            priority
+            className="h-10 w-auto object-contain"
+          />
+        </Link>
+
+        {/* Desktop Nav */}
+        <nav className="hidden min-w-0 flex-1 items-center justify-center xl:flex" aria-label="Main navigation">
+          <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[15px] font-medium text-[#1C1A16]">
+            <Link href="/"><li className="li-hover">Home</li></Link>
+            <Link href="/about"><li className="li-hover">About</li></Link>
+            <Link href="/publications/list"><li className="li-hover">Publications</li></Link>
+
+            {/* Conferences Dropdown */}
+            <li className="relative">
+              <button className="li-hover flex items-center" onClick={toggleConferences} aria-expanded={isConferencesOpen}>
+                Conferences{" "}
+                <i className={`bi bi-chevron-${isConferencesOpen ? "up" : "down"} ml-1 text-sm`}></i>
+              </button>
+              <AnimatePresence>
+                {isConferencesOpen && (
+                  <motion.div
+                    className={dropdownClass}
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.25 }}
+                  >
+                    <ul className="py-2">
+                      <Link href="/conference/upcoming"><li className={dropdownItem}>Upcoming Conferences</li></Link>
+                      <Link href="/conference/past"><li className={dropdownItem}>Past Conferences</li></Link>
+                    </ul>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </li>
+
+            <Link href="/contact"><li className="li-hover">Contact</li></Link>
+
+            {/* Guidelines Dropdown */}
+            <li className="relative">
+              <button className="li-hover flex items-center" onClick={toggleGuidelines} aria-expanded={isGuidelinesOpen}>
+                Guidelines{" "}
+                <i className={`bi bi-chevron-${isGuidelinesOpen ? "up" : "down"} ml-1 text-sm`}></i>
+              </button>
+              <AnimatePresence>
+                {isGuidelinesOpen && (
+                  <motion.div
+                    className={dropdownClass}
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.25 }}
+                  >
+                    <ul className="py-2">
+                      <Link href="/guidelines/author"><li className={dropdownItem}>For Authors</li></Link>
+                      <Link href="/guidelines/reviewers"><li className={dropdownItem}>For Reviewers</li></Link>
+                      <Link href="/guidelines/editors"><li className={dropdownItem}>For Editors</li></Link>
+                    </ul>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </li>
+
+            <Link href="/our-services"><li className="li-hover">Services</li></Link>
+            <Link href="/resources"><li className="li-hover">Resources</li></Link>
+          </ul>
+        </nav>
+
+        {/* Right Section */}
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <div className="hidden text-right text-xs leading-tight text-[#5B5344] 2xl:block">
+            <a href="mailto:wisdomchukwuemeka97@gmail.com" className="block font-semibold text-[#1C1A16] hover:text-[#9C3B22]">wisdomchukwuemeka97@gmail.com</a>
+            <a href="tel:+2349059987650" className="block hover:text-[#9C3B22]">+234 905 998 7650</a>
+          </div>
+
+          {isLoggin && (
+            <div className="hidden md:flex">
+              <Link href="/profile">
+                <div className="relative inline-block">
+                  {profileImage ? (
+                    <img src={profileImage} alt="Profile" className="h-9 w-9 rounded-full object-cover ring-2 ring-[#E3DACB]" />
+                  ) : (
+                    <i className="bi bi-person-circle text-2xl text-[#1C1A16]"></i>
+                  )}
+                  <div className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-white bg-green-500"></div>
+                </div>
+              </Link>
+            </div>
+          )}
+
+          {/* 🔔 Notifications */}
+          <div className="relative flex cursor-pointer items-center" onClick={toggleNotifications} role="button" aria-label="Notifications">
+            <i className="bi bi-bell text-2xl text-[#1C1A16]"></i>
+            <AnimatePresence>
+              {unreadCount > 0 && (
+                <motion.span
+                  key={unreadCount}
+                  initial={{ scale: 0, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={{ scale: 0, opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="absolute -top-1 -right-1 rounded-full bg-[#9C3B22] px-1.5 text-xs font-bold text-white"
+                >
+                  {unreadCount}
+                </motion.span>
+              )}
+            </AnimatePresence>
+          </div>
+
+          {/* Role-specific Buttons */}
+          {role === "editor" ? (
+            <Link href="/dashboard">
+              <button className="btn btn-pine hidden px-4 py-2 text-sm xl:inline-flex">Dashboard</button>
+            </Link>
+          ) : (
+            <Link href="/publications/create">
+              <button className="btn btn-primary hidden px-4 py-2 text-sm xl:inline-flex">Submit Article</button>
+            </Link>
+          )}
+
+          {isLoggin ? (
+            <button className="btn btn-outline hidden px-4 py-2 text-sm xl:inline-flex" onClick={handleLogout}>Logout</button>
+          ) : (
+            <Link href="/login"><button className="btn btn-outline hidden px-4 py-2 text-sm xl:inline-flex">Login</button></Link>
+          )}
+
+          {/* Mobile Menu Toggle */}
+          <button className="cursor-pointer text-[#1C1A16] xl:hidden" onClick={toggleMenu} aria-label={isMenuOpen ? "Close menu" : "Open menu"} aria-expanded={isMenuOpen}>
+            {isMenuOpen ? (
+              <i className="bi bi-x-lg text-2xl"></i>
+            ) : (
+              <i className="bi bi-list text-2xl"></i>
+            )}
+          </button>
+        </div>
+      </div>
+
+      {/* 🔔 Notification Dropdown — fits the screen, never overflows */}
+      <AnimatePresence>
+        {isNotificationOpen && (
+          <motion.div
+            className="absolute right-3 left-3 z-50 mt-1 rounded-2xl border border-[#E3DACB] bg-white shadow-xl shadow-[#1C1A16]/10 sm:left-auto sm:w-96"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.25 }}
+          >
+            <div className="p-4">
+              <h3 className="text-lg font-semibold text-[#1C1A16]">Notifications</h3>
+              {notifications.length > 0 ? (
+                <ul className="mt-2 max-h-80 space-y-2 overflow-y-auto">
+                  {notifications.map((notification) => (
+                    <li
+                      key={notification.id}
+                      className="cursor-pointer rounded-xl bg-[#FAF8F3] p-3 hover:bg-[#F0EAE0]"
+                      onClick={() => handleNotificationClick(notification)}
+                    >
+                      <p className="text-sm text-[#1C1A16]">{notification.message}</p>
+                      <p className="text-xs text-[#5B5344]">
+                        {new Date(notification.created_at).toLocaleString("en-US", {
+                          timeZone: "Africa/Lagos",
+                          hour12: true,
+                          hour: "numeric",
+                          minute: "numeric",
+                          day: "numeric",
+                          month: "long",
+                          year: "numeric",
+                        })}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-2 text-sm text-[#5B5344]">No new notifications</p>
+              )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* 📱 Mobile Menu — full-width panel under the header */}
+      <AnimatePresence>
+        {isMenuOpen && (
+          <motion.nav
+            className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-[#E3DACB] bg-white xl:hidden"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+            aria-label="Mobile navigation"
+          >
+            <ul className="wrap flex flex-col gap-1 py-4 text-base font-medium text-[#1C1A16]">
+              <Link href="/" onClick={toggleMenu}><li className="rounded-xl px-4 py-3 hover:bg-[#FAF8F3]">Home</li></Link>
+              <Link href="/about" onClick={toggleMenu}><li className="rounded-xl px-4 py-3 hover:bg-[#FAF8F3]">About</li></Link>
+              <Link href="/publications/list" onClick={toggleMenu}><li className="rounded-xl px-4 py-3 hover:bg-[#FAF8F3]">Publications</li></Link>
+
+              <li>
+                <button
+                  className="flex w-full items-center justify-between rounded-xl px-4 py-3 hover:bg-[#FAF8F3]"
+                  onClick={toggleConferences}
+                  aria-expanded={isConferencesOpen}
+                >
+                  Conferences
+                  <i className={`bi bi-chevron-${isConferencesOpen ? "up" : "down"} text-sm`}></i>
+                </button>
+                {isConferencesOpen && (
+                  <ul className="ml-4 border-l-2 border-[#E3DACB] pl-4">
+                    <Link href="/conference/upcoming" onClick={toggleMenu}><li className="rounded-xl px-4 py-2.5 hover:bg-[#FAF8F3]">Upcoming Conferences</li></Link>
+                    <Link href="/conference/past" onClick={toggleMenu}><li className="rounded-xl px-4 py-2.5 hover:bg-[#FAF8F3]">Past Conferences</li></Link>
+                  </ul>
+                )}
+              </li>
+
+              <Link href="/contact" onClick={toggleMenu}><li className="rounded-xl px-4 py-3 hover:bg-[#FAF8F3]">Contact</li></Link>
+
+              <li>
+                <button
+                  className="flex w-full items-center justify-between rounded-xl px-4 py-3 hover:bg-[#FAF8F3]"
+                  onClick={toggleGuidelines}
+                  aria-expanded={isGuidelinesOpen}
+                >
+                  Guidelines
+                  <i className={`bi bi-chevron-${isGuidelinesOpen ? "up" : "down"} text-sm`}></i>
+                </button>
+                {isGuidelinesOpen && (
+                  <ul className="ml-4 border-l-2 border-[#E3DACB] pl-4">
+                    <Link href="/guidelines/author" onClick={toggleMenu}><li className="rounded-xl px-4 py-2.5 hover:bg-[#FAF8F3]">For Authors</li></Link>
+                    <Link href="/guidelines/reviewers" onClick={toggleMenu}><li className="rounded-xl px-4 py-2.5 hover:bg-[#FAF8F3]">For Reviewers</li></Link>
+                    <Link href="/guidelines/editors" onClick={toggleMenu}><li className="rounded-xl px-4 py-2.5 hover:bg-[#FAF8F3]">For Editors</li></Link>
+                  </ul>
+                )}
+              </li>
+
+              <Link href="/our-services" onClick={toggleMenu}><li className="rounded-xl px-4 py-3 hover:bg-[#FAF8F3]">Services</li></Link>
+              <Link href="/resources" onClick={toggleMenu}><li className="rounded-xl px-4 py-3 hover:bg-[#FAF8F3]">Resources</li></Link>
+              {isLoggin && (
+                <Link href="/payment/history" onClick={toggleMenu}><li className="rounded-xl px-4 py-3 hover:bg-[#FAF8F3]">Payment History</li></Link>
+              )}
+              {isLoggin && role === "editor" && (
+                <Link href="/tasks" onClick={toggleMenu}><li className="rounded-xl px-4 py-3 hover:bg-[#FAF8F3]">Tasks</li></Link>
+              )}
+
+              <li className="pt-3">
+                {role === "editor" ? (
+                  <Link href="/dashboard" onClick={toggleMenu}>
+                    <span className="btn btn-pine w-full px-4 py-3">Dashboard</span>
+                  </Link>
+                ) : (
+                  <Link href="/publications/create" onClick={toggleMenu}>
+                    <span className="btn btn-primary w-full px-4 py-3">Submit Article</span>
+                  </Link>
+                )}
+              </li>
+              <li className="pt-2">
+                {isLoggin ? (
+                  <button className="btn btn-outline w-full px-4 py-3" onClick={() => { toggleMenu(); handleLogout(); }}>Logout</button>
+                ) : (
+                  <Link href="/login" onClick={toggleMenu}>
+                    <span className="btn btn-outline w-full px-4 py-3">Login</span>
+                  </Link>
+                )}
+              </li>
+            </ul>
+          </motion.nav>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+};

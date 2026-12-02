@@ -156,6 +156,35 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* BookTalk app download */}
+      <section className="wrap py-12">
+        <div className="card flex flex-col items-start gap-6 px-6 py-8 md:flex-row md:items-center md:justify-between md:px-10">
+          <div className="max-w-2xl">
+            <span className="eyebrow">BookTalk</span>
+            <h2 className="h-section mt-3 text-[#1C1A16]">
+              Chat, read and grow together
+            </h2>
+            <p className="mt-3 leading-relaxed text-[#5B5344]">
+              BookTalk is a friendly place to chat with friends, join book
+              club rooms, share voice notes, and read together. It is a
+              separate app from Read, with its own download below.
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-[#5B5344]">
+              Free download for Android, about 0.2 MB. Your phone will ask
+              once to allow installs from your browser, then it opens like
+              any other app.
+            </p>
+          </div>
+          <a
+            href="/downloads/booktalk.apk"
+            download="BookTalk.apk"
+            className="btn btn-primary shrink-0 px-6 py-3 text-base"
+          >
+            Download BookTalk App
+          </a>
+        </div>
+      </section>
+
       {/* Why Journivo */}
       <section className="wrap grid grid-cols-1 items-center gap-10 py-12 lg:grid-cols-2 lg:py-16">
         {/* Left Images — smaller, fitted, with a short caption beside each one */}

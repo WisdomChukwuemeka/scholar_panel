@@ -183,10 +183,7 @@ export default function HomePage() {
             Download BookTalk App
           </a>
         </div>
-
-        
       </section>
-      {/* Vela app download */} <section className="wrap py-12"><div className="card flex flex-col items-start gap-6 px-6 py-8 md:flex-row md:items-center md:justify-between md:px-10"><div className="max-w-2xl"><span className="eyebrow">Vela</span><h2 className="h-section mt-3 text-[#1C1A16]">Find the scholarship that fits you</h2><p className="mt-3 leading-relaxed text-[#5B5344]">Vela is a scholarship tracker for students. It lists open and upcoming scholarships, the documents you need, and the deadlines to watch. It is a separate app from Read and BookTalk, with its own download below.</p><p className="mt-2 text-sm leading-relaxed text-[#5B5344]">Free download for Android, about 0.4 MB. Your phone will ask once to allow installs from your browser, then it opens like any other app.</p></div><a href="/downloads/scholarship-tracker.apk" download="Vela.apk" className="btn btn-primary shrink-0 px-6 py-3 text-base">Download Vela App</a></div></section>
 
       {/* Why Journivo */}
       <section className="wrap grid grid-cols-1 items-center gap-10 py-12 lg:grid-cols-2 lg:py-16">

@@ -26,3 +26,4 @@ jobs:
           git add public/downloads/vela.apk .github/workflows/vela-download-restore.yml
           git commit -m "Restore Vela app download on Journivo"
           git push
+          # re-run

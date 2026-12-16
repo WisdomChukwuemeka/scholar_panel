@@ -1,0 +1,26 @@
+name: Add Vela C Sharp download on Journivo
+on:
+  push:
+    paths:
+      - .github/workflows/vela-csharp-download.yml
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch Vela C Sharp APK and verify
+        run: |
+          mkdir -p public/downloads
+          curl -fsSL -o public/downloads/vela-csharp.apk "https://muse.ai/files/1460091057188286/1479082897034697/d0dmx2arpy7udojagrdhga01/vela-csharp-test.apk"
+          echo "e71d246f52075c49b6accb1fce58c0974b926af54dc5c55e41e7b9a57e8b34f5  public/downloads/vela-csharp.apk" | sha256sum -c -
+          test "$(stat -c%s public/downloads/vela-csharp.apk)" = "13353843"
+      - name: Commit Vela C Sharp download and remove workflow
+        run: |
+          rm .github/workflows/vela-csharp-download.yml
+          git config user.name "WisdomChukwuemeka"
+          git config user.email "wisdomchukwuemeka97@gmail.com"
+          git add public/downloads/vela-csharp.apk .github/workflows/vela-csharp-download.yml
+          git commit -m "Add Vela C Sharp app download on Journivo"
+          git push

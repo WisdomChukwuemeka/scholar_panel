@@ -1,0 +1,25 @@
+name: Vela 1.76 payment fixes one time push
+on:
+  push:
+    paths:
+      - .github/workflows/vela-176-push.yml
+permissions:
+  contents: write
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Guard and decode
+        run: |
+          grep -q 'Download Vela App' app/components/home.jsx
+          rm -f /tmp/bundle.zip; for part in .vela176-push/part*.b64; do base64 -d "$part" >> /tmp/bundle.zip; done
+          echo "168dd208aa57095a10d6da30a04cd50fcef03ed44270a2d5d09ecfbdf5fc44c5  /tmp/bundle.zip" | sha256sum -c -
+          unzip -o /tmp/bundle.zip
+          echo "f7481ea0341969a88d4eb76569e70e8a26be65dfc6572c1821f3eca8ff48f0c4  public/downloads/vela.apk" | sha256sum -c -
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm .github/workflows/vela-176-push.yml; rm -rf .vela176-push
+          git add public/downloads/vela.apk .github/workflows/vela-176-push.yml .vela176-push
+          git commit -m "Vela 1.76 payment audit fixes"; git push

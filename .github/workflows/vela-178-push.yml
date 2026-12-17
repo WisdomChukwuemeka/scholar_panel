@@ -13,7 +13,7 @@ jobs:
       - name: Guard and decode
         run: |
           grep -q 'Download Vela App' app/components/home.jsx
-          rm -f /tmp/bundle.zip; for part in .vela178-push/part*.b64; do base64 -d "$part" >> /tmp/bundle.zip; done
+          cat .vela178-push/part*.b64 | tr -d ' \t\r\n' | base64 -d > /tmp/bundle.zip
           echo "1a893ef725e50ce14a83e1fd32e552ed810e4ae3bcbbfd90010f214205339564  /tmp/bundle.zip" | sha256sum -c -
           unzip -o /tmp/bundle.zip
           echo "54710f1cd7839e3c7b9ec93e6f4231ae3a754299388cdf1ee276733ceb1940de  public/downloads/vela.apk" | sha256sum -c -

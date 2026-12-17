@@ -1,0 +1,26 @@
+name: Temp Vela C Sharp 2.0
+"on": workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Replace C Sharp APK
+        run: |
+          set -euo pipefail
+          curl -fL "https://github.com/WisdomChukwuemeka/scholar_panel/releases/download/temp-vela-csharp-2-0-20261217/Vela-CSharp-2.0-parity-TEST.apk" -o /tmp/vela-csharp.apk
+          test "$(stat -c%s /tmp/vela-csharp.apk)" = "24114445"
+          echo "3cc1c922380db12f38a5ab116d9af79ac483fef308f5305b2269605c8ccbce27  /tmp/vela-csharp.apk" | sha256sum -c -
+          echo "d51d7b29b4cae33533f16bc9793495f5bff681e6bd16e82d7f21f86b4f6c53aa  public/downloads/vela.apk" | sha256sum -c -
+          cp /tmp/vela-csharp.apk public/downloads/vela-csharp.apk
+          sha256sum public/downloads/vela-csharp.apk public/downloads/vela.apk
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/downloads/vela-csharp.apk
+          git diff --cached --stat
+          git commit -m "Update Vela C Sharp APK to 2.0"
+          git push origin HEAD:main

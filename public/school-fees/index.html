@@ -1,111 +1,290 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>School Fees Platform</title>
+<title>Fevia for Nigerian Schools</title>
+<meta name="description" content="Fevia. School fees, beautifully organised. Complete school fees records for Nigerian schools. Desktop and mobile, offline and online, parent payment straight into your school account.">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;background:#fdfcfa;color:#2b1635}
-header{background:#43103d;color:#fff;padding:44px 18px 36px}
-.wrap{max-width:1080px;margin:auto;padding:0 16px}
-h1{margin:0 0 8px;font-size:30px}h2{font-size:20px;margin:0 0 10px;color:#4a1042}h3{font-size:16px;margin:14px 0 8px;color:#3730a3}
-p{line-height:1.55;margin:6px 0}.small{font-size:13px;color:#5b4a66}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0}
-.card{background:#fff;border:1px solid #e7dcf0;border-radius:10px;padding:16px;box-shadow:none}
-.price{font-size:26px;font-weight:800;color:#4a1042}
-button,.btn{display:inline-block;background:#6d28a8;color:#fff;border:0;border-radius:9px;padding:9px 14px;font-size:14px;cursor:pointer;text-decoration:none;margin:4px 4px 4px 0}
-button.alt,.btn.alt{background:#3730a3}button.ghost{background:#fff;color:#4a1042;border:1px solid #c9b3dd}
-button:disabled{opacity:.55}input,select,textarea{width:100%;padding:9px 10px;border:1px solid #cdbfdd;border-radius:9px;margin:4px 0 10px;font-size:14px;background:#fff}
-label{font-size:13px;font-weight:600;color:#4a1042}
-.msg{padding:10px 12px;border-radius:9px;margin:10px 0;display:none;font-size:14px;word-break:break-word}
-.ok{background:#e7f7ec;color:#14532d;display:block}.err{background:#fdecec;color:#7f1d1d;display:block}.info{background:#eef2ff;color:#312e81;display:block}
-.keybox{font-size:18px;font-weight:800;letter-spacing:1px;background:#f5efff;border:1px dashed #6d28a8;padding:12px;border-radius:10px;text-align:center;word-break:break-all}
-table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:7px 8px;border-bottom:1px solid #eee3f5;text-align:left;vertical-align:top}
-.stat{font-size:24px;font-weight:800;color:#3730a3}.tag{display:inline-block;background:#f5efff;color:#4a1042;border-radius:20px;padding:2px 9px;font-size:12px;margin:2px}
-footer{padding:24px 16px;color:#5b4a66;font-size:13px;text-align:center}
+:root{--plum:#5b1746;--plum2:#43103d;--indigo:#3730a3;--ink:#2a1630;--muted:#6f5d72;--cream:#fdf8f3;--line:#ead9e4;--rose:#f9edf3;--soft:#eef0fa;--good:#177245}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--cream);color:var(--ink);-webkit-overflow-scrolling:touch}
+h1,h2,h3,.serif{font-family:Georgia,'Times New Roman',serif}
+a{color:var(--indigo)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:26px;padding:14px 24px;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:11px;font-weight:850;font-size:19px;color:var(--plum);text-decoration:none}
+.mark{width:42px;height:42px;border-radius:12px;background:var(--plum);color:#fff;display:grid;place-items:center;font-size:22px;flex:none}
+.topnav nav{display:flex;gap:24px;margin-left:auto;font-size:14px;font-weight:650}
+.topnav nav a{color:#4a3550;text-decoration:none}
+.btn,button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;background:var(--plum);color:#fff;font-weight:750;font-size:15px;text-decoration:none;border:2px solid var(--plum);cursor:pointer;font-family:inherit;max-width:100%}
+.btn:hover,button:hover{background:var(--plum2)}
+.btn.indigo,button.alt{background:var(--indigo);border-color:var(--indigo)}
+.btn.white{background:#fff;color:var(--plum);border-color:#fff}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.9)}
+.btn.outline,button.ghost{background:#fff;color:var(--plum)}
+button:disabled{opacity:.55}
+.hero{position:relative;background:url('assets/hero-school.jpg') center/cover;display:flex;align-items:center;min-height:620px}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(43,8,36,.9) 0%,rgba(67,16,61,.74) 44%,rgba(67,16,61,.1) 74%)}
+.heroIn{position:relative;width:100%;padding:76px 24px}
+.eyebrow{font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:12px;color:#f3c6dd}
+.hero h1{color:#fff;font-size:62px;line-height:1.05;margin:16px 0 18px;max-width:650px;font-weight:600}
+.hero p{color:#f7e8f1;font-size:19px;line-height:1.6;max-width:570px;margin:0 0 30px}
+.ctas{display:flex;gap:13px;flex-wrap:wrap}
+.trust{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px}
+.trust span{font-size:13px;font-weight:700;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:8px 14px;border-radius:999px}
+.modeBar{background:var(--plum2);color:#fff;text-align:center;padding:11px 16px;font-weight:700;font-size:14px}
+.statbar{background:#fff;border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);text-align:center;padding:28px 16px}
+.statbar b{display:block;font-size:29px;color:var(--plum)}
+.statbar span{font-size:13px;color:var(--muted)}
+.section{padding:76px 0}
+.kicker{font-weight:800;letter-spacing:.15em;text-transform:uppercase;font-size:12px;color:var(--indigo)}
+.section h2{font-size:43px;line-height:1.13;margin:12px 0 14px;font-weight:600;color:var(--plum2)}
+.lead{font-size:17px;line-height:1.65;color:var(--muted);max-width:730px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:0 14px 36px rgba(67,16,61,.08);min-width:0}
+.card h3{font-size:22px;margin:14px 0 8px;color:var(--plum2)}
+.card p{color:var(--muted);line-height:1.62;margin:6px 0}
+.ic{width:52px;height:52px;border-radius:16px;background:var(--rose);color:var(--plum);display:grid;place-items:center}
+.ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ic.blue{background:var(--soft);color:var(--indigo)}
+.photo{width:100%;height:100%;min-height:420px;object-fit:cover;border-radius:26px;box-shadow:0 22px 50px rgba(67,16,61,.18)}
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:38px}
+.feat .card{padding:24px;border-radius:18px}.feat h3{font-size:18px}.feat p{font-size:14px}
+.stepNum{width:46px;height:46px;border-radius:50%;background:var(--indigo);color:#fff;display:grid;place-items:center;font-weight:850;font-size:19px}
+.price{font-size:44px;font-weight:850;color:var(--plum);margin:8px 0 2px}
+.price small{font-size:15px;color:var(--muted);font-weight:650}
+.hot{background:var(--plum);color:#fff;border-color:var(--plum);position:relative}
+.hot h3,.hot p,.hot .price{color:#fff}.hot .price small{color:#e9c9dc}
+.badge{position:absolute;top:-14px;right:24px;background:var(--indigo);color:#fff;font-size:12px;font-weight:800;padding:7px 14px;border-radius:999px}
+.tick{list-style:none;padding:0;margin:18px 0 24px;line-height:2.05}
+.tick li:before{content:"✓";font-weight:900;color:var(--good);margin-right:10px}
+.hot .tick li:before{color:#9fe8bd}
+label{display:block;font-size:13px;font-weight:700;color:var(--plum2);margin:12px 0 5px}
+input,select,textarea{width:100%;padding:11px 13px;border:1px solid #d9c2d4;border-radius:11px;font:inherit;background:#fff;min-width:0}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(55,48,163,.3);border-color:var(--indigo)}
+.msg{padding:11px 13px;border-radius:11px;margin:12px 0;display:none;font-size:14px;word-break:break-word}
+.ok{background:#e5f4ec;color:#14532d;display:block}.err{background:#fdecea;color:#7f1d1d;display:block}.info{background:var(--soft);color:#312e81;display:block}
+.keybox{font-size:18px;font-weight:850;letter-spacing:1px;background:var(--soft);border:1px dashed var(--indigo);padding:13px;border-radius:12px;text-align:center;word-break:break-all}
+.small{font-size:13px;color:var(--muted)}
+.startGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:38px}
+.stepTag{display:inline-block;background:var(--rose);color:var(--plum);font-weight:850;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.invoice{background:#fff;border-radius:22px;box-shadow:0 22px 50px rgba(67,16,61,.16);padding:30px;border:1px solid var(--line)}
+.invoice .row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid #f0e2ea}
+.paidChip{background:#e5f4ec;color:var(--good);font-weight:800;font-size:12px;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-bottom:14px}
+.faq summary{font-family:Georgia,serif;font-size:19px;font-weight:700;color:var(--plum2);cursor:pointer}
+.faq p{color:var(--muted);line-height:1.65}
+.finalCta{background:url('assets/hero-school.jpg') center 35%/cover;position:relative;padding:88px 24px;text-align:center}
+.finalCta:before{content:"";position:absolute;inset:0;background:rgba(43,8,36,.84)}
+.finalCta>*{position:relative}
+.finalCta h2{color:#fff;font-size:45px;margin:0 0 15px}
+.finalCta p{color:#f7e8f1;font-size:18px;margin:0 0 30px}
+footer{background:var(--plum2);color:#e9c9dc;padding:54px 24px}
+footer a{color:#fff}
 .hidden{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:14px 0}
+.grid .card{padding:18px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;border-bottom:1px solid #f0e2ea;text-align:left;vertical-align:top}
+.stat{font-size:26px;font-weight:850;color:var(--indigo)}
+@media(max-width:920px){.grid3,.feat{grid-template-columns:1fr 1fr}.grid2,.startGrid{grid-template-columns:1fr}.hero h1{font-size:41px}.section{padding:52px 0}.section h2{font-size:33px}.topnav nav{display:none}.statbar{grid-template-columns:1fr 1fr;gap:20px}.hero{min-height:540px}}
+@media(max-width:560px){.grid3,.feat{grid-template-columns:1fr}.wrap{padding:0 16px}.card{padding:23px}}
 </style></head><body>
-<header><div class="wrap">
-<h1>School Fees Platform</h1>
-<p>Complete school fees records for small and big schools. Desktop works offline and online. Mobile app works on its own.</p>
-<p class="small" style="color:#e9ddff">Test site on Journivo. A full domain comes later if testing goes well.</p><p id="modeBanner" class="small" style="color:#fff;font-weight:700">Checking payment mode.</p>
-</div></header>
-<main class="wrap">
-<div class="grid">
-<div class="card"><h2>1. Download</h2><p>Download first. Your records stay separate for your school alone.</p>
+<header class="topnav"><a class="logo" href="#"><span class="mark">F</span>Fevia</a>
+<nav><a href="#features">Features</a><a href="#how">How it works</a><a href="#parents">Parents</a><a href="#pricing">Pricing</a><a href="#start">Start here</a><a href="#questions">Questions</a></nav>
+<a class="btn" style="padding:10px 19px" href="#start">Register your school</a></header>
+
+<section class="hero"><div class="wrap heroIn">
+<div class="eyebrow">For Nigerian schools, small and big</div>
+<div class="eyebrow" style="margin-top:8px">Fevia · School fees, beautifully organised</div>
+<h1>Know who has paid. Know who is owing. Sleep well.</h1>
+<p>Fevia keeps complete school fees records on desktop and mobile. Professional invoices, parent payment straight into your school account, receipts and reminders, all in one calm place.</p>
+<div class="ctas"><a class="btn white" href="/downloads/school-fees-setup.exe" download onclick="logDl('desktop')">Download for Windows</a>
+<a class="btn ghost" href="/downloads/school-fees-mobile.apk" download onclick="logDl('mobile')">Get the Android app</a>
+<a class="btn indigo" href="#start">Register your school</a></div>
+<div class="trust"><span>Works offline and online</span><span>Parent fees go to your school bank</span><span>No double deduction</span><span>Your records stay yours</span></div>
+</div></section>
+<div class="modeBar" id="modeBanner">Checking payment mode.</div>
+<div class="statbar"><div><b>₦5,000</b><span>Monthly plan, renewable</span></div>
+<div><b>₦50,000</b><span>Yearly plan, renewable</span></div>
+<div><b>2 apps</b><span>Desktop and mobile, full features</span></div>
+<div><b>1 place</b><span>Fees, invoices, receipts, reports</span></div></div>
+
+<section class="section" id="how"><div class="wrap"><div class="grid2">
+<div><div class="kicker">How it works</div><h2>From download to first receipt in one sitting</h2>
+<div class="grid3" style="grid-template-columns:1fr 1fr;margin-top:30px">
+<div><div class="stepNum">1</div><h3>Download</h3><p class="lead" style="font-size:15px">Install on the office computer and on your phone. Desktop is about 80 MB. Android app installs directly from here. iPhone uses the web version for now.</p></div>
+<div><div class="stepNum">2</div><h3>Register</h3><p class="lead" style="font-size:15px">Your school code arrives by email at once. Each school keeps separate records.</p></div>
+<div><div class="stepNum">3</div><h3>Activate</h3><p class="lead" style="font-size:15px">Pay monthly or yearly on Paystack. Your key shows on screen and arrives by email.</p></div>
+<div><div class="stepNum">4</div><h3>Collect fees</h3><p class="lead" style="font-size:15px">Add students, send invoices, watch payments land in your school account.</p></div>
+</div></div>
+<img class="photo" src="assets/bursar-office.jpg" alt="School bursar working calmly at her desk">
+</div></div></section>
+
+<section class="section" id="features" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+<div class="kicker">Features</div><h2>Everything your bursar does, made easy</h2>
+<p class="lead">Students, parents, siblings, classes, arms, sessions, terms and fee items by class, with instalments, arrears, discounts, scholarships and waivers handled cleanly.</p>
+<div class="feat" id="featGrid"></div>
+</div></section>
+
+<section class="section" id="parents"><div class="wrap"><div class="grid2">
+<img class="photo" src="assets/parent-pay.jpg" alt="Mother paying school fees on her phone with her daughter">
+<div><div class="kicker">For parents</div><h2>Pay from home. No queue. No screenshot.</h2>
+<p class="lead">Parent fees go directly to your school. Create your own Paystack account, complete business verification and add your school bank account. Inside the software open Settings, then Payments, and paste your Paystack Public Key only. Never paste your secret key. The Pay button on a parent invoice opens Paystack checkout, payment confirms itself, the balance reduces and a numbered receipt is issued. Cash, POS and bank transfer are recorded by your bursar. Parents track children, invoices and receipts in their own dashboard.</p>
+<div class="invoice" style="margin-top:26px">
+<div class="row"><b>Invoice INV 1042</b><span class="paidChip">Paid in full</span></div>
+<div class="row"><span>Adaeze Okafor · Primary 5</span><b>₦85,000</b></div>
+<div class="row"><span>Transport</span><span>₦20,000</span></div>
+<div class="row"><span>Balance remaining</span><b style="color:var(--good)">₦0</b></div>
+<div class="row" style="border:0"><span>Receipt sent to parent</span><b>Numbered and saved</b></div>
+</div></div></div></div></section>
+
+<section class="section" id="pricing" style="background:#fff;border-top:1px solid var(--line)"><div class="wrap">
+<div class="kicker">Pricing</div><h2>One fair price for your whole school</h2>
+<p class="lead">Both plans are renewable and open everything. Test site on Journivo for now. A full domain comes later if testing goes well.</p>
+<div class="grid3">
+<div class="card"><h3 style="margin-top:0">Monthly</h3><div class="price"><span id="dispMonthly">₦5,000</span> <small>per month</small></div>
+<p>Best for schools starting now.</p>
+<ul class="tick"><li>Desktop and mobile app</li><li>Unlimited students and parents</li><li>Invoices, receipts and reports</li><li>Parent payment to your bank</li></ul>
+<a class="btn outline" href="#start">Start monthly</a></div>
+<div class="card hot"><span class="badge">Best value</span><h3 style="margin-top:0">Yearly</h3><div class="price"><span id="dispYearly">₦50,000</span> <small>per year</small></div>
+<p>Save ₦10,000 against twelve monthly payments.</p>
+<ul class="tick"><li>Everything in Monthly</li><li>Full school year covered</li><li>Backup, sync and branches</li><li>Roles and audit trail</li></ul>
+<a class="btn white" href="#start">Start yearly</a></div>
+<div class="card"><h3 style="margin-top:0">Download first</h3>
+<p>Get the software, then register and activate below. It opens fully after activation and works offline until expiry.</p>
+<ul class="tick"><li>Windows desktop installer</li><li>Android mobile app</li><li>iPhone through web version</li></ul>
 <a class="btn" href="/downloads/school-fees-setup.exe" download onclick="logDl('desktop')">Desktop for Windows</a>
-<a class="btn alt" href="/downloads/school-fees-mobile.apk" download onclick="logDl('mobile')">Mobile app for Android</a>
-<a class="btn ghost" href="/school-fees/app.html">Open web version</a>
-<p class="small">Desktop: download the Windows installer, install it, then open School Fees from your desktop. Android: install the app file directly from here. iPhone: open the web version above, same screens, until the App Store version comes later. No Play Store or App Store download for now.</p></div>
-<div class="card"><h2>2. Register school</h2>
+<a class="btn indigo" href="/downloads/school-fees-mobile.apk" download onclick="logDl('mobile')" style="margin-top:10px">Mobile app for Android</a>
+<a class="btn outline" href="/school-fees/app.html" style="margin-top:10px">Open web version</a></div>
+</div></div></section>
+
+<section class="section" id="start"><div class="wrap">
+<div class="kicker">Start here</div><h2>Register, pay, claim your key</h2>
+<p class="lead">Four clear steps in order. Nothing is scattered and nothing is hidden.</p>
+<div class="startGrid">
+<div class="card"><span class="stepTag">Step 1 · Register school</span>
 <label>School name</label><input id="regName" autocomplete="organization">
 <label>Email</label><input id="regEmail" type="email" autocomplete="email">
 <label>Phone</label><input id="regPhone" autocomplete="tel">
+<p class="small">By registering you accept our <a href="legal.html">Terms of Use</a>, <a href="legal.html">Terms and Conditions</a>, <a href="legal.html">Privacy Policy</a> and <a href="legal.html">Cookie Policy</a>.</p>
 <button onclick="registerSchool()">Register school</button>
 <div id="regMsg" class="msg"></div></div>
-<div class="card"><h2>3. Pay for activation</h2>
-<p><span class="price" id="dispMonthly">₦5,000</span> monthly, renewable</p>
-<p><span class="price" id="dispYearly">₦50,000</span> yearly, renewable</p>
+
+<div class="card"><span class="stepTag">Step 2 · Pay for activation</span>
 <label>School code</label><input id="payCode" placeholder="SF code from registration">
 <label>Email</label><input id="payEmail" type="email">
-<button onclick="pay('monthly')">Pay monthly</button>
-<button class="alt" onclick="pay('yearly')">Pay yearly</button>
+<div class="ctas" style="margin-top:16px"><button onclick="pay('monthly')">Pay monthly</button>
+<button class="alt" onclick="pay('yearly')">Pay yearly</button></div>
 <div id="payMsg" class="msg"></div>
-<p class="small">Payment opens on Paystack. After payment, return here and claim your key below.</p>
-<p class="small" id="modeNote">In Test mode, use a Paystack test card. No real money will move.</p><p class="small">Direct Paystack pages (live pages, Creator review): <a href="https://paystack.com/pay/q4p0lin5ar">monthly page</a> and <a href="https://paystack.com/pay/jfyx9lkynp">yearly page</a>. Keys from direct page payments are confirmed by the Creator after review.</p></div>
-<div class="card"><h2>4. Claim your key</h2>
+<p class="small">Payment opens on Paystack. After payment, return here and claim your key.</p>
+<p class="small" id="modeNote">In Test mode, use a Paystack test card. No real money will move.</p></div>
+
+<div class="card"><span class="stepTag">Step 3 · Claim your key</span>
 <label>School code</label><input id="claimCode">
 <label>Email used for payment</label><input id="claimEmail" type="email">
 <label>Payment reference</label><input id="claimRef">
-<button onclick="claimKey()">Claim activation key</button>
-<button class="ghost" onclick="checkPayment()">Check payment status</button>
-<p class="small">Network cut off during payment? Do not pay again. Check payment status first. One payment gives one key.</p><p class="small"><strong>Lost your key after refreshing or leaving this page?</strong> Claim again above with your school code, the email you registered with and your payment reference. We will email a replacement key and the old unused key will stop working. Do not pay again. Your claimed key is also saved on this device below.</p>
-<div id="claimMsg" class="msg"></div>
-<div id="keyOut"></div>
+<div class="ctas" style="margin-top:16px"><button onclick="claimKey()">Claim activation key</button>
+<button class="ghost" onclick="checkPayment()">Check payment status</button></div>
+<p class="small">Network cut off during payment? Do not pay again. Check payment status first. One payment gives one key.</p>
+<p class="small"><strong>Lost your key after refreshing or leaving this page?</strong> Claim again with your school code, registered email and payment reference. A replacement key will be emailed and the old unused key will stop working. Your claimed key is also saved on this device.</p>
+<div id="claimMsg" class="msg"></div><div id="keyOut"></div>
 <p class="small">Only a key issued after verified payment can activate the software. A random key will not work. Each key belongs to one school, one plan and one expiry date.</p></div>
+
+<div class="card"><span class="stepTag">Step 4 · Activate and open</span>
+<h3>Enter your school code and key in the app</h3>
+<p>The app shows Activated, then your dashboard opens. Add classes and students, connect your school Paystack Public Key in Settings, then send your first invoice.</p>
+<ul class="tick"><li>Works offline after activation</li><li>Records stay separate for your school</li><li>Renew monthly or yearly, records remain</li></ul>
+<a class="btn outline" href="#questions">Read common questions</a></div>
 </div>
 
-<div class="card"><h2>What your school gets</h2>
-<p><span class="tag">Students and parents</span><span class="tag">Siblings and families</span><span class="tag">Classes and arms</span><span class="tag">Sessions and terms</span><span class="tag">Fee items by class</span><span class="tag">Professional invoices</span><span class="tag">Instalments and part payments</span><span class="tag">Arrears carried forward</span><span class="tag">Discounts and scholarships</span><span class="tag">Waivers</span><span class="tag">Numbered receipts</span><span class="tag">Statements</span><span class="tag">Paid search</span><span class="tag">Owing list</span><span class="tag">Reminders</span><span class="tag">Refunds and reversals</span><span class="tag">Reconciliation</span><span class="tag">Reports and exports</span><span class="tag">Roles and audit trail</span><span class="tag">Branches</span><span class="tag">Backup and restore</span><span class="tag">Offline use and sync</span></p>
-<h3>How parents pay your school</h3>
-<p>Parent fees go directly to your school. Create your own Paystack account, complete business verification, and add your school bank account for settlement. Inside the software, open Settings, then Payments. Paste your Paystack Public Key only, and your payment page link if you have one. Never paste your secret key in the desktop or mobile app. Tap Test connection, then save. The Pay button on a parent invoice opens Paystack checkout with your public key, the amount and the student reference. Money settles into your school bank account. The platform records the reference as pending until your bursar verifies it. Cash, POS and bank transfer payments are also recorded by your bursar. Your school fees never pass through the Creator account.</p>
-</div>
-
-<div class="grid">
-<div class="card"><h2>Ask a question</h2>
+<div class="grid3" style="grid-template-columns:1fr 1fr">
+<div class="card"><h3 style="margin-top:0">Ask a question</h3>
 <label>School name</label><input id="inqName">
 <label>Email</label><input id="inqEmail" type="email">
 <label>Phone</label><input id="inqPhone">
 <label>Message</label><textarea id="inqMsg" rows="4"></textarea>
-<button onclick="sendInquiry()">Send inquiry</button>
+<button onclick="sendInquiry()" style="margin-top:14px">Send inquiry</button>
 <div id="inqMsgOut" class="msg"></div></div>
-<div class="card"><h2>Creator</h2><p>Private dashboard for the Creator only.</p>
+<div class="card"><h3 style="margin-top:0">Creator</h3><p>Private dashboard for the Creator only.</p>
 <label>Creator key</label><input id="creatorKey" type="password">
-<button class="alt" onclick="loadCreator()">Open Creator dashboard</button>
+<button class="alt" onclick="loadCreator()" style="margin-top:14px">Open Creator dashboard</button>
 <div id="creatorMsg" class="msg"></div></div>
 </div>
 
-<section id="creatorPanel" class="hidden">
-<div class="card"><h2>Creator dashboard</h2><div id="creatorStats"></div></div>
-<div class="grid">
-<div class="card"><h3>Payment mode</h3><p class="small" id="creatorMode">Checking mode.</p><button onclick="setMode('test')">Use Test mode</button><button class="alt" onclick="setMode('live')">Switch to Live mode</button><div id="modeMsg" class="msg"></div><p class="small">Test payments are labelled test. They never count as real revenue or real paid schools.</p></div>
-<div class="card"><h3>Issue test key</h3>
+<section id="creatorPanel" class="hidden" style="margin-top:26px">
+<div class="card"><h3 style="margin-top:0">Creator dashboard</h3><div id="creatorStats"></div></div>
+<div class="grid3" style="grid-template-columns:1fr 1fr">
+<div class="card"><h3 style="margin-top:0">Payment mode</h3><p class="small" id="creatorMode">Checking mode.</p>
+<button onclick="setMode('test')">Use Test mode</button> <button class="alt" onclick="setMode('live')">Switch to Live mode</button>
+<div id="modeMsg" class="msg"></div><p class="small">Test payments are labelled test. They never count as real revenue or real paid schools.</p></div>
+<div class="card"><h3 style="margin-top:0">Issue test key</h3>
 <label>School code</label><input id="testCode">
 <label>Plan</label><select id="testPlan"><option value="monthly">Monthly</option><option value="yearly">Yearly</option></select>
-<button onclick="issueTest()">Issue test key</button><div id="testOut"></div></div>
-<div class="card"><h3>Renewals and alerts</h3><div id="creatorAlerts"></div></div>
-<div class="card"><h3>Activation prices</h3><p class="small">You control the price. New purchases and renewals use the saved price. Keys already paid keep their expiry.</p>
+<button onclick="issueTest()" style="margin-top:14px">Issue test key</button><div id="testOut"></div></div>
+<div class="card"><h3 style="margin-top:0">Renewals and alerts</h3><div id="creatorAlerts"></div></div>
+<div class="card"><h3 style="margin-top:0">Activation prices</h3><p class="small">You control the price. New purchases and renewals use the saved price. Keys already paid keep their expiry.</p>
 <label>Monthly price in naira</label><input id="priceMonthly" type="number" min="100" step="1">
 <label>Yearly price in naira</label><input id="priceYearly" type="number" min="100" step="1">
-<button onclick="savePrices()">Save prices</button><div id="priceMsg" class="msg"></div>
+<button onclick="savePrices()" style="margin-top:14px">Save prices</button><div id="priceMsg" class="msg"></div>
 <h3>Price history</h3><div id="priceHistory"></div></div>
 </div>
-<div class="card"><h3>Schools that paid</h3><div id="creatorSchools"></div></div>
-<div class="card"><h3>Activation keys</h3><div id="creatorKeys"></div></div>
-<div class="card"><h3>Payments</h3><div id="creatorPayments"></div></div>
-<div class="card"><h3>Inquiries and support</h3><div id="creatorInquiries"></div></div>
-<div class="card"><h3>Recent activity</h3><div id="creatorEvents"></div></div>
+<div class="card" style="margin-top:22px"><h3 style="margin-top:0">Schools that paid</h3><div id="creatorSchools"></div></div>
+<div class="card" style="margin-top:22px"><h3 style="margin-top:0">Activation keys</h3><div id="creatorKeys"></div></div>
+<div class="card" style="margin-top:22px"><h3 style="margin-top:0">Payments</h3><div id="creatorPayments"></div></div>
+<div class="card" style="margin-top:22px"><h3 style="margin-top:0">Inquiries and support</h3><div id="creatorInquiries"></div></div>
+<div class="card" style="margin-top:22px"><h3 style="margin-top:0">Recent activity</h3><div id="creatorEvents"></div></div>
 </section>
-</main>
-<footer>School Fees Platform. Test site on Journivo. <a href="legal.html">Terms of Use</a> · <a href="legal.html">Terms and Conditions</a> · <a href="legal.html">Privacy Policy</a> · <a href="legal.html">Cookie Policy</a> · <button type="button" id="cookieSettingsBtn" style="background:none;border:none;color:#3730a3;font-weight:650;cursor:pointer;padding:0">Cookie settings</button></footer>
+</div></section>
+
+<section class="section faq" id="questions" style="background:#fff;border-top:1px solid var(--line)"><div class="wrap">
+<div class="kicker">Questions</div><h2>Answers before you start</h2>
+<div style="margin-top:34px">
+<details open><summary>Where does parent money go?</summary><p>Straight into your school bank account through your own Paystack account. Parent fees never pass through the Creator account. Paste only your Paystack Public Key in Settings. Never your secret key.</p></details>
+<details><summary>What if network cuts off during payment?</summary><p>Do not pay again. Tap Check payment status. One payment gives one key and one receipt. There is no double deduction for parents or for activation.</p></details>
+<details><summary>What if I lose my activation key?</summary><p>Claim again with your school code, registered email and payment reference. A replacement key arrives by email and the old unused key stops working. Your key is also saved on your device after refresh.</p></details>
+<details><summary>Does it work without internet?</summary><p>Yes. After activation the desktop and mobile apps work offline. Records sync and payment checks complete when internet returns.</p></details>
+<details><summary>How is our data protected?</summary><p>Each school has separate records, role based access and an audit trail. Our legal pages explain data collection, use, sharing, security, retention and your rights under Nigeria and EU data rules.</p></details>
+</div></div></section>
+
+<section class="finalCta"><h2>Give your school calm, clear fees records</h2>
+<p>Download today. Register in minutes. Collect with confidence this term.</p>
+<div class="ctas" style="justify-content:center"><a class="btn white" href="/downloads/school-fees-setup.exe" download onclick="logDl('desktop')">Download for Windows</a>
+<a class="btn indigo" href="#start">Register your school</a></div></section>
+
+<footer><div class="wrap" style="padding:0">
+<b style="color:#fff;font-size:18px">Fevia</b>
+<p>School fees, beautifully organised. Complete fees records for Nigerian schools. Desktop and mobile, offline and online. Test site on Journivo.</p>
+<p><a href="legal.html">Terms of Use</a> · <a href="legal.html">Terms and Conditions</a> · <a href="legal.html">Privacy Policy</a> · <a href="legal.html">Cookie Policy</a> ·
+<button type="button" id="cookieSettingsBtn" style="background:none;border:none;color:#fff;font-weight:700;cursor:pointer;padding:0;text-decoration:underline">Cookie settings</button></p>
+<p>Contact scippra@gmail.com · +234 905 998 7650</p>
+</div></footer>
+<script>
+var icons={users:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.1M18.5 14.9c1.7.9 2.8 2.6 2.8 5.1"/>',
+book:'<path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1z"/><path d="M5 16a1 1 0 0 1 1-1h13"/>',
+doc:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+card:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/>',
+chart:'<path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/>',
+check:'<circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>',
+gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',
+receipt:'<path d="M6 3h12v18l-2-1.4L14 21l-2-1.4L10 21l-2-1.4L6 21z"/><path d="M9 8h6M9 12h6"/>',
+db:'<ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>'};
+var feats=[['users','Students and parents','Families, siblings and parent accounts in one record.'],
+['book','Classes and terms','Classes, arms, sessions and fee items by class.'],
+['doc','Professional invoices','Beautiful bills with discounts and due dates.'],
+['card','Parent payment','Paystack payment straight to your school bank.'],
+['receipt','Numbered receipts','Every payment confirmed with a clean receipt.'],
+['clock','Owing list','Balances and ageing at a glance, paid search included.'],
+['bell','Gentle reminders','Email and platform reminders for owing families.'],
+['chart','Reports and exports','Daily collections, debtor reports, print and export.'],
+['check','Reconciliation','Match payments, refunds, reversals and adjustments.'],
+['users','Roles and audit','Proprietor, bursar, accountant and principal access.'],
+['db','Backup and sync','Offline records, backup, restore and later sync.'],
+['gear','Branches','Grow from one campus to many, records stay separate.']];
+document.getElementById('featGrid').innerHTML=feats.map(function(f,i){
+return '<div class="card"><span class="ic'+(i%2?' blue':'')+'"><svg viewBox="0 0 24 24">'+icons[f[0]]+'</svg></span><h3>'+f[1]+'</h3><p>'+f[2]+'</p></div>'}).join('');
+</script>
 <script>
 var API="https://jbwxsnozsfletudmwvdr.supabase.co/functions/v1/school-fees";
 var ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impid3hzbm96c2ZsZXR1ZG13dmRyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0NjUxMDUsImV4cCI6MjExMjA0MTEwNX0.KEDzVSUPOgLNdvXUR3qo3iCa8mFQZC8lQ2TpyhXEemE";
@@ -216,5 +395,7 @@ async function issueTest(){
 restoreClaimedKey();
 api({action:"get_prices"}).then(function(d){if(d.ok){document.getElementById("dispMonthly").textContent=money((d.monthly_kobo||500000)/100);document.getElementById("dispYearly").textContent=money((d.yearly_kobo||5000000)/100);document.getElementById("modeBanner").textContent=d.test_mode?"Test mode. No real money will move. Use a Paystack test card.":"Live mode. Real payments.";document.getElementById("modeNote").textContent=d.test_mode?"In Test mode, use a Paystack test card. No real money will move.":"Live mode. Real payment will be taken."}}).catch(function(){});
 })();
-</script><div id="cookieBanner" style="display:none;position:fixed;left:16px;right:16px;bottom:16px;z-index:80;background:#fff;border:1px solid #e9ddd6;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.18);padding:16px;max-width:760px;margin:0 auto"><strong>Cookies</strong><p style="margin:6px 0 12px;color:#5b4a66">Essential storage keeps activation and records working. Optional analytics runs only with your consent. Read our <a href="legal.html">Cookie Policy</a>.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="cookieAccept" type="button">Accept</button><button class="btn secondary" id="cookieReject" type="button">Reject optional</button><button class="btn plain" id="cookieSettings" type="button">Settings</button></div><div id="cookiePrefs" style="display:none;margin-top:12px"><label><input type="checkbox" checked disabled style="width:auto"> Essential storage, always on</label><br><label><input type="checkbox" id="cookieAnalytics" style="width:auto"> Optional analytics</label><br><button class="btn secondary" id="cookieSave" type="button" style="margin-top:8px">Save choice</button></div></div>
-<script>(function(){var k="sf_cookie_choice";function show(){document.getElementById("cookieBanner").style.display="block"}function save(v){localStorage.setItem(k,v);document.getElementById("cookieBanner").style.display="none"}if(!localStorage.getItem(k))show();document.getElementById("cookieAccept").onclick=function(){save("all")};document.getElementById("cookieReject").onclick=function(){save("essential")};document.getElementById("cookieSettings").onclick=function(){document.getElementById("cookiePrefs").style.display="block"};document.getElementById("cookieSave").onclick=function(){save(document.getElementById("cookieAnalytics").checked?"all":"essential")};var b=document.getElementById("cookieSettingsBtn");if(b)b.onclick=show;})();</script></body></html>
+</script>
+<div id="cookieBanner" style="display:none;position:fixed;left:16px;right:16px;bottom:16px;z-index:80;background:#fff;border:1px solid #e9ddd6;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.18);padding:16px;max-width:760px;margin:0 auto"><strong>Cookies</strong><p style="margin:6px 0 12px;color:#5b4a66">Essential storage keeps activation and records working. Optional analytics runs only with your consent. Read our <a href="legal.html">Cookie Policy</a>.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="cookieAccept" type="button">Accept</button><button class="btn secondary" id="cookieReject" type="button">Reject optional</button><button class="btn plain" id="cookieSettings" type="button">Settings</button></div><div id="cookiePrefs" style="display:none;margin-top:12px"><label><input type="checkbox" checked disabled style="width:auto"> Essential storage, always on</label><br><label><input type="checkbox" id="cookieAnalytics" style="width:auto"> Optional analytics</label><br><button class="btn secondary" id="cookieSave" type="button" style="margin-top:8px">Save choice</button></div></div>
+<script>(function(){var k="sf_cookie_choice";function show(){document.getElementById("cookieBanner").style.display="block"}function save(v){localStorage.setItem(k,v);document.getElementById("cookieBanner").style.display="none"}if(!localStorage.getItem(k))show();document.getElementById("cookieAccept").onclick=function(){save("all")};document.getElementById("cookieReject").onclick=function(){save("essential")};document.getElementById("cookieSettings").onclick=function(){document.getElementById("cookiePrefs").style.display="block"};document.getElementById("cookieSave").onclick=function(){save(document.getElementById("cookieAnalytics").checked?"all":"essential")};var b=document.getElementById("cookieSettingsBtn");if(b)b.onclick=show;})();</script>
+</body></html>

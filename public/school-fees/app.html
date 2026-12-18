@@ -213,7 +213,7 @@ main{min-width:0}
         <button class="btn" type="button" id="claimKeyBtn">Claim key</button>
         <button class="btn secondary" type="button" id="checkPaymentBtn">Check payment status</button>
       </div>
-      <p class="muted" style="margin:12px 0 0">Paid already? Claim your key here. It will fill the activation box above for you.</p>
+      <p class="muted" style="margin:12px 0 0">Paid already? Claim your key here. It will fill the activation box above for you and stay saved on this device after refresh. Lost your key? Claim again with school code, registered email and payment reference. A replacement key will be emailed and the old unused key will stop working. Do not pay again.</p>
     </div>
   </div>
 </section>
@@ -1933,7 +1933,27 @@ function savePendingActivation(data){
   if(data) localStorage.setItem("sfp_pending_activation", JSON.stringify(data));
   else localStorage.removeItem("sfp_pending_activation");
 }
+function claimedKeyData(){
+  try{ return JSON.parse(localStorage.getItem("sfp_claimed_key") || "null"); }
+  catch(e){ return null; }
+}
+function restoreClaimedKey(){
+  var claimed = claimedKeyData();
+  if(!claimed || !claimed.key) return;
+  if(claimed.school_code) $("schoolCode").value = claimed.school_code;
+  if(claimed.email) $("gateEmail").value = claimed.email;
+  if(claimed.reference) $("gateReference").value = claimed.reference;
+  $("activationKey").value = claimed.key;
+  gatePayMessage("success", "Your saved activation key is filled in above. Refreshing will not lose it. Tap Activate to enter.",
+    '<div class="keyBox"><div class="muted">Saved activation key</div><div class="keyValue">' + esc(claimed.key) + '</div></div><div class="actions" style="margin-top:10px"><button class="btn secondary" type="button" id="copyClaimedKeyBtn">Copy activation key</button></div>');
+  var btn = $("copyClaimedKeyBtn");
+  if(btn) btn.addEventListener("click", function(){
+    if(navigator.clipboard) navigator.clipboard.writeText(claimed.key);
+    gatePayMessage("success", "Activation key copied. Keep it safe.");
+  });
+}
 function restorePendingGate(){
+  restoreClaimedKey();
   var pending = pendingActivation();
   if(!pending) return;
   if(pending.school_code && !$("schoolCode").value) $("schoolCode").value = pending.school_code;
@@ -1956,12 +1976,23 @@ function pickField(res, names){
   }
   return "";
 }
-function showActivationKey(key, code){
+function showActivationKey(key, code, res){
   if(code) $("schoolCode").value = code;
   $("activationKey").value = key;
+  try{ localStorage.setItem("sfp_claimed_key", JSON.stringify({
+    key:key, school_code:code || gateCode(), email:gateEmailValue(),
+    reference:$("gateReference").value.trim(),
+    plan:res ? pickField(res,["plan"]) : "", expiry:res ? pickField(res,["expiry"]) : "",
+    saved_at:new Date().toISOString()
+  })); }catch(e){}
   savePendingActivation(null);
-  gatePayMessage("success", "Your key is ready. It is filled in above. Tap Activate to enter.",
-    '<div class="keyBox"><div class="muted">Activation key</div><div class="keyValue">' + esc(key) + "</div></div>");
+  gatePayMessage("success", "Your key is ready, saved on this device and filled in above. Refreshing will not lose it. Tap Activate to enter.",
+    '<div class="keyBox"><div class="muted">Activation key</div><div class="keyValue">' + esc(key) + '</div></div><div class="actions" style="margin-top:10px"><button class="btn secondary" type="button" id="copyClaimedKeyBtn">Copy activation key</button></div>');
+  var btn = $("copyClaimedKeyBtn");
+  if(btn) btn.addEventListener("click", function(){
+    if(navigator.clipboard) navigator.clipboard.writeText(key);
+    gatePayMessage("success", "Activation key copied. Keep it safe.");
+  });
   window.scrollTo(0,0);
 }
 function paymentStatusText(res){
@@ -1969,7 +2000,7 @@ function paymentStatusText(res){
 }
 function handleGatePaymentReply(res, code, fromClaim){
   var key = pickField(res, ["activation_key","key","activationKey"]);
-  if(key){ showActivationKey(key, code); return true; }
+  if(key){ showActivationKey(key, code, res); return true; }
   var status = paymentStatusText(res);
   var message = clean(pickField(res, ["message","error"]) || "");
   if(/unpaid|not paid|failed|abandoned|cancel|not found|no payment/.test(status + " " + message.toLowerCase())){

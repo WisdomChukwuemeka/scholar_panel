@@ -57,7 +57,7 @@ footer{padding:24px 16px;color:#5b4a66;font-size:13px;text-align:center}
 <label>Payment reference</label><input id="claimRef">
 <button onclick="claimKey()">Claim activation key</button>
 <button class="ghost" onclick="checkPayment()">Check payment status</button>
-<p class="small">Network cut off during payment? Do not pay again. Check payment status first. One payment gives one key.</p>
+<p class="small">Network cut off during payment? Do not pay again. Check payment status first. One payment gives one key.</p><p class="small"><strong>Lost your key after refreshing or leaving this page?</strong> Claim again above with your school code, the email you registered with and your payment reference. We will email a replacement key and the old unused key will stop working. Do not pay again. Your claimed key is also saved on this device below.</p>
 <div id="claimMsg" class="msg"></div>
 <div id="keyOut"></div>
 <p class="small">Only a key issued after verified payment can activate the software. A random key will not work. Each key belongs to one school, one plan and one expiry date.</p></div>
@@ -130,17 +130,26 @@ async function pay(plan){
  if(d.ok&&d.authorization_url){localStorage.setItem("sf_ref",d.reference);localStorage.setItem("sf_code",val("payCode"));localStorage.setItem("sf_email",val("payEmail"));location.href=d.authorization_url}
  else show("payMsg",d.error||"Payment could not start. Check school code and email.","err");
 }
+function saveClaimedKey(d){
+ try{localStorage.setItem("sf_claimed_key",JSON.stringify({key:d.key,school_code:d.school_code||val("claimCode"),email:val("claimEmail"),reference:d.reference||val("claimRef"),plan:d.plan,expiry:d.expiry,saved_at:new Date().toISOString()}))}catch(e){}
+}
+function renderClaimedKey(d,saved){
+ document.getElementById("keyOut").innerHTML='<div class="keybox" id="claimedKeyBox">'+esc(d.key)+'</div><p class="small">Plan: '+esc(d.plan||"")+' &middot; Expires: '+esc(String(d.expiry||"").slice(0,10))+(saved?' &middot; Saved on this device. Refreshing this page will not lose it.':'')+'</p><button type="button" onclick="copyClaimedKey()">Copy activation key</button><button type="button" class="ghost" onclick="saveClaimedKeyFile()">Save key as file</button><p class="small">Lost it on another device? Claim again with school code, registered email and payment reference. A replacement will be emailed and the old unused key will stop working. Do not pay again.</p>';
+}
+function claimedKeyData(){try{return JSON.parse(localStorage.getItem("sf_claimed_key")||"null")}catch(e){return null}}
+async function copyClaimedKey(){var d=claimedKeyData();if(!d||!d.key)return;try{await navigator.clipboard.writeText(d.key);show("claimMsg","Activation key copied. Keep it safe.","ok")}catch(e){show("claimMsg","Copy failed. Long press the key above to copy it.","err")}}
+function saveClaimedKeyFile(){var d=claimedKeyData();if(!d||!d.key)return;var text="School code: "+(d.school_code||"")+"\nActivation key: "+d.key+"\nPlan: "+(d.plan||"")+"\nExpiry: "+String(d.expiry||"").slice(0,10)+"\nPayment reference: "+(d.reference||"")+"\nKeep this safe. Do not share your key.\n";var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"text/plain"}));a.download="school-fees-activation-key.txt";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
+function restoreClaimedKey(){var d=claimedKeyData();if(!d||!d.key)return;if(d.school_code){document.getElementById("claimCode").value=d.school_code;document.getElementById("payCode").value=d.school_code}if(d.email){document.getElementById("claimEmail").value=d.email;document.getElementById("payEmail").value=d.email}if(d.reference)document.getElementById("claimRef").value=d.reference;renderClaimedKey(d,true);show("claimMsg","Your saved activation key is below. It was kept on this device after refresh.","ok")}
 async function claimKey(){
  var d=await api({action:"claim_key",school_code:val("claimCode"),email:val("claimEmail"),reference:val("claimRef")});
- if(d.ok&&d.key){show("claimMsg","Payment verified. Your activation key is below"+(d.email_sent?" and has been sent to your email":"")+". Enter it in the desktop or mobile app with your school code.","ok");
-  document.getElementById("keyOut").innerHTML='<div class="keybox">'+esc(d.key)+'</div><p class="small">Plan: '+esc(d.plan)+' &middot; Expires: '+esc(String(d.expiry||"").slice(0,10))+'</p>';
+ if(d.ok&&d.key){saveClaimedKey(d);show("claimMsg",(d.recovered?"Replacement key issued. The old unused key no longer works. ":"Payment verified. ")+"Your activation key is below"+(d.email_sent?" and has been sent to your email":"")+". It is saved on this device. Enter it in the desktop or mobile app with your school code.","ok");
+  renderClaimedKey(d,true);
  }else if(d.ok){show("claimMsg",d.message||"Key already issued for this payment.","info")}
  else show("claimMsg",d.error||"Key could not be issued yet.","err");
 }
 async function checkPayment(){
  var d=await api({action:"check_payment",school_code:val("claimCode"),reference:val("claimRef")});
- if(d.ok&&d.key){show("claimMsg","Payment confirmed. Your activation key is below.","ok");
-  document.getElementById("keyOut").innerHTML='<div class="keybox">'+esc(d.key)+'</div><p class="small">Plan: '+esc(d.plan)+' &middot; Expires: '+esc(String(d.expiry||"").slice(0,10))+'</p>';}
+ if(d.ok&&d.key){saveClaimedKey(d);show("claimMsg","Payment confirmed. Your activation key is below and saved on this device.","ok");renderClaimedKey(d,true);}
  else show("claimMsg",d.message||d.error||("Payment status: "+(d.status||"unknown")+". Do not pay again until this is clear."),d.status==="success"?"ok":"info");
 }
 async function sendInquiry(){
@@ -204,6 +213,7 @@ async function issueTest(){
  var code=localStorage.getItem("sf_code"),email=localStorage.getItem("sf_email");
  if(code){document.getElementById("claimCode").value=code;document.getElementById("payCode").value=code}
  if(email){document.getElementById("claimEmail").value=email;document.getElementById("payEmail").value=email}
+restoreClaimedKey();
 api({action:"get_prices"}).then(function(d){if(d.ok){document.getElementById("dispMonthly").textContent=money((d.monthly_kobo||500000)/100);document.getElementById("dispYearly").textContent=money((d.yearly_kobo||5000000)/100);document.getElementById("modeBanner").textContent=d.test_mode?"Test mode. No real money will move. Use a Paystack test card.":"Live mode. Real payments.";document.getElementById("modeNote").textContent=d.test_mode?"In Test mode, use a Paystack test card. No real money will move.":"Live mode. Real payment will be taken."}}).catch(function(){});
 })();
 </script></body></html>

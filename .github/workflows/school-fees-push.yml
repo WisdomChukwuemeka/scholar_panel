@@ -1,0 +1,27 @@
+name: Fevia platform one time push
+on:
+  push:
+    paths:
+      - .github/workflows/school-fees-push.yml
+permissions:
+  contents: write
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Guard and decode
+        run: |
+          test -f package.json
+          rm -f /tmp/bundle.zip; cat .schoolfees-push/part*.b64 | tr -d "[:space:]" | base64 -d > /tmp/bundle.zip
+          echo "44a438dc125778c767c13374c60b55b217ccbedf414e16d3c5cf43a264cc4e2b  /tmp/bundle.zip" | sha256sum -c -
+          unzip -o /tmp/bundle.zip
+          test -f public/school-fees/index.html
+          test -f public/downloads/school-fees-setup.exe
+          test -f public/downloads/school-fees-mobile.apk
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm .github/workflows/school-fees-push.yml; rm -rf .schoolfees-push
+          git add public/school-fees public/downloads/school-fees-setup.exe public/downloads/school-fees-mobile.apk public/downloads/school-fees-desktop.zip .github/workflows/school-fees-push.yml .schoolfees-push
+          git commit -m "Fevia Windows installer full build and test page"; git push

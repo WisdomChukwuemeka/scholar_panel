@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>School Fees Platform</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;background:#fdfcfa;color:#2b1635}
+header{background:#43103d;color:#fff;padding:44px 18px 36px}
+.wrap{max-width:1080px;margin:auto;padding:0 16px}
+h1{margin:0 0 8px;font-size:30px}h2{font-size:20px;margin:0 0 10px;color:#4a1042}h3{font-size:16px;margin:14px 0 8px;color:#3730a3}
+p{line-height:1.55;margin:6px 0}.small{font-size:13px;color:#5b4a66}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0}
+.card{background:#fff;border:1px solid #e7dcf0;border-radius:10px;padding:16px;box-shadow:none}
+.price{font-size:26px;font-weight:800;color:#4a1042}
+button,.btn{display:inline-block;background:#6d28a8;color:#fff;border:0;border-radius:9px;padding:9px 14px;font-size:14px;cursor:pointer;text-decoration:none;margin:4px 4px 4px 0}
+button.alt,.btn.alt{background:#3730a3}button.ghost{background:#fff;color:#4a1042;border:1px solid #c9b3dd}
+button:disabled{opacity:.55}input,select,textarea{width:100%;padding:9px 10px;border:1px solid #cdbfdd;border-radius:9px;margin:4px 0 10px;font-size:14px;background:#fff}
+label{font-size:13px;font-weight:600;color:#4a1042}
+.msg{padding:10px 12px;border-radius:9px;margin:10px 0;display:none;font-size:14px;word-break:break-word}
+.ok{background:#e7f7ec;color:#14532d;display:block}.err{background:#fdecec;color:#7f1d1d;display:block}.info{background:#eef2ff;color:#312e81;display:block}
+.keybox{font-size:18px;font-weight:800;letter-spacing:1px;background:#f5efff;border:1px dashed #6d28a8;padding:12px;border-radius:10px;text-align:center;word-break:break-all}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:7px 8px;border-bottom:1px solid #eee3f5;text-align:left;vertical-align:top}
+.stat{font-size:24px;font-weight:800;color:#3730a3}.tag{display:inline-block;background:#f5efff;color:#4a1042;border-radius:20px;padding:2px 9px;font-size:12px;margin:2px}
+footer{padding:24px 16px;color:#5b4a66;font-size:13px;text-align:center}
+.hidden{display:none}
+</style></head><body>
+<header><div class="wrap">
+<h1>School Fees Platform</h1>
+<p>Complete school fees records for small and big schools. Desktop works offline and online. Mobile app works on its own.</p>
+<p class="small" style="color:#e9ddff">Test site on Journivo. A full domain comes later if testing goes well.</p>
+</div></header>
+<main class="wrap">
+<div class="grid">
+<div class="card"><h2>1. Download</h2><p>Download first. Your records stay separate for your school alone.</p>
+<a class="btn" href="/downloads/school-fees-desktop.zip" download onclick="logDl('desktop')">Desktop for Windows</a>
+<a class="btn alt" href="/downloads/school-fees-mobile.apk" download onclick="logDl('mobile')">Mobile app for Android</a>
+<a class="btn ghost" href="/school-fees/app.html">Open web version</a>
+<p class="small">Desktop: unzip, then open School Fees. Mobile: install the app file.</p></div>
+<div class="card"><h2>2. Register school</h2>
+<label>School name</label><input id="regName" autocomplete="organization">
+<label>Email</label><input id="regEmail" type="email" autocomplete="email">
+<label>Phone</label><input id="regPhone" autocomplete="tel">
+<button onclick="registerSchool()">Register school</button>
+<div id="regMsg" class="msg"></div></div>
+<div class="card"><h2>3. Pay for activation</h2>
+<p><span class="price" id="dispMonthly">₦5,000</span> monthly, renewable</p>
+<p><span class="price" id="dispYearly">₦50,000</span> yearly, renewable</p>
+<label>School code</label><input id="payCode" placeholder="SF code from registration">
+<label>Email</label><input id="payEmail" type="email">
+<button onclick="pay('monthly')">Pay monthly</button>
+<button class="alt" onclick="pay('yearly')">Pay yearly</button>
+<div id="payMsg" class="msg"></div>
+<p class="small">Payment opens on Paystack. After payment, return here and claim your key below.</p>
+<p class="small">Direct Paystack pages: <a href="https://paystack.com/pay/q4p0lin5ar">monthly page</a> and <a href="https://paystack.com/pay/jfyx9lkynp">yearly page</a>. Keys from direct page payments are confirmed by the Creator after review.</p></div>
+<div class="card"><h2>4. Claim your key</h2>
+<label>School code</label><input id="claimCode">
+<label>Email used for payment</label><input id="claimEmail" type="email">
+<label>Payment reference</label><input id="claimRef">
+<button onclick="claimKey()">Claim activation key</button>
+<button class="ghost" onclick="checkPayment()">Check payment status</button>
+<p class="small">Network cut off during payment? Do not pay again. Check payment status first. One payment gives one key.</p>
+<div id="claimMsg" class="msg"></div>
+<div id="keyOut"></div>
+<p class="small">Only a key issued after verified payment can activate the software. A random key will not work. Each key belongs to one school, one plan and one expiry date.</p></div>
+</div>
+
+<div class="card"><h2>What your school gets</h2>
+<p><span class="tag">Students and parents</span><span class="tag">Siblings and families</span><span class="tag">Classes and arms</span><span class="tag">Sessions and terms</span><span class="tag">Fee items by class</span><span class="tag">Professional invoices</span><span class="tag">Instalments and part payments</span><span class="tag">Arrears carried forward</span><span class="tag">Discounts and scholarships</span><span class="tag">Waivers</span><span class="tag">Numbered receipts</span><span class="tag">Statements</span><span class="tag">Paid search</span><span class="tag">Owing list</span><span class="tag">Reminders</span><span class="tag">Refunds and reversals</span><span class="tag">Reconciliation</span><span class="tag">Reports and exports</span><span class="tag">Roles and audit trail</span><span class="tag">Branches</span><span class="tag">Backup and restore</span><span class="tag">Offline use and sync</span></p>
+<h3>How parents pay your school</h3>
+<p>Parent fees go directly to your school. Create your own Paystack account, complete business verification, and add your school bank account for settlement. Inside the software, open Settings, then Payments. Paste your Paystack Public Key only, and your payment page link if you have one. Never paste your secret key in the desktop or mobile app. Tap Test connection, then save. The Pay button on a parent invoice opens Paystack checkout with your public key, the amount and the student reference. Money settles into your school bank account. The platform records the reference as pending until your bursar verifies it. Cash, POS and bank transfer payments are also recorded by your bursar. Your school fees never pass through the Creator account.</p>
+</div>
+
+<div class="grid">
+<div class="card"><h2>Ask a question</h2>
+<label>School name</label><input id="inqName">
+<label>Email</label><input id="inqEmail" type="email">
+<label>Phone</label><input id="inqPhone">
+<label>Message</label><textarea id="inqMsg" rows="4"></textarea>
+<button onclick="sendInquiry()">Send inquiry</button>
+<div id="inqMsgOut" class="msg"></div></div>
+<div class="card"><h2>Creator</h2><p>Private dashboard for the Creator only.</p>
+<label>Creator key</label><input id="creatorKey" type="password">
+<button class="alt" onclick="loadCreator()">Open Creator dashboard</button>
+<div id="creatorMsg" class="msg"></div></div>
+</div>
+
+<section id="creatorPanel" class="hidden">
+<div class="card"><h2>Creator dashboard</h2><div id="creatorStats"></div></div>
+<div class="grid">
+<div class="card"><h3>Issue test key</h3>
+<label>School code</label><input id="testCode">
+<label>Plan</label><select id="testPlan"><option value="monthly">Monthly</option><option value="yearly">Yearly</option></select>
+<button onclick="issueTest()">Issue test key</button><div id="testOut"></div></div>
+<div class="card"><h3>Renewals and alerts</h3><div id="creatorAlerts"></div></div>
+<div class="card"><h3>Activation prices</h3><p class="small">You control the price. New purchases and renewals use the saved price. Keys already paid keep their expiry.</p>
+<label>Monthly price in naira</label><input id="priceMonthly" type="number" min="100" step="1">
+<label>Yearly price in naira</label><input id="priceYearly" type="number" min="100" step="1">
+<button onclick="savePrices()">Save prices</button><div id="priceMsg" class="msg"></div>
+<h3>Price history</h3><div id="priceHistory"></div></div>
+</div>
+<div class="card"><h3>Schools that paid</h3><div id="creatorSchools"></div></div>
+<div class="card"><h3>Activation keys</h3><div id="creatorKeys"></div></div>
+<div class="card"><h3>Payments</h3><div id="creatorPayments"></div></div>
+<div class="card"><h3>Inquiries and support</h3><div id="creatorInquiries"></div></div>
+<div class="card"><h3>Recent activity</h3><div id="creatorEvents"></div></div>
+</section>
+</main>
+<footer>School Fees Platform. Test site on Journivo.</footer>
+<script>
+var API="https://jbwxsnozsfletudmwvdr.supabase.co/functions/v1/school-fees";
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function show(id,text,kind){var e=document.getElementById(id);e.className="msg "+(kind||"info");e.textContent=text}
+function val(id){return document.getElementById(id).value.trim()}
+async function api(body){var r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});var d={};try{d=await r.json()}catch(e){}d._status=r.status;return d}
+function logDl(kind){api({action:"download_log",kind:kind}).catch(function(){})}
+async function registerSchool(){
+ var d=await api({action:"register_school",school_name:val("regName"),email:val("regEmail"),phone:val("regPhone")});
+ if(d.ok){show("regMsg","Registered. Your school code is "+d.school_code+". Keep it safe.","ok");
+  document.getElementById("payCode").value=d.school_code;document.getElementById("claimCode").value=d.school_code;
+  document.getElementById("payEmail").value=val("regEmail");document.getElementById("claimEmail").value=val("regEmail");
+ }else show("regMsg",d.error||"Registration failed. Try again.","err");
+}
+async function pay(plan){
+ show("payMsg","Opening Paystack payment. Please wait.","info");
+ var d=await api({action:"init_payment",school_code:val("payCode"),email:val("payEmail"),plan:plan});
+ if(d.ok&&d.authorization_url){localStorage.setItem("sf_ref",d.reference);localStorage.setItem("sf_code",val("payCode"));localStorage.setItem("sf_email",val("payEmail"));location.href=d.authorization_url}
+ else show("payMsg",d.error||"Payment could not start. Check school code and email.","err");
+}
+async function claimKey(){
+ var d=await api({action:"claim_key",school_code:val("claimCode"),email:val("claimEmail"),reference:val("claimRef")});
+ if(d.ok&&d.key){show("claimMsg","Payment verified. Your activation key is below. Enter it in the desktop or mobile app with your school code.","ok");
+  document.getElementById("keyOut").innerHTML='<div class="keybox">'+esc(d.key)+'</div><p class="small">Plan: '+esc(d.plan)+' &middot; Expires: '+esc(String(d.expiry||"").slice(0,10))+'</p>';
+ }else if(d.ok){show("claimMsg",d.message||"Key already issued for this payment.","info")}
+ else show("claimMsg",d.error||"Key could not be issued yet.","err");
+}
+async function checkPayment(){
+ var d=await api({action:"check_payment",school_code:val("claimCode"),reference:val("claimRef")});
+ if(d.ok&&d.key){show("claimMsg","Payment confirmed. Your activation key is below.","ok");
+  document.getElementById("keyOut").innerHTML='<div class="keybox">'+esc(d.key)+'</div><p class="small">Plan: '+esc(d.plan)+' &middot; Expires: '+esc(String(d.expiry||"").slice(0,10))+'</p>';}
+ else show("claimMsg",d.message||d.error||("Payment status: "+(d.status||"unknown")+". Do not pay again until this is clear."),d.status==="success"?"ok":"info");
+}
+async function sendInquiry(){
+ var d=await api({action:"inquiry",school_name:val("inqName"),email:val("inqEmail"),phone:val("inqPhone"),message:val("inqMsg")});
+ show("inqMsgOut",d.ok?"Inquiry sent. We will attend to you.":(d.error||"Inquiry failed."),d.ok?"ok":"err");
+}
+function money(k){return "₦"+Number(k||0).toLocaleString("en-NG",{minimumFractionDigits:0})}
+function table(rows,cols){if(!rows||!rows.length)return "<p class=small>Nothing yet.</p>";
+ var h="<div style='overflow:auto'><table><tr>"+cols.map(function(c){return "<th>"+esc(c[0])+"</th>"}).join("")+"</tr>";
+ rows.forEach(function(r){h+="<tr>"+cols.map(function(c){return "<td>"+c[1](r)+"</td>"}).join("")+"</tr>"});
+ return h+"</table></div>"}
+async function loadCreator(){
+ var key=val("creatorKey");show("creatorMsg","Loading dashboard.","info");
+ var d=await api({action:"creator_stats",creator_key:key});
+ if(!d.ok){show("creatorMsg",d.error||"Creator key not accepted.","err");return}
+ sessionStorage.setItem("sf_creator",key);show("creatorMsg","Creator dashboard open.","ok");
+ document.getElementById("creatorPanel").classList.remove("hidden");
+ var t=d.totals||{};var ks=t.keys_by_status||{};var dl=d.downloads_by_kind||{};
+ var paidSchools={};(d.payments||[]).forEach(function(p){if(p.status==="success")paidSchools[p.school_code]=1});
+ var monthlyKeys=(d.keys||[]).filter(function(k){return k.plan==="monthly"}).length;
+ var yearlyKeys=(d.keys||[]).filter(function(k){return k.plan==="yearly"}).length;
+ var openInq=(d.inquiries||[]).filter(function(i){return i.status!=="replied"}).length;
+ document.getElementById("creatorStats").innerHTML='<div class="grid">'+
+  [["Schools",t.schools],["Paid schools",Object.keys(paidSchools).length],["Revenue",money((t.revenue_kobo||0)/100)],["Monthly keys",monthlyKeys],["Yearly keys",yearlyKeys],["Activated keys",ks.activated],["Unused keys",ks.unused],["Suspended keys",ks.suspended],["Expired keys",ks.expired],["Invalid attempts",t.invalid_attempts],["Desktop downloads",dl.desktop],["Mobile downloads",dl.mobile],["Open inquiries",openInq],["Renewals due soon",t.renewals_due_14_days]].map(function(x){return '<div class="card"><div class="stat">'+esc(x[1]==null?0:x[1])+'</div><p class="small">'+esc(x[0])+"</p></div>"}).join("")+"</div>";
+ document.getElementById("creatorAlerts").innerHTML=table(d.renewals_due,[["School",function(r){return esc(r.school_code)}],["Plan",function(r){return esc(r.plan)}],["Expiry",function(r){return esc(String(r.expiry||"").slice(0,10))}]]);
+ document.getElementById("creatorSchools").innerHTML=table(d.schools,[["School",function(r){return esc(r.name)}],["Code",function(r){return esc(r.school_code)}],["Email",function(r){return esc(r.email)}],["Phone",function(r){return esc(r.phone)}],["Joined",function(r){return esc(String(r.created_at||"").slice(0,10))}]]);
+ document.getElementById("creatorKeys").innerHTML=table(d.keys,[["Key ending",function(r){return esc(r.key_last4)}],["School",function(r){return esc(r.school_code)}],["Plan",function(r){return esc(r.plan)}],["Status",function(r){return esc(r.status)}],["Expiry",function(r){return esc(String(r.expiry||"").slice(0,10))}],["Action",function(r){return '<button class="ghost" onclick="keyAction(\''+r.id+'\',\''+(r.status==="suspended"?"reactivate_key":"suspend_key")+'\')">'+(r.status==="suspended"?"Reactivate":"Suspend")+'</button> <button class="ghost" onclick="keyAction(\''+r.id+'\',\'resend_key\')">Resend</button>'}]]);
+ document.getElementById("creatorPayments").innerHTML=table(d.payments,[["Reference",function(r){return esc(r.reference)}],["School",function(r){return esc(r.school_code)}],["Plan",function(r){return esc(r.plan)}],["Amount",function(r){return money((r.amount_kobo||0)/100)}],["Status",function(r){return esc(r.status)}],["Date",function(r){return esc(String(r.created_at||"").slice(0,10))}]]);
+ document.getElementById("creatorInquiries").innerHTML=table(d.inquiries,[["School",function(r){return esc(r.school_name)}],["Contact",function(r){return esc(r.email)+" "+esc(r.phone)}],["Message",function(r){return esc(r.message)}],["Status",function(r){return esc(r.status)}],["Reply",function(r){return '<input id="rep_'+r.id+'" placeholder="Write reply" value="'+esc(r.reply||"")+'"><button class="ghost" onclick="replyInquiry(\''+r.id+'\')">Save reply</button>'}]]);
+ document.getElementById("creatorEvents").innerHTML=table(d.events,[["When",function(r){return esc(String(r.created_at||"").replace("T"," ").slice(0,16))}],["Event",function(r){return esc(r.kind)}],["Detail",function(r){return esc(JSON.stringify(r.detail||{}))}]]);
+ if(d.prices){document.getElementById("priceMonthly").value=Math.round((d.prices.monthly_kobo||500000)/100);document.getElementById("priceYearly").value=Math.round((d.prices.yearly_kobo||5000000)/100)}
+ document.getElementById("priceHistory").innerHTML=table(d.price_history||[],[["When",function(r){return esc(String(r.changed_at||"").replace("T"," ").slice(0,16))}],["Monthly",function(r){return money((r.monthly_kobo||0)/100)}],["Yearly",function(r){return money((r.yearly_kobo||0)/100)}]]);
+ document.getElementById("creatorPanel").scrollIntoView({behavior:"smooth"});
+}
+async function keyAction(id,action2){
+ var d=await api({action:"creator_action",creator_key:sessionStorage.getItem("sf_creator"),action2:action2,key_id:id});
+ alert(d.ok?(d.message||"Done."):(d.error||"Action failed."));if(d.ok)loadCreator();
+}
+async function replyInquiry(id){
+ var d=await api({action:"creator_action",creator_key:sessionStorage.getItem("sf_creator"),action2:"reply_inquiry",inquiry_id:id,reply:val("rep_"+id)});
+ alert(d.ok?"Reply saved.":(d.error||"Reply failed."));if(d.ok)loadCreator();
+}
+async function savePrices(){
+ var m=Number(val("priceMonthly")),y=Number(val("priceYearly"));
+ if(!confirm("Save new prices? Monthly "+money(m)+". Yearly "+money(y)+". New purchases and renewals will use these prices. Keys already paid keep their expiry."))return;
+ var d=await api({action:"creator_action",creator_key:sessionStorage.getItem("sf_creator"),action2:"set_prices",monthly_naira:m,yearly_naira:y,confirm:true});
+ show("priceMsg",d.ok?"Prices saved. New purchases and renewals now use the new prices.":(d.error||"Prices could not be saved."),d.ok?"ok":"err");
+ if(d.ok)loadCreator();
+}
+async function issueTest(){
+ var d=await api({action:"creator_action",creator_key:sessionStorage.getItem("sf_creator"),action2:"issue_test_key",school_code:val("testCode"),plan:val("testPlan")});
+ document.getElementById("testOut").innerHTML=d.ok?'<div class="keybox">'+esc(d.key)+'</div><p class="small">Test key. Expires '+esc(String(d.expiry||"").slice(0,10))+"</p>":'<div class="msg err">'+esc(d.error||"Test key failed.")+"</div>";
+}
+(function(){var q=new URLSearchParams(location.search);var ref=q.get("reference")||q.get("trxref")||localStorage.getItem("sf_ref");
+ if(ref)document.getElementById("claimRef").value=ref;
+ var code=localStorage.getItem("sf_code"),email=localStorage.getItem("sf_email");
+ if(code){document.getElementById("claimCode").value=code;document.getElementById("payCode").value=code}
+ if(email){document.getElementById("claimEmail").value=email;document.getElementById("payEmail").value=email}
+api({action:"get_prices"}).then(function(d){if(d.ok){document.getElementById("dispMonthly").textContent=money((d.monthly_kobo||500000)/100);document.getElementById("dispYearly").textContent=money((d.yearly_kobo||5000000)/100)}}).catch(function(){});
+})();
+</script></body></html>

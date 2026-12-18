@@ -1,0 +1,2139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>School Fees</title>
+<style>
+:root{
+  --plum:#6d1f4e; --plum2:#57173d; --indigo:#3730a3; --indigo2:#2c2785;
+  --ink:#2a2126; --muted:#6f625f; --line:#e9ddd6; --bg:#fdfaf6; --card:#ffffff;
+  --soft:#f7eef3; --soft2:#eef0fa; --good:#177245; --warn:#9a6200; --bad:#b42318;
+  --radius:10px; --shadow:0 1px 3px rgba(60,35,45,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45}
+a{color:var(--indigo);font-weight:600}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-bottom:18px;min-width:0}
+.card h2,.card h3{margin:0 0 6px;font-size:18px}
+.card h3{font-size:16px}
+.muted{color:var(--muted);font-size:13px}
+.small{font-size:13px}
+.grid{display:grid;gap:14px}
+.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:900px){.grid5{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:1fr}}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}.grid5{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:12px}}
+label{display:block;font-size:13px;font-weight:650;margin:0 0 5px;color:#43364f}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid #d9cbc2;border-radius:8px;background:#fff;color:var(--ink);min-width:0}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(55,48,163,.28);border-color:var(--indigo)}
+textarea{resize:vertical;min-height:64px}
+.field{margin-bottom:12px;min-width:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;border-radius:8px;border:1px solid var(--plum);background:var(--plum);color:#fff;font-weight:650;font-size:14px;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--plum2)}
+.btn.secondary{background:#fff;color:var(--indigo);border-color:#c3c6e8}
+.btn.secondary:hover{background:var(--soft2)}
+.btn.indigo{background:var(--indigo);border-color:var(--indigo)}
+.btn.indigo:hover{background:var(--indigo2)}
+.btn.plain{background:var(--soft);color:var(--plum)}
+.btn.danger{background:#fff;color:var(--bad);border-color:#f0c6c2}
+.btn.smallBtn{padding:5px 10px;font-size:13px;border-radius:8px}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row.between{justify-content:space-between}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.tableWrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}
+th{background:#faf3ee;color:#5b4238;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+tr:last-child td{border-bottom:none}
+.num{text-align:right;white-space:nowrap}
+th.num{text-align:right}
+.chip{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--soft2);color:var(--indigo);font-size:12px;font-weight:700;white-space:nowrap}
+.chip.good{background:#e5f4ec;color:var(--good)}
+.chip.warn{background:#fdf0d5;color:var(--warn)}
+.chip.bad{background:#fdecea;color:var(--bad)}
+.chip.plum{background:#f9e8f2;color:var(--plum)}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;min-width:0}
+.stat .label{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+.stat .value{font-size:24px;font-weight:800;margin-top:4px;overflow-wrap:anywhere}
+.stat .sub{font-size:12px;color:var(--muted);margin-top:2px}
+.msg{border-radius:10px;padding:10px 12px;font-size:14px;margin:12px 0}
+.msg.error{background:#fdecea;color:var(--bad)}
+.msg.success{background:#e5f4ec;color:var(--good)}
+.msg.info{background:var(--soft2);color:var(--indigo)}
+.empty{padding:22px;text-align:center;color:var(--muted)}
+/* Gate */
+.gate{min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:36px 18px 48px;background:var(--bg)}
+.gateCard{width:100%;max-width:540px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:34px}
+@media(max-width:560px){.gate{padding:18px 12px 32px}.gateCard{padding:24px 20px}}
+.logoMark{width:48px;height:48px;border-radius:10px;background:var(--plum);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;margin-bottom:16px}
+.gateSection{border-top:1px solid var(--line);margin-top:26px;padding-top:22px}
+.gateSection h2{margin:0 0 4px;font-size:17px}
+.gateSection .btn{width:auto}
+.gateSection .btn.wide{width:100%;padding:11px}
+.planGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+@media(max-width:480px){.planGrid{grid-template-columns:1fr}}
+.planOption{border:1px solid var(--line);border-radius:10px;padding:16px;background:#fff}
+.planOption .planName{font-weight:700}
+.planOption .planPrice{font-size:22px;font-weight:800;margin:4px 0 12px}
+.planOption .btn{width:100%;padding:10px}
+.keyBox{border:1px solid #c3c6e8;background:var(--soft2);border-radius:10px;padding:14px;margin:12px 0;overflow-wrap:anywhere}
+.keyBox .keyValue{font-size:18px;font-weight:800;letter-spacing:.02em;color:var(--indigo);overflow-wrap:anywhere}
+.codeBox{border:1px solid #e3c9d8;background:var(--soft);border-radius:10px;padding:14px;margin:12px 0;overflow-wrap:anywhere}
+.codeBox .keyValue{font-size:18px;font-weight:800;color:var(--plum);overflow-wrap:anywhere}
+.gateCard h1{margin:0 0 4px;font-size:26px}
+.gateCard .btn{width:100%;padding:11px}
+/* App shell */
+.topbar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.topbarInner{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand .logoMark{width:38px;height:38px;font-size:19px;border-radius:11px;margin:0;flex:none}
+.brandName{font-weight:800;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brandSub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.layout{max-width:1180px;margin:0 auto;padding:18px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:18px;align-items:start}
+nav.side{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:10px;position:sticky;top:74px}
+nav.side button{display:block;width:100%;text-align:left;padding:9px 12px;border:none;background:none;border-radius:9px;font-weight:600;color:#43364f;font-size:14px}
+nav.side button:hover{background:var(--soft)}
+nav.side button.active{background:var(--indigo);color:#fff}
+main{min-width:0}
+.pageTitle{margin:2px 0 14px}
+.pageTitle h1{margin:0;font-size:24px}
+.pageTitle p{margin:2px 0 0;color:var(--muted);font-size:14px}
+@media(max-width:820px){
+  .layout{grid-template-columns:minmax(0,1fr);padding:12px}
+  nav.side{position:static;display:flex;overflow-x:auto;gap:4px;padding:8px}
+  nav.side button{width:auto;white-space:nowrap;padding:7px 12px}
+  .topbarInner{padding:10px 12px}
+  .hideMobile{display:none}
+}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.toolbar .grow{flex:1 1 200px;min-width:0}
+.toolbar select{width:auto;flex:0 1 200px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#33222e;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.25);z-index:60;max-width:92vw;text-align:center}
+.kv{display:grid;grid-template-columns:170px minmax(0,1fr);gap:6px 14px;font-size:14px}
+.kv dt{color:var(--muted);font-weight:600}
+.kv dd{margin:0;overflow-wrap:anywhere}
+@media(max-width:560px){.kv{grid-template-columns:1fr}.kv dt{margin-top:6px}}
+/* Print */
+#printArea{display:none}
+.printDoc{color:#1d1526;font-size:14px;max-width:760px;margin:0 auto;padding:8px}
+.printDoc .head{display:flex;justify-content:space-between;gap:18px;border-bottom:3px solid var(--plum);padding-bottom:14px;margin-bottom:16px}
+.printDoc h1{margin:0;font-size:24px;color:var(--plum)}
+.printDoc h2{margin:0;font-size:20px;letter-spacing:.06em;color:var(--indigo)}
+.printDoc table{min-width:0}
+.printDoc th{background:#faf3ee}
+.totals{margin-left:auto;width:280px;max-width:100%}
+.totals .row{justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--line)}
+.totals .grand{font-weight:800;font-size:16px;border-bottom:none}
+.payBox{background:#fdfaf6;border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:16px;overflow-wrap:anywhere}
+@media print{
+  body{background:#fff}
+  #gate,#app,.toast{display:none!important}
+  #printArea{display:block}
+  .printDoc button{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<section id="gate" class="gate">
+  <div class="gateCard">
+    <div class="logoMark">₦</div>
+    <h1>School Fees</h1>
+    <p class="muted" style="margin:0 0 18px">Fees, invoices and receipts for Nigerian schools.</p>
+    <form id="activateForm">
+      <div class="field">
+        <label for="schoolCode">School code</label>
+        <input id="schoolCode" name="school_code" autocomplete="off" placeholder="Enter your school code" required>
+      </div>
+      <div class="field">
+        <label for="activationKey">Activation key</label>
+        <input id="activationKey" name="key" autocomplete="off" placeholder="Enter your activation key" required>
+      </div>
+      <div id="gateMsg"></div>
+      <button class="btn" id="activateBtn" type="submit">Activate</button>
+    </form>
+    <button class="btn plain hidden" id="backToAppBtn" type="button" style="width:100%;margin-top:10px">Back to app</button>
+    <p class="muted" style="margin:14px 0 0">After activation, the app works offline until your expiry date. It checks your plan again when internet returns.</p>
+
+    <div class="gateSection">
+      <h2>New school</h2>
+      <p class="muted" style="margin:0 0 14px">Register here to get your school code. Then buy a plan below.</p>
+      <form id="registerForm">
+        <div class="field">
+          <label for="regSchoolName">School name</label>
+          <input id="regSchoolName" name="school_name" autocomplete="organization" placeholder="Enter school name" required>
+        </div>
+        <div class="field">
+          <label for="regEmail">Email</label>
+          <input id="regEmail" name="email" type="email" autocomplete="email" placeholder="Enter school email" required>
+        </div>
+        <div class="field">
+          <label for="regPhone">Phone</label>
+          <input id="regPhone" name="phone" type="tel" autocomplete="tel" placeholder="Enter phone number" required>
+        </div>
+        <div id="regMsg"></div>
+        <button class="btn indigo wide" id="registerBtn" type="submit">Register school</button>
+      </form>
+    </div>
+
+    <div class="gateSection">
+      <h2>Buy activation</h2>
+      <p class="muted" style="margin:0 0 14px">Use the school code above and the email you registered with. Both plans are renewable.</p>
+      <div class="field">
+        <label for="gateEmail">School email</label>
+        <input id="gateEmail" name="email" type="email" autocomplete="email" placeholder="Enter school email">
+      </div>
+      <div class="planGrid">
+        <div class="planOption">
+          <div class="planName">Monthly plan</div>
+          <div class="planPrice">&#8358;5,000</div>
+          <button class="btn" type="button" id="buyMonthlyBtn">Buy monthly</button>
+        </div>
+        <div class="planOption">
+          <div class="planName">Yearly plan</div>
+          <div class="planPrice">&#8358;50,000</div>
+          <button class="btn indigo" type="button" id="buyYearlyBtn">Buy yearly</button>
+        </div>
+      </div>
+      <div class="msg info" style="margin:0 0 14px">If network cuts off, do not pay again. Tap Check payment status first. One payment gives one key. There is no double deduction.</div>
+      <div class="field">
+        <label for="gateReference">Payment reference</label>
+        <input id="gateReference" name="reference" autocomplete="off" placeholder="Paste your payment reference">
+      </div>
+      <div id="gatePayMsg"></div>
+      <div class="actions">
+        <button class="btn" type="button" id="claimKeyBtn">Claim key</button>
+        <button class="btn secondary" type="button" id="checkPaymentBtn">Check payment status</button>
+      </div>
+      <p class="muted" style="margin:12px 0 0">Paid already? Claim your key here. It will fill the activation box above for you.</p>
+    </div>
+  </div>
+</section>
+
+<div id="app" class="hidden">
+  <header class="topbar">
+    <div class="topbarInner">
+      <div class="brand">
+        <div class="logoMark">₦</div>
+        <div style="min-width:0">
+          <div class="brandName" id="brandName">School Fees</div>
+          <div class="brandSub" id="brandSub"></div>
+        </div>
+      </div>
+      <div class="row hideMobile" id="planChip"></div>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="side" id="sideNav"></nav>
+    <main id="main"></main>
+  </div>
+</div>
+
+<div id="printArea"></div>
+<div id="toastBox"></div>
+
+<script>
+"use strict";
+var API_URL = "https://jbwxsnozsfletudmwvdr.supabase.co/functions/v1/school-fees";
+var NAV = [
+  ["dashboard","Dashboard"],["students","Students"],["classes","Classes"],["fees","Fees"],
+  ["invoices","Invoices"],["payments","Payments"],["owing","Owing"],["reminders","Reminders"],
+  ["statements","Statements"],["reports","Reports"],["reconcile","Reconcile"],["settings","Settings"]
+];
+var FEE_NAMES = ["Tuition","Transport","Meals","Boarding","Uniform","Books","Exam","Lesson","Excursion","Levies"];
+var TERMS = ["First Term","Second Term","Third Term"];
+var METHODS = ["Cash","POS","Bank transfer","Paystack link","Paystack checkout"];
+var PAY_TYPES = ["Payment","Refund","Reversal","Adjustment"];
+var ROLES = ["Proprietor","Bursar","Accountant","Principal"];
+var ROLE_NOTES = {
+  "Proprietor":"Full access to records, fees, reports and settings.",
+  "Bursar":"Records invoices and payments. Ask the proprietor before deleting records.",
+  "Accountant":"Reviews reports and reconciliation. Ask the proprietor before changing fees.",
+  "Principal":"Views students, owing lists and reports."
+};
+
+var activation = null;
+var DB = null;
+var checkoutInFlight = {};
+var view = "dashboard";
+var UI = {
+  studentSearch:"", studentClass:"", editStudent:"",
+  editClass:"", editSession:"", editFee:"", feeClass:"",
+  invoiceSearch:"", invoiceStatus:"", invoiceMode:"student",
+  paymentSearch:"", payInvoice:"", payAmount:"",
+  owingBucket:"", reconcileFilter:"", reconcileSearch:"",
+  statementStudent:"", reminderSearch:"", settingsTab:"general", viewInvoice:"", invoiceMsg:"", paymentStatus:""
+};
+
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function clean(s){ return String(s == null ? "" : s).replace(/[-–—]/g," ").replace(/\s+/g," ").trim(); }
+function num(v){ var n = parseFloat(v); return isFinite(n) ? n : 0; }
+function money(n){
+  var v = num(n), sign = v < 0 ? "Credit " : "";
+  return sign + "₦" + Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+function money0(n){
+  var v = num(n), sign = v < 0 ? "Credit " : "";
+  return sign + "₦" + Math.abs(v).toLocaleString("en-US",{maximumFractionDigits:0});
+}
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,9); }
+function todayISO(){ var d = new Date(); return isoOf(d); }
+function isoOf(d){
+  var m = String(d.getMonth()+1).padStart(2,"0"), day = String(d.getDate()).padStart(2,"0");
+  return d.getFullYear() + "-" + m + "-" + day;
+}
+function offsetISO(days){ var d = new Date(); d.setDate(d.getDate()+days); return isoOf(d); }
+function fmtDate(v){
+  if(!v) return "Not set";
+  var d = new Date(String(v).length === 10 ? v + "T00:00:00" : v);
+  if(isNaN(d)) return clean(v);
+  return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+}
+function fmtDateTime(v){
+  if(!v) return "Not set";
+  var d = new Date(v); if(isNaN(d)) return clean(v);
+  return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}) + ", " +
+         d.toLocaleTimeString("en-GB",{hour:"numeric",minute:"2-digit"});
+}
+function toast(text){
+  $("toastBox").innerHTML = '<div class="toast">' + esc(text) + "</div>";
+  setTimeout(function(){ $("toastBox").innerHTML = ""; }, 3400);
+}
+function deviceId(){
+  var id = localStorage.getItem("sfp_device");
+  if(!id){ id = "dev_" + uid() + uid(); localStorage.setItem("sfp_device", id); }
+  return id;
+}
+function api(payload){
+  var ctrl = ("AbortController" in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 20000) : null;
+  return fetch(API_URL, {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(payload),
+    signal: ctrl ? ctrl.signal : undefined
+  }).then(function(res){
+    if(timer) clearTimeout(timer);
+    return res.json().catch(function(){ throw new Error("Server reply was not clear. Please try again."); });
+  }).catch(function(err){
+    if(timer) clearTimeout(timer);
+    if(err && err.name === "AbortError") throw new Error("Server took too long. Check internet and try again.");
+    if(err instanceof TypeError) throw new Error("Could not reach server. Check internet and try again.");
+    throw err;
+  });
+}
+function isExpired(expiry){
+  if(!expiry) return false;
+  var s = String(expiry);
+  var t = Date.parse(s.length === 10 ? s + "T23:59:59" : s);
+  return isFinite(t) && t < Date.now();
+}
+function gateMessage(kind, text){
+  $("gateMsg").innerHTML = text ? '<div class="msg ' + kind + '">' + esc(clean(text)) + "</div>" : "";
+}
+function showGate(message){
+  $("app").classList.add("hidden");
+  $("gate").classList.remove("hidden");
+  if(activation && activation.school_code) $("schoolCode").value = activation.school_code;
+  restorePendingGate();
+  $("backToAppBtn").classList.toggle("hidden", !(activation && DB));
+  if(message) gateMessage("error", message);
+}
+/* ---------- Data ---------- */
+function defaultDB(){
+  return {
+    settings:{name:"",address:"",phone:"",email:"",bankName:"",bankAccount:"",bankHolder:"",paystackLink:"",paystackPublicKey:"",role:"Proprietor"},
+    students:[], classes:[], sessions:[], fees:[], invoices:[], payments:[], audit:[], paymentAttempts:{},
+    counters:{invoice:1,receipt:1}, sampleLoaded:false, lastSync:""
+  };
+}
+function normalizeDB(raw){
+  var d = defaultDB();
+  if(!raw || typeof raw !== "object") return d;
+  if(raw.settings && typeof raw.settings === "object") Object.assign(d.settings, raw.settings);
+  if(/^sk_(live|test)_/.test(String(d.settings.paystackPublicKey || ""))) d.settings.paystackPublicKey = "";
+  ["students","classes","sessions","fees","invoices","payments","audit"].forEach(function(k){
+    if(Array.isArray(raw[k])) d[k] = raw[k];
+  });
+  if(raw.counters) Object.assign(d.counters, raw.counters);
+  if(raw.paymentAttempts && typeof raw.paymentAttempts === "object") d.paymentAttempts = raw.paymentAttempts;
+  var seenRefs = {};
+  d.payments = d.payments.filter(function(pay){
+    var ref = String(pay.reference || "").trim().toLowerCase();
+    if(!ref) return true;
+    if(seenRefs[ref]) return false;
+    seenRefs[ref] = true;
+    return true;
+  });
+  d.sampleLoaded = !!raw.sampleLoaded;
+  d.lastSync = raw.lastSync || "";
+  return d;
+}
+function dataKey(){ return "sfp_data_" + activation.school_code; }
+function loadDB(){
+  try{ DB = normalizeDB(JSON.parse(localStorage.getItem(dataKey()) || "null")); }
+  catch(e){ DB = defaultDB(); }
+  if(!DB.settings.name && activation.school_name) DB.settings.name = activation.school_name;
+}
+function saveDB(){ localStorage.setItem(dataKey(), JSON.stringify(DB)); }
+function audit(action, detail){
+  DB.audit.unshift({at:new Date().toISOString(), action:action, detail:detail || "", role:DB.settings.role || ""});
+  DB.audit = DB.audit.slice(0,300);
+}
+function byId(list, id){ return list.find(function(x){ return x.id === id; }) || null; }
+function className(id){ var c = byId(DB.classes,id); return c ? c.name : "No class"; }
+function studentOf(id){ return byId(DB.students,id); }
+function studentName(id){ var s = studentOf(id); return s ? s.name : "Removed student"; }
+function currentSession(){
+  return DB.sessions.find(function(s){ return s.current; }) || DB.sessions[0] || null;
+}
+function signedPayment(p){
+  var a = num(p.amount);
+  if(p.type === "Refund" || p.type === "Reversal") return -Math.abs(a);
+  return a;
+}
+function isCounted(p){
+  return !p.status || p.status === "Verified" || p.status === "Approved";
+}
+function invoiceCalc(inv){
+  var itemsTotal = (inv.items || []).reduce(function(s,i){ return s + num(i.amount); }, 0);
+  var total = Math.max(0, itemsTotal + num(inv.arrears) - num(inv.discount) - num(inv.scholarship) - num(inv.waiver));
+  var paid = DB.payments.filter(function(p){ return p.invoiceId === inv.id && isCounted(p); })
+    .reduce(function(s,p){ return s + signedPayment(p); }, 0);
+  var balance = total - paid;
+  var status = "Unpaid";
+  if(balance <= 0 && total > 0) status = "Paid";
+  else if(paid > 0) status = "Part paid";
+  else if(inv.dueDate && inv.dueDate < todayISO()) status = "Overdue";
+  if(balance > 0 && paid > 0 && inv.dueDate && inv.dueDate < todayISO()) status = "Part paid";
+  var overdueDays = 0;
+  if(balance > 0 && inv.dueDate){
+    overdueDays = Math.max(0, Math.floor((Date.parse(todayISO()) - Date.parse(inv.dueDate)) / 86400000));
+  }
+  return {itemsTotal:itemsTotal,total:total,paid:paid,balance:balance,status:status,overdueDays:overdueDays};
+}
+function statusChip(status){
+  var cls = status === "Paid" ? "good" : status === "Overdue" ? "bad" : status === "Part paid" ? "warn" : "plum";
+  return '<span class="chip ' + cls + '">' + esc(status) + "</span>";
+}
+function totals(){
+  var invoiced = 0, owing = 0;
+  DB.invoices.forEach(function(inv){
+    var c = invoiceCalc(inv); invoiced += c.total; if(c.balance > 0) owing += c.balance;
+  });
+  var collected = DB.payments.filter(isCounted).reduce(function(s,p){ return s + signedPayment(p); }, 0);
+  var today = DB.payments.filter(function(p){ return p.date === todayISO() && isCounted(p); })
+    .reduce(function(s,p){ return s + signedPayment(p); }, 0);
+  return {students:DB.students.filter(function(s){ return s.status !== "Left"; }).length,
+          invoiced:invoiced, collected:collected, owing:owing, today:today};
+}
+function options(list, value, labelFn, placeholder){
+  var html = placeholder != null ? '<option value="">' + esc(placeholder) + "</option>" : "";
+  html += list.map(function(item){
+    var v = typeof item === "string" ? item : item.id;
+    var label = labelFn ? labelFn(item) : item;
+    return '<option value="' + esc(v) + '"' + (String(v) === String(value || "") ? " selected" : "") + ">" + esc(label) + "</option>";
+  }).join("");
+  return html;
+}
+function pageHead(title, sub){
+  return '<div class="pageTitle"><h1>' + esc(title) + "</h1><p>" + esc(sub) + "</p></div>";
+}
+function emptyBox(text){ return '<div class="empty">' + esc(text) + "</div>"; }
+
+/* ---------- Dashboard ---------- */
+function viewDashboard(){
+  var t = totals();
+  var owing = DB.invoices.map(function(inv){ return {inv:inv, calc:invoiceCalc(inv)}; })
+    .filter(function(x){ return x.calc.balance > 0; })
+    .sort(function(a,b){ return b.calc.overdueDays - a.calc.overdueDays || b.calc.balance - a.calc.balance; })
+    .slice(0,6);
+  var recent = DB.payments.slice().sort(function(a,b){ return String(b.date).localeCompare(String(a.date)); }).slice(0,6);
+  var cur = currentSession();
+  var html = pageHead("Dashboard", (cur ? cur.name + " · " + cur.term : "Set your session in Classes") +
+    (DB.settings.name ? " · " + DB.settings.name : ""));
+  html += '<div class="msg success">Activated. Plan: ' + esc(clean(activation.plan || "Active")) +
+    " · Expires " + esc(fmtDate(activation.expiry)) + ".</div>";
+  html += '<div class="grid grid5">' +
+    stat("Students", t.students, "Active records") +
+    stat("Invoiced", money0(t.invoiced), DB.invoices.length + " invoices") +
+    stat("Collected", money0(t.collected), DB.payments.length + " payments") +
+    stat("Owing", money0(t.owing), owing.length ? "Needs follow up" : "All clear") +
+    stat("Today", money0(t.today), "Collected today") + "</div>";
+  html += '<div class="card" style="margin-top:16px"><div class="row between"><h3>Quick actions</h3></div>' +
+    '<div class="actions" style="margin-top:8px">' +
+    '<button class="btn" data-action="go" data-view="students">Add student</button>' +
+    '<button class="btn secondary" data-action="go" data-view="invoices">New invoice</button>' +
+    '<button class="btn secondary" data-action="go" data-view="payments">Record payment</button>' +
+    '<button class="btn plain" data-action="go" data-view="owing">View owing</button>' +
+    '<button class="btn plain" data-action="go" data-view="reminders">Send reminders</button>' +
+    "</div></div>";
+  html += '<div class="grid grid2"><div class="card"><h3>Top owing</h3>' +
+    (owing.length ? '<div class="tableWrap"><table><thead><tr><th>Student</th><th class="num">Balance</th><th>Status</th></tr></thead><tbody>' +
+      owing.map(function(x){
+        return "<tr><td>" + esc(studentName(x.inv.studentId)) + '<div class="muted">' + esc(x.inv.number) + "</div></td>" +
+          '<td class="num">' + money(x.calc.balance) + "</td><td>" + statusChip(x.calc.status) + "</td></tr>";
+      }).join("") + "</tbody></table></div>" : emptyBox("No owing balance yet.")) + "</div>";
+  html += '<div class="card"><h3>Recent payments</h3>' +
+    (recent.length ? '<div class="tableWrap"><table><thead><tr><th>Student</th><th class="num">Amount</th><th>Date</th></tr></thead><tbody>' +
+      recent.map(function(p){
+        return "<tr><td>" + esc(studentName(p.studentId)) + '<div class="muted">' + esc(p.method) + " · " + esc(p.number) + "</div></td>" +
+          '<td class="num">' + money(signedPayment(p)) + "</td><td>" + esc(fmtDate(p.date)) + "</td></tr>";
+      }).join("") + "</tbody></table></div>" : emptyBox("No payment recorded yet.")) + "</div></div>";
+  if(!DB.students.length){
+    html += '<div class="card"><h3>Start here</h3><p class="muted">Add classes, set fees for each class, add students, then generate invoices. You can also load sample data in Settings to see how it works.</p>' +
+      '<div class="actions"><button class="btn" data-action="go" data-view="classes">Add classes</button>' +
+      '<button class="btn secondary" data-action="go" data-view="settings">Load sample data</button></div></div>';
+  }
+  return html;
+}
+function stat(label, value, sub){
+  return '<div class="stat"><div class="label">' + esc(label) + '</div><div class="value">' + esc(value) +
+    '</div><div class="sub">' + esc(sub) + "</div></div>";
+}
+
+/* ---------- Students ---------- */
+function viewStudents(){
+  var edit = UI.editStudent ? byId(DB.students, UI.editStudent) : null;
+  var s = edit || {};
+  var q = UI.studentSearch.toLowerCase();
+  var list = DB.students.filter(function(st){
+    if(UI.studentClass && st.classId !== UI.studentClass) return false;
+    if(!q) return true;
+    return [st.name, st.admissionNo, st.parentName, st.parentPhone, st.family, st.branch]
+      .join(" ").toLowerCase().indexOf(q) >= 0;
+  }).sort(function(a,b){ return a.name.localeCompare(b.name); });
+  var html = pageHead("Students", DB.students.length + " student records.");
+  html += '<div class="card"><h3>' + (edit ? "Edit student" : "Add student") + '</h3>' +
+    '<form data-form="student"><div class="grid grid3">' +
+    field("Full name", '<input name="name" required value="' + esc(s.name || "") + '" placeholder="Student full name">') +
+    field("Admission number", '<input name="admissionNo" value="' + esc(s.admissionNo || "") + '" placeholder="Optional">') +
+    field("Class", '<select name="classId">' + options(DB.classes, s.classId, function(c){ return c.name; }, "Select class") + "</select>") +
+    field("Arm", '<input name="arm" value="' + esc(s.arm || "") + '" placeholder="A">') +
+    field("Parent name", '<input name="parentName" value="' + esc(s.parentName || "") + '" placeholder="Parent or guardian">') +
+    field("Parent phone", '<input name="parentPhone" value="' + esc(s.parentPhone || "") + '" placeholder="0803 000 0000">') +
+    field("Parent email", '<input name="parentEmail" type="email" value="' + esc(s.parentEmail || "") + '" placeholder="parent@example.com">') +
+    field("Family group", '<input name="family" value="' + esc(s.family || "") + '" placeholder="Family name for siblings">') +
+    field("Branch", '<input name="branch" value="' + esc(s.branch || "") + '" placeholder="Main branch">') +
+    field("Status", '<select name="status">' + options(["Active","Left","Graduated"], s.status || "Active") + "</select>") +
+    '</div><div class="actions"><button class="btn" type="submit">' + (edit ? "Save changes" : "Add student") + "</button>" +
+    (edit ? '<button class="btn secondary" type="button" data-action="cancelEdit" data-kind="student">Cancel</button>' : "") +
+    "</div></form></div>";
+  html += '<div class="toolbar"><div class="grow"><input data-search="studentSearch" value="' + esc(UI.studentSearch) +
+    '" placeholder="Search name, parent, phone or family"></div>' +
+    '<select data-filter="studentClass">' + options(DB.classes, UI.studentClass, function(c){ return c.name; }, "All classes") + "</select></div>";
+  html += '<div class="card"><h3>Student list</h3>' + (list.length ?
+    '<div class="tableWrap"><table><thead><tr><th>Student</th><th>Class</th><th>Parent</th><th>Family</th><th>Balance</th><th>Actions</th></tr></thead><tbody>' +
+    list.map(function(st){
+      var bal = studentBalance(st.id);
+      return "<tr><td><strong>" + esc(st.name) + '</strong><div class="muted">' + esc(st.admissionNo || st.status || "") + "</div></td>" +
+        "<td>" + esc(className(st.classId)) + (st.arm ? " " + esc(st.arm) : "") + '<div class="muted">' + esc(st.branch || "") + "</div></td>" +
+        "<td>" + esc(st.parentName || "") + '<div class="muted">' + esc(st.parentPhone || "") + "</div></td>" +
+        "<td>" + esc(st.family || "") + "</td>" +
+        '<td class="num">' + money(bal) + "</td>" +
+        '<td><div class="actions">' +
+        '<button class="btn smallBtn secondary" data-action="statement" data-id="' + esc(st.id) + '">Statement</button>' +
+        '<button class="btn smallBtn plain" data-action="edit" data-kind="student" data-id="' + esc(st.id) + '">Edit</button>' +
+        '<button class="btn smallBtn danger" data-action="delete" data-kind="student" data-id="' + esc(st.id) + '">Delete</button>' +
+        "</div></td></tr>";
+    }).join("") + "</tbody></table></div>" : emptyBox("No student found.")) + "</div>";
+  return html;
+}
+function field(label, control){
+  return '<div class="field"><label>' + esc(label) + "</label>" + control + "</div>";
+}
+function studentBalance(studentId){
+  return DB.invoices.filter(function(i){ return i.studentId === studentId; })
+    .reduce(function(sum,inv){ var c = invoiceCalc(inv); return sum + Math.max(0,c.balance); }, 0);
+}
+
+/* ---------- Classes and sessions ---------- */
+function viewClasses(){
+  var editC = UI.editClass ? byId(DB.classes, UI.editClass) : null;
+  var editS = UI.editSession ? byId(DB.sessions, UI.editSession) : null;
+  var c = editC || {}, s = editS || {};
+  var cur = currentSession();
+  var html = pageHead("Classes", "Classes, arms, sessions and terms.");
+  html += '<div class="grid grid2"><div class="card"><h3>' + (editC ? "Edit class" : "Add class") + '</h3>' +
+    '<form data-form="class"><div class="grid grid2">' +
+    field("Class name", '<input name="name" required value="' + esc(c.name || "") + '" placeholder="Primary 1">') +
+    field("Arms", '<input name="arms" value="' + esc(c.arms || "") + '" placeholder="A, B, C">') +
+    field("Branch", '<input name="branch" value="' + esc(c.branch || "") + '" placeholder="Main branch">') +
+    '</div><div class="actions"><button class="btn" type="submit">' + (editC ? "Save class" : "Add class") + "</button>" +
+    (editC ? '<button class="btn secondary" type="button" data-action="cancelEdit" data-kind="class">Cancel</button>' : "") +
+    "</div></form>";
+  html += DB.classes.length ? '<div class="tableWrap" style="margin-top:14px"><table><thead><tr><th>Class</th><th>Arms</th><th>Students</th><th>Actions</th></tr></thead><tbody>' +
+    DB.classes.map(function(cl){
+      var count = DB.students.filter(function(st){ return st.classId === cl.id; }).length;
+      return "<tr><td><strong>" + esc(cl.name) + '</strong><div class="muted">' + esc(cl.branch || "") + "</div></td><td>" + esc(cl.arms || "") +
+        "</td><td>" + count + '</td><td><div class="actions">' +
+        '<button class="btn smallBtn plain" data-action="edit" data-kind="class" data-id="' + esc(cl.id) + '">Edit</button>' +
+        '<button class="btn smallBtn danger" data-action="delete" data-kind="class" data-id="' + esc(cl.id) + '">Delete</button>' +
+        "</div></td></tr>";
+    }).join("") + "</tbody></table></div>" : emptyBox("No class yet.");
+  html += '</div><div class="card"><h3>' + (editS ? "Edit session" : "Add session and term") + '</h3>' +
+    '<form data-form="session"><div class="grid grid2">' +
+    field("Session", '<input name="name" required value="' + esc(s.name || "") + '" placeholder="2026/2027">') +
+    field("Term", '<select name="term">' + options(TERMS, s.term || "First Term") + "</select>") +
+    field("Start date", '<input name="start" type="date" value="' + esc(s.start || "") + '">') +
+    field("End date", '<input name="end" type="date" value="' + esc(s.end || "") + '">') +
+    '</div><div class="field"><label><input type="checkbox" name="current" style="width:auto" ' + (s.current ? "checked" : "") + "> Current session and term</label></div>" +
+    '<div class="actions"><button class="btn" type="submit">' + (editS ? "Save session" : "Add session") + "</button>" +
+    (editS ? '<button class="btn secondary" type="button" data-action="cancelEdit" data-kind="session">Cancel</button>' : "") +
+    "</div></form>";
+  html += DB.sessions.length ? '<div class="tableWrap" style="margin-top:14px"><table><thead><tr><th>Session</th><th>Term</th><th>Dates</th><th>Actions</th></tr></thead><tbody>' +
+    DB.sessions.map(function(se){
+      return "<tr><td><strong>" + esc(se.name) + "</strong>" + (cur && cur.id === se.id ? ' <span class="chip good">Current</span>' : "") +
+        "</td><td>" + esc(se.term) + "</td><td>" + esc(fmtDate(se.start)) + " to " + esc(fmtDate(se.end)) +
+        '</td><td><div class="actions">' +
+        '<button class="btn smallBtn plain" data-action="edit" data-kind="session" data-id="' + esc(se.id) + '">Edit</button>' +
+        '<button class="btn smallBtn danger" data-action="delete" data-kind="session" data-id="' + esc(se.id) + '">Delete</button>' +
+        "</div></td></tr>";
+    }).join("") + "</tbody></table></div>" : emptyBox("No session yet.");
+  html += "</div></div>";
+  return html;
+}
+
+/* ---------- Fees ---------- */
+function viewFees(){
+  var edit = UI.editFee ? byId(DB.fees, UI.editFee) : null;
+  var f = edit || {};
+  var cur = currentSession();
+  var list = DB.fees.filter(function(x){ return !UI.feeClass || x.classId === UI.feeClass; })
+    .sort(function(a,b){ return className(a.classId).localeCompare(className(b.classId)) || a.name.localeCompare(b.name); });
+  var html = pageHead("Fees", "Fee items for each class and term.");
+  html += '<div class="card"><h3>' + (edit ? "Edit fee item" : "Add fee item") + '</h3>' +
+    '<form data-form="fee"><div class="grid grid3">' +
+    field("Class", '<select name="classId" required>' + options(DB.classes, f.classId, function(c){ return c.name; }, "Select class") + "</select>") +
+    field("Fee item", '<input name="name" required list="feeNames" value="' + esc(f.name || "") + '" placeholder="Tuition">' +
+      '<datalist id="feeNames">' + FEE_NAMES.map(function(n){ return '<option value="' + esc(n) + '">'; }).join("") + "</datalist>") +
+    field("Amount", '<input name="amount" type="number" min="0" step="0.01" required value="' + esc(f.amount != null ? f.amount : "") + '" placeholder="50000">') +
+    field("Session", '<input name="session" value="' + esc(f.session || (cur ? cur.name : "")) + '" placeholder="2026/2027">') +
+    field("Term", '<select name="term">' + options(TERMS, f.term || (cur ? cur.term : "First Term")) + "</select>") +
+    '</div><div class="actions"><button class="btn" type="submit">' + (edit ? "Save fee" : "Add fee") + "</button>" +
+    (edit ? '<button class="btn secondary" type="button" data-action="cancelEdit" data-kind="fee">Cancel</button>' : "") +
+    "</div></form>" +
+    (DB.classes.length ? "" : '<div class="msg info">Add a class first, then set fees for the class.</div>') + "</div>";
+  html += '<div class="toolbar"><select data-filter="feeClass">' +
+    options(DB.classes, UI.feeClass, function(c){ return c.name; }, "All classes") + "</select></div>";
+  html += '<div class="card"><h3>Fee items</h3>' + (list.length ?
+    '<div class="tableWrap"><table><thead><tr><th>Class</th><th>Item</th><th>Session</th><th>Term</th><th class="num">Amount</th><th>Actions</th></tr></thead><tbody>' +
+    list.map(function(x){
+      return "<tr><td>" + esc(className(x.classId)) + "</td><td><strong>" + esc(x.name) + "</strong></td><td>" + esc(x.session || "") +
+        "</td><td>" + esc(x.term || "") + '</td><td class="num">' + money(x.amount) + '</td><td><div class="actions">' +
+        '<button class="btn smallBtn plain" data-action="edit" data-kind="fee" data-id="' + esc(x.id) + '">Edit</button>' +
+        '<button class="btn smallBtn danger" data-action="delete" data-kind="fee" data-id="' + esc(x.id) + '">Delete</button>' +
+        "</div></td></tr>";
+    }).join("") + "</tbody></table></div>" : emptyBox("No fee item found.")) + "</div>";
+  if(UI.feeClass){
+    var sum = list.reduce(function(a,x){ return a + num(x.amount); }, 0);
+    html += '<div class="msg info">Total fees for ' + esc(className(UI.feeClass)) + ": " + money(sum) + " per student.</div>";
+  }
+  return html;
+}
+/* ---------- Invoices ---------- */
+function feesForClass(classId, session, term){
+  return DB.fees.filter(function(f){
+    return f.classId === classId &&
+      (!f.session || !session || f.session === session) &&
+      (!f.term || !term || f.term === term);
+  });
+}
+function nextNumber(kind){
+  var year = new Date().getFullYear();
+  var seq = DB.counters[kind] || 1;
+  DB.counters[kind] = seq + 1;
+  var prefix = kind === "invoice" ? "INV" : "RCT";
+  return prefix + "/" + year + "/" + String(seq).padStart(4,"0");
+}
+function createInvoice(student, opts){
+  var items = feesForClass(student.classId, opts.session, opts.term)
+    .map(function(f){ return {name:f.name, amount:num(f.amount)}; });
+  if(!items.length) return null;
+  var inv = {
+    id:uid(), number:nextNumber("invoice"), studentId:student.id, classId:student.classId,
+    arm:student.arm || "", session:opts.session, term:opts.term,
+    issueDate:opts.issueDate, dueDate:opts.dueDate, items:items,
+    discount:num(opts.discount), scholarship:num(opts.scholarship), waiver:num(opts.waiver),
+    arrears:num(opts.arrears), instalmentNote:opts.instalmentNote || "", notes:opts.notes || ""
+  };
+  DB.invoices.unshift(inv);
+  return inv;
+}
+function viewInvoices(){
+  var cur = currentSession();
+  var q = UI.invoiceSearch.toLowerCase();
+  var list = DB.invoices.map(function(inv){ return {inv:inv, calc:invoiceCalc(inv)}; }).filter(function(x){
+    if(UI.invoiceStatus && x.calc.status !== UI.invoiceStatus) return false;
+    if(!q) return true;
+    return [x.inv.number, studentName(x.inv.studentId), className(x.inv.classId), x.calc.status]
+      .join(" ").toLowerCase().indexOf(q) >= 0;
+  });
+  var html = pageHead("Invoices", "Generate invoices and track payment status.");
+  if(UI.viewInvoice){
+    var detail = byId(DB.invoices, UI.viewInvoice);
+    if(detail) html += invoiceDetail(detail);
+  }
+  html += '<div class="card"><h3>Generate invoice</h3><form data-form="invoice"><div class="grid grid3">' +
+    field("Generate for", '<select data-filter="invoiceMode">' +
+      options([{id:"student"},{id:"class"}], UI.invoiceMode, function(x){ return x.id === "student" ? "One student" : "Whole class"; }) + "</select>");
+  if(UI.invoiceMode === "class"){
+    html += field("Class", '<select name="classId" required>' + options(DB.classes, "", function(c){ return c.name; }, "Select class") + "</select>") +
+      field("Arm", '<input name="arm" placeholder="Leave blank for all arms">');
+  } else {
+    html += field("Student", '<select name="studentId" required>' +
+      options(DB.students, "", function(st){ return st.name + " · " + className(st.classId); }, "Select student") + "</select>");
+  }
+  html += field("Session", '<input name="session" value="' + esc(cur ? cur.name : "") + '" placeholder="2026/2027">') +
+    field("Term", '<select name="term">' + options(TERMS, cur ? cur.term : "First Term") + "</select>") +
+    field("Issue date", '<input name="issueDate" type="date" value="' + todayISO() + '">') +
+    field("Due date", '<input name="dueDate" type="date" value="' + offsetISO(14) + '">') +
+    field("Discount", '<input name="discount" type="number" min="0" step="0.01" value="0">') +
+    field("Scholarship", '<input name="scholarship" type="number" min="0" step="0.01" value="0">') +
+    field("Waiver", '<input name="waiver" type="number" min="0" step="0.01" value="0">') +
+    field("Arrears carried", '<input name="arrears" type="number" min="0" step="0.01" value="0">') +
+    field("Instalment plan note", '<input name="instalmentNote" placeholder="Example: Pay in two parts">') +
+    '</div><p class="muted">Fee items come from the Fees page for the student class, session and term. Discount, scholarship, waiver and arrears apply to each invoice created.</p>' +
+    '<button class="btn" type="submit">Generate invoice</button></form></div>';
+  html += '<div class="toolbar"><div class="grow"><input data-search="invoiceSearch" value="' + esc(UI.invoiceSearch) +
+    '" placeholder="Search invoice, student or class"></div>' +
+    '<select data-filter="invoiceStatus">' + options(["Paid","Part paid","Unpaid","Overdue"], UI.invoiceStatus, null, "All status") + "</select></div>";
+  html += '<div class="card"><h3>Invoice list</h3>' + (list.length ?
+    '<div class="tableWrap"><table><thead><tr><th>Invoice</th><th>Student</th><th>Term</th><th class="num">Total</th><th class="num">Paid</th><th class="num">Balance</th><th>Status</th><th>Actions</th></tr></thead><tbody>' +
+    list.map(function(x){
+      var inv = x.inv, c = x.calc;
+      return "<tr><td><strong>" + esc(inv.number) + '</strong><div class="muted">Due ' + esc(fmtDate(inv.dueDate)) + "</div></td>" +
+        "<td>" + esc(studentName(inv.studentId)) + '<div class="muted">' + esc(className(inv.classId)) + (inv.arm ? " " + esc(inv.arm) : "") + "</div></td>" +
+        "<td>" + esc(inv.term || "") + '<div class="muted">' + esc(inv.session || "") + "</div></td>" +
+        '<td class="num">' + money(c.total) + '</td><td class="num">' + money(c.paid) + '</td><td class="num"><strong>' + money(c.balance) + "</strong></td>" +
+        "<td>" + statusChip(c.status) + '</td><td><div class="actions">' +
+        '<button class="btn smallBtn secondary" data-action="viewInvoice" data-id="' + esc(inv.id) + '">View</button>' +
+        payButton(inv, c, "smallBtn", "Pay online") +
+        (c.balance > 0 ? '<button class="btn smallBtn plain" data-action="recordPayment" data-id="' + esc(inv.id) + '">Record payment</button>' : "") +
+        '<button class="btn smallBtn plain" data-action="printInvoice" data-id="' + esc(inv.id) + '">Print</button>' +
+        '<button class="btn smallBtn danger" data-action="delete" data-kind="invoice" data-id="' + esc(inv.id) + '">Delete</button>' +
+        "</div></td></tr>";
+    }).join("") + "</tbody></table></div>" : emptyBox("No invoice found.")) + "</div>";
+  return html;
+}
+function paymentDetailsHtml(inv){
+  var st = DB.settings;
+  var html = '<div class="payBox"><h3 style="margin:0 0 8px">Payment details</h3>';
+  if(st.bankName || st.bankAccount){
+    html += "<p style='margin:4px 0'>Bank: <strong>" + esc(st.bankName || "") + "</strong><br>Account number: <strong>" +
+      esc(st.bankAccount || "") + "</strong><br>Account name: <strong>" + esc(st.bankHolder || st.name || "") + "</strong></p>";
+  } else {
+    html += '<p class="muted" style="margin:4px 0">Add school bank details in Settings, then Payments.</p>';
+  }
+  html += '<p style="margin:8px 0 4px">Quote this reference when you pay: <strong>' + esc(inv.number) + "</strong></p>";
+  if(st.paystackLink){
+    html += '<p style="margin:4px 0">School payment page: <a href="' + esc(st.paystackLink) + '" target="_blank" rel="noopener">' + esc(st.paystackLink) + "</a></p>";
+  }
+  html += '<p class="muted" style="margin:8px 0 0">Parent fees go directly to the school bank account.</p></div>';
+  return html;
+}
+function invoiceDetail(inv){
+  var c = invoiceCalc(inv);
+  var st = studentOf(inv.studentId) || {};
+  var html = '<div class="card"><div class="row between"><div><h3>Invoice ' + esc(inv.number) + '</h3>' +
+    '<p class="muted" style="margin:0">' + esc(studentName(inv.studentId)) + " · " + esc(className(inv.classId)) +
+    (inv.arm ? " " + esc(inv.arm) : "") + " · " + esc(inv.term || "") + " · " + esc(inv.session || "") + "</p></div>" +
+    statusChip(c.status) + "</div>";
+  if(UI.invoiceMsg) html += '<div class="msg info">' + esc(UI.invoiceMsg) + "</div>";
+  html += '<div class="tableWrap" style="margin-top:12px"><table><thead><tr><th>Item</th><th class="num">Amount</th></tr></thead><tbody>' +
+    (inv.items || []).map(function(i){
+      return "<tr><td>" + esc(i.name) + '</td><td class="num">' + money(i.amount) + "</td></tr>";
+    }).join("") + "</tbody></table></div>";
+  html += '<div class="totals" style="margin-top:12px">' +
+    totalRow("Items total", money(c.itemsTotal)) +
+    (num(inv.arrears) ? totalRow("Arrears carried", money(inv.arrears)) : "") +
+    (num(inv.discount) ? totalRow("Discount", "(" + money(inv.discount) + ")") : "") +
+    (num(inv.scholarship) ? totalRow("Scholarship", "(" + money(inv.scholarship) + ")") : "") +
+    (num(inv.waiver) ? totalRow("Waiver", "(" + money(inv.waiver) + ")") : "") +
+    totalRow("Total", money(c.total)) + totalRow("Paid", money(c.paid)) +
+    '<div class="row grand"><span>Balance</span><span>' + money(c.balance) + "</span></div></div>";
+  html += '<p class="muted">Issued ' + esc(fmtDate(inv.issueDate)) + " · Due " + esc(fmtDate(inv.dueDate)) +
+    (inv.instalmentNote ? " · Instalment plan: " + esc(inv.instalmentNote) : "") +
+    (st.parentName ? " · Parent: " + esc(st.parentName) : "") + "</p>";
+  html += paymentDetailsHtml(inv);
+  var pendingPay = pendingPaymentFor(inv.id);
+  if(pendingPay){
+    html += '<div class="msg info">Online payment pending verification. Reference: ' + esc(pendingPay.reference || "not recorded") +
+      ". Do not pay again. Tap Check payment status for guidance. The bursar approves or rejects it in Payments.</div>";
+  }
+  html += '<div class="actions" style="margin-top:14px">' +
+    payButton(inv, c, "", "Pay " + money0(c.balance) + " online") +
+    (c.balance > 0 ? '<button class="btn secondary" data-action="recordPayment" data-id="' + esc(inv.id) + '">Record payment</button>' : "") +
+    '<button class="btn plain" data-action="printInvoice" data-id="' + esc(inv.id) + '">Print invoice</button>' +
+    '<button class="btn plain" data-action="closeInvoice">Close</button></div></div>';
+  return html;
+}
+function totalRow(label, value){
+  return '<div class="row"><span>' + esc(label) + "</span><span>" + esc(value) + "</span></div>";
+}
+
+
+/* ---------- Parent payment safety ---------- */
+function normRef(ref){ return String(ref || "").trim().toLowerCase(); }
+function paymentWithReference(ref, exceptId){
+  var target = normRef(ref);
+  if(!target) return null;
+  return DB.payments.find(function(pay){
+    return pay.id !== exceptId && normRef(pay.reference) === target;
+  }) || null;
+}
+function pendingPaymentFor(invoiceId){
+  return DB.payments.find(function(pay){
+    return pay.invoiceId === invoiceId && pay.status === "Pending verification";
+  }) || null;
+}
+function payButton(inv, calc, cls, label){
+  if(calc.balance <= 0) return "";
+  if(pendingPaymentFor(inv.id)){
+    return '<button class="btn ' + cls + ' secondary" data-action="checkPayStatus" data-id="' + esc(inv.id) + '">Check payment status</button>';
+  }
+  return '<button class="btn ' + cls + '" data-action="payOnline" data-id="' + esc(inv.id) + '">' + esc(label) + "</button>";
+}
+function showPaymentStatusGuidance(invoiceId){
+  var inv = byId(DB.invoices, invoiceId);
+  if(!inv) return;
+  UI.viewInvoice = inv.id; view = "invoices";
+  var pending = pendingPaymentFor(inv.id);
+  var attempt = DB.paymentAttempts[inv.id];
+  if(pending){
+    UI.invoiceMsg = "Payment for invoice " + inv.number + " is pending verification. Reference: " +
+      (pending.reference || "not recorded") + ". Do not pay again. The bursar will approve or reject it in Payments after checking Paystack or the bank alert.";
+  } else if(attempt && attempt.reference){
+    UI.invoiceMsg = "A payment was started for invoice " + inv.number + ". Reference: " + attempt.reference +
+      ". If money left your account or network cut off, do not pay again. Ask the bursar to check payment status in Paystack first. " +
+      "Paying again from here reuses this same reference, so there is no double deduction.";
+  } else {
+    UI.invoiceMsg = "No online payment is pending for invoice " + inv.number + ". You can pay online once from here.";
+  }
+  render(); window.scrollTo(0,0);
+}
+
+/* ---------- Paystack checkout ---------- */
+function loadPaystack(done, fail){
+  if(window.PaystackPop){ done(); return; }
+  var script = document.createElement("script");
+  script.src = "https://js.paystack.co/v1/inline.js";
+  script.onload = function(){ if(window.PaystackPop) done(); else fail(); };
+  script.onerror = fail;
+  document.head.appendChild(script);
+}
+function endCheckout(invoiceId){
+  delete checkoutInFlight[invoiceId];
+  document.querySelectorAll('[data-action="payOnline"][data-id="' + invoiceId + '"]').forEach(function(btn){
+    btn.disabled = false;
+  });
+}
+function startCheckout(invoiceId){
+  if(checkoutInFlight[invoiceId]) return;
+  var inv = byId(DB.invoices, invoiceId);
+  if(!inv) return;
+  checkoutInFlight[invoiceId] = true;
+  document.querySelectorAll('[data-action="payOnline"][data-id="' + invoiceId + '"]').forEach(function(btn){
+    btn.disabled = true;
+  });
+  var c = invoiceCalc(inv);
+  UI.viewInvoice = inv.id; view = "invoices";
+  if(c.balance <= 0){ UI.invoiceMsg = "This invoice is already paid."; endCheckout(invoiceId); render(); return; }
+  if(pendingPaymentFor(inv.id)){
+    endCheckout(invoiceId);
+    showPaymentStatusGuidance(inv.id);
+    return;
+  }
+  var key = String(DB.settings.paystackPublicKey || "").trim();
+  if(!key || !navigator.onLine){
+    UI.invoiceMsg = !key
+      ? "Online card payment is not set up yet. Please pay with the bank details or school payment page below, and quote the invoice reference."
+      : "You appear to be offline. If money already left your account, do not pay again. Check payment status first when network returns.";
+    endCheckout(invoiceId); render(); window.scrollTo(0,0); return;
+  }
+  if(!/^pk_(live|test)_[A-Za-z0-9]+$/.test(key)){
+    UI.invoiceMsg = "The school public key looks wrong. Check it in Settings, then Payments. Please use the bank details below for now.";
+    endCheckout(invoiceId); render(); window.scrollTo(0,0); return;
+  }
+  var student = studentOf(inv.studentId) || {};
+  var email = String(student.parentEmail || DB.settings.email || "").trim();
+  if(!email){
+    email = String(window.prompt("Enter parent email for the payment receipt") || "").trim();
+    if(!email){ UI.invoiceMsg = "An email is needed for online payment. Please use the bank details below."; endCheckout(invoiceId); render(); return; }
+  }
+  var amount = Math.round(c.balance * 100);
+  var attempt = DB.paymentAttempts[inv.id];
+  var reference;
+  if(attempt && attempt.reference && attempt.amount === amount && !paymentWithReference(attempt.reference)){
+    reference = attempt.reference;
+  } else {
+    reference = inv.number.replace(/[^A-Za-z0-9]/g,"_") + "_" + Date.now().toString(36) + uid().slice(0,6);
+    DB.paymentAttempts[inv.id] = {reference:reference, amount:amount, balance:c.balance, at:new Date().toISOString(), state:"started"};
+    saveDB();
+  }
+  toast("Opening secure checkout");
+  loadPaystack(function(){
+    var handler = window.PaystackPop.setup({
+      key:key, email:email, amount:amount, ref:reference, currency:"NGN",
+      metadata:{custom_fields:[
+        {display_name:"Invoice", variable_name:"invoice", value:inv.number},
+        {display_name:"Student", variable_name:"student", value:studentName(inv.studentId)},
+        {display_name:"School code", variable_name:"school_code", value:activation.school_code}
+      ]},
+      callback:function(response){
+        var ref = (response && response.reference) || reference;
+        endCheckout(inv.id);
+        if(paymentWithReference(ref)){
+          UI.invoiceMsg = "This payment reference is already recorded. Do not pay again. Tap Check payment status for guidance.";
+          render(); window.scrollTo(0,0);
+          return;
+        }
+        DB.payments.unshift({
+          id:uid(), number:nextNumber("receipt"), invoiceId:inv.id, studentId:inv.studentId,
+          amount:c.balance, method:"Paystack checkout", type:"Payment", reference:ref,
+          date:todayISO(), matched:false, status:"Pending verification",
+          note:"Awaiting bursar verification"
+        });
+        DB.paymentAttempts[inv.id] = {reference:ref, amount:amount, balance:c.balance, at:new Date().toISOString(), state:"recorded"};
+        audit("Online payment pending", inv.number + " · " + ref);
+        saveDB();
+        UI.invoiceMsg = "Payment received and recorded as pending verification. Reference: " + ref +
+          ". Do not pay again. The bursar will approve or reject it in Payments after checking Paystack or the bank alert.";
+        render(); window.scrollTo(0,0);
+      },
+      onClose:function(){
+        endCheckout(inv.id);
+        if(paymentWithReference(reference)) return;
+        UI.invoiceMsg = "Checkout closed and no payment was recorded here. Reference: " + reference +
+          ". If money left your account or network cut off, do not pay again. Ask the bursar to check payment status in Paystack first. " +
+          "Paying again from here reuses this same reference, so there is no double deduction.";
+        render(); window.scrollTo(0,0);
+      }
+    });
+    handler.openIframe();
+  }, function(){
+    endCheckout(inv.id);
+    UI.invoiceMsg = "Checkout could not load. Reference: " + reference +
+      ". If money left your account, do not pay again. Check payment status first, or use the bank details below and quote the invoice reference.";
+    render(); window.scrollTo(0,0);
+  });
+}
+
+/* ---------- Payments ---------- */
+function paymentStatusChip(p){
+  if(p.status === "Pending verification") return '<span class="chip warn">Pending verification</span>';
+  if(p.status === "Rejected") return '<span class="chip bad">Rejected</span>';
+  return '<span class="chip good">Verified</span>';
+}
+function viewPayments(){
+  var q = UI.paymentSearch.toLowerCase();
+  var pending = DB.payments.filter(function(p){ return p.status === "Pending verification"; });
+  var list = DB.payments.filter(function(p){
+    if(UI.paymentStatus && (p.status || "Verified") !== UI.paymentStatus) return false;
+    if(!q) return true;
+    var inv = byId(DB.invoices, p.invoiceId);
+    return [p.number, p.reference, p.method, p.type, studentName(p.studentId), inv ? inv.number : ""]
+      .join(" ").toLowerCase().indexOf(q) >= 0;
+  }).sort(function(a,b){ return String(b.date).localeCompare(String(a.date)); });
+  var openInvoices = DB.invoices.filter(function(inv){ return invoiceCalc(inv).balance > 0; });
+  var allInvoices = DB.invoices.slice();
+  var html = pageHead("Payments", "Record cash, POS, bank transfer and school Paystack payments.");
+  if(pending.length){
+    html += '<div class="msg info">' + pending.length + " online payment" + (pending.length === 1 ? "" : "s") +
+      " pending verification. Approve or reject each one below after checking your Paystack dashboard or bank alert.</div>";
+  }
+  html += '<div class="card"><h3>Record payment</h3><form data-form="payment"><div class="grid grid3">' +
+    field("Invoice", '<select name="invoiceId" required data-filter="payInvoice">' +
+      options(allInvoices, UI.payInvoice, function(inv){
+        return inv.number + " · " + studentName(inv.studentId) + " · Balance " + money0(invoiceCalc(inv).balance);
+      }, "Select invoice") + "</select>") +
+    field("Amount", '<input name="amount" type="number" step="0.01" required value="' + esc(UI.payAmount) + '" placeholder="20000">') +
+    field("Type", '<select name="type">' + options(PAY_TYPES, "Payment") + "</select>") +
+    field("Method", '<select name="method">' + options(METHODS, "Cash") + "</select>") +
+    field("Reference", '<input name="reference" placeholder="Transfer or POS reference">') +
+    field("Date", '<input name="date" type="date" value="' + todayISO() + '">') +
+    field("Note", '<input name="note" placeholder="Optional note">') +
+    '</div><p class="muted">Part payments are welcome. Refund and reversal reduce the paid amount. Adjustment can be a positive or negative amount. ' +
+    (openInvoices.length ? openInvoices.length + " invoice" + (openInvoices.length === 1 ? " has" : "s have") + " a balance." : "No invoice has a balance.") +
+    '</p><button class="btn" type="submit">Save payment</button></form></div>';
+  html += '<div class="toolbar"><div class="grow"><input data-search="paymentSearch" value="' + esc(UI.paymentSearch) +
+    '" placeholder="Search paid records by student, receipt or reference"></div>' +
+    '<select data-filter="paymentStatus">' + options(["Verified","Pending verification","Rejected"], UI.paymentStatus, null, "All payment status") + "</select></div>";
+  html += '<div class="card"><h3>Payment records</h3>' + (list.length ?
+    '<div class="tableWrap"><table><thead><tr><th>Receipt</th><th>Student</th><th>Type</th><th>Method</th><th class="num">Amount</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead><tbody>' +
+    list.map(function(p){
+      var inv = byId(DB.invoices, p.invoiceId);
+      return "<tr><td><strong>" + esc(p.number) + '</strong><div class="muted">' + esc(p.reference || "No reference") + "</div></td>" +
+        "<td>" + esc(studentName(p.studentId)) + '<div class="muted">' + esc(inv ? inv.number : "") + "</div></td>" +
+        "<td>" + esc(p.type) + "</td><td>" + esc(p.method) + '</td><td class="num">' + money(signedPayment(p)) + "</td>" +
+        "<td>" + esc(fmtDate(p.date)) + "</td><td>" + paymentStatusChip(p) + '</td><td><div class="actions">' +
+        (p.status === "Pending verification"
+          ? '<button class="btn smallBtn" data-action="verifyPayment" data-id="' + esc(p.id) + '">Approve</button>' +
+            '<button class="btn smallBtn danger" data-action="rejectPayment" data-id="' + esc(p.id) + '">Reject</button>' : "") +
+        '<button class="btn smallBtn secondary" data-action="printReceipt" data-id="' + esc(p.id) + '">Receipt</button>' +
+        '<button class="btn smallBtn danger" data-action="delete" data-kind="payment" data-id="' + esc(p.id) + '">Delete</button>' +
+        "</div></td></tr>";
+    }).join("") + "</tbody></table></div>" : emptyBox("No payment found.")) + "</div>";
+  return html;
+}
+
+/* ---------- Owing and reminders ---------- */
+function ageingBucket(days){
+  if(days <= 0) return "Current";
+  if(days <= 30) return "1 to 30 days";
+  if(days <= 60) return "31 to 60 days";
+  if(days <= 90) return "61 to 90 days";
+  return "Over 90 days";
+}
+function owingRows(){
+  return DB.invoices.map(function(inv){ return {inv:inv, calc:invoiceCalc(inv)}; })
+    .filter(function(x){ return x.calc.balance > 0; })
+    .sort(function(a,b){ return b.calc.overdueDays - a.calc.overdueDays || b.calc.balance - a.calc.balance; });
+}
+function viewOwing(){
+  var rows = owingRows().filter(function(x){
+    return !UI.owingBucket || ageingBucket(x.calc.overdueDays) === UI.owingBucket;
+  });
+  var buckets = ["Current","1 to 30 days","31 to 60 days","61 to 90 days","Over 90 days"];
+  var html = pageHead("Owing", "Balances still to collect, grouped by age.");
+  html += '<div class="grid grid5">' + buckets.map(function(b){
+    var sum = owingRows().filter(function(x){ return ageingBucket(x.calc.overdueDays) === b; })
+      .reduce(function(s,x){ return s + x.calc.balance; }, 0);
+    return stat(b, money0(sum), "Owing");
+  }).join("") + "</div>";
+  html += '<div class="toolbar" style="margin-top:16px"><select data-filter="owingBucket">' +
+    options(buckets, UI.owingBucket, null, "All ages") + "</select>" +
+    '<button class="btn secondary" data-action="go" data-view="reminders">Open reminders</button></div>';
+  html += '<div class="card"><h3>Owing list</h3>' + (rows.length ?
+    '<div class="tableWrap"><table><thead><tr><th>Student</th><th>Invoice</th><th>Due date</th><th>Age</th><th class="num">Balance</th><th>Status</th><th>Actions</th></tr></thead><tbody>' +
+    rows.map(function(x){
+      return "<tr><td><strong>" + esc(studentName(x.inv.studentId)) + '</strong><div class="muted">' + esc(className(x.inv.classId)) + "</div></td>" +
+        "<td>" + esc(x.inv.number) + "</td><td>" + esc(fmtDate(x.inv.dueDate)) + "</td>" +
+        "<td>" + esc(ageingBucket(x.calc.overdueDays)) + (x.calc.overdueDays ? '<div class="muted">' + x.calc.overdueDays + " days overdue</div>" : "") + "</td>" +
+        '<td class="num"><strong>' + money(x.calc.balance) + "</strong></td><td>" + statusChip(x.calc.status) + '</td>' +
+        '<td><div class="actions">' + payButton(x.inv, x.calc, "smallBtn", "Pay online") +
+        '<button class="btn smallBtn secondary" data-action="recordPayment" data-id="' + esc(x.inv.id) + '">Record payment</button></div></td></tr>';
+    }).join("") + "</tbody></table></div>" : emptyBox("No owing balance. Well done.")) + "</div>";
+  return html;
+}
+function reminderGroups(){
+  var map = {};
+  owingRows().forEach(function(x){
+    var id = x.inv.studentId;
+    if(!map[id]) map[id] = {student:studentOf(id), balance:0, invoices:[], earliestDue:x.inv.dueDate};
+    map[id].balance += x.calc.balance;
+    map[id].invoices.push(x.inv);
+    if(x.inv.dueDate && (!map[id].earliestDue || x.inv.dueDate < map[id].earliestDue)) map[id].earliestDue = x.inv.dueDate;
+  });
+  return Object.keys(map).map(function(k){ return map[k]; })
+    .filter(function(g){ return g.student; })
+    .sort(function(a,b){ return b.balance - a.balance; });
+}
+function reminderText(g){
+  var st = g.student;
+  var school = DB.settings.name || "your school";
+  var refs = g.invoices.map(function(i){ return i.number; }).join(", ");
+  var first = g.invoices[0];
+  return "Hello " + (st.parentName || "parent") + ". This is " + school + ". " + st.name +
+    " in " + className(st.classId) + (st.arm ? " " + st.arm : "") + " has a balance of " + money(g.balance) +
+    " for " + (first.term || "this term") + (first.session ? " " + first.session : "") +
+    ". Invoice reference: " + refs + ". Due date: " + fmtDate(g.earliestDue) +
+    ". Please pay and quote the invoice reference. Thank you.";
+}
+function whatsAppNumber(phone){
+  var digits = String(phone || "").replace(/\D/g,"");
+  if(digits.indexOf("234") === 0) return digits;
+  if(digits.indexOf("0") === 0) return "234" + digits.slice(1);
+  if(digits.length === 10) return "234" + digits;
+  return digits;
+}
+function viewReminders(){
+  var q = UI.reminderSearch.toLowerCase();
+  var groups = reminderGroups().filter(function(g){
+    return !q || g.student.name.toLowerCase().indexOf(q) >= 0;
+  });
+  var html = pageHead("Reminders", "Copy a message, or open WhatsApp or email for each owing student.");
+  html += '<div class="toolbar"><div class="grow"><input data-search="reminderSearch" value="' + esc(UI.reminderSearch) +
+    '" placeholder="Search student"></div></div>';
+  if(!groups.length) return html + '<div class="card">' + emptyBox("No owing student to remind.") + "</div>";
+  html += groups.map(function(g){
+    var st = g.student, text = reminderText(g);
+    var wa = whatsAppNumber(st.parentPhone);
+    var subject = "School fees balance for " + st.name;
+    return '<div class="card"><div class="row between"><div><h3>' + esc(st.name) + '</h3><p class="muted" style="margin:0">' +
+      esc(className(st.classId)) + (st.arm ? " " + esc(st.arm) : "") + " · Parent: " + esc(st.parentName || "Not set") +
+      " · " + esc(st.parentPhone || "No phone") + '</p></div><div style="text-align:right"><strong>' + money(g.balance) +
+      '</strong><div class="muted">Due ' + esc(fmtDate(g.earliestDue)) + "</div></div></div>" +
+      '<p class="small" style="background:var(--soft);border-radius:10px;padding:12px">' + esc(text) + '</p>' +
+      '<div class="actions"><button class="btn smallBtn secondary" data-action="copyReminder" data-id="' + esc(st.id) + '">Copy text</button>' +
+      (wa ? '<a class="btn smallBtn" href="https://wa.me/' + esc(wa) + "?text=" + encodeURIComponent(text) + '" target="_blank" rel="noopener">WhatsApp</a>'
+          : '<span class="chip">No phone</span>') +
+      (st.parentEmail ? '<a class="btn smallBtn plain" href="mailto:' + esc(st.parentEmail) + "?subject=" + encodeURIComponent(subject) +
+          "&body=" + encodeURIComponent(text) + '">Email</a>' : '<span class="chip">No email</span>') +
+      "</div></div>";
+  }).join("");
+  return html;
+}
+
+/* ---------- Statements ---------- */
+function viewStatements(){
+  var html = pageHead("Statements", "Full fee history for one student.");
+  html += '<div class="card"><div class="toolbar" style="margin:0"><div class="grow">' +
+    '<select data-filter="statementStudent">' +
+    options(DB.students, UI.statementStudent, function(st){ return st.name + " · " + className(st.classId); }, "Select student") +
+    "</select></div>" +
+    (UI.statementStudent ? '<button class="btn" data-action="printStatement" data-id="' + esc(UI.statementStudent) + '">Print statement</button>' : "") +
+    "</div></div>";
+  if(!UI.statementStudent) return html + '<div class="card">' + emptyBox("Select a student to see the statement.") + "</div>";
+  html += '<div class="card">' + statementHtml(UI.statementStudent) + "</div>";
+  return html;
+}
+function statementHtml(studentId){
+  var st = studentOf(studentId);
+  if(!st) return emptyBox("Student not found.");
+  var invoices = DB.invoices.filter(function(i){ return i.studentId === studentId; });
+  var payments = DB.payments.filter(function(p){ return p.studentId === studentId && isCounted(p); })
+    .sort(function(a,b){ return String(a.date).localeCompare(String(b.date)); });
+  var invoiced = invoices.reduce(function(s,i){ return s + invoiceCalc(i).total; }, 0);
+  var paid = payments.reduce(function(s,p){ return s + signedPayment(p); }, 0);
+  var balance = invoices.reduce(function(s,i){ return s + Math.max(0, invoiceCalc(i).balance); }, 0);
+  var html = "<h3>" + esc(st.name) + '</h3><p class="muted">' + esc(className(st.classId)) + (st.arm ? " " + esc(st.arm) : "") +
+    (st.admissionNo ? " · Admission " + esc(st.admissionNo) : "") +
+    (st.parentName ? " · Parent: " + esc(st.parentName) : "") + "</p>";
+  html += '<div class="grid grid3">' + stat("Invoiced", money0(invoiced), invoices.length + " invoices") +
+    stat("Paid", money0(paid), payments.length + " payments") + stat("Balance", money0(balance), "Still owing") + "</div>";
+  html += '<h3 style="margin-top:18px">Invoices</h3>' + (invoices.length ?
+    '<div class="tableWrap"><table><thead><tr><th>Invoice</th><th>Term</th><th class="num">Total</th><th class="num">Paid</th><th class="num">Balance</th><th>Status</th></tr></thead><tbody>' +
+    invoices.map(function(inv){
+      var c = invoiceCalc(inv);
+      return "<tr><td>" + esc(inv.number) + "</td><td>" + esc(inv.term || "") + " " + esc(inv.session || "") +
+        '</td><td class="num">' + money(c.total) + '</td><td class="num">' + money(c.paid) + '</td><td class="num">' + money(c.balance) +
+        "</td><td>" + statusChip(c.status) + "</td></tr>";
+    }).join("") + "</tbody></table></div>" : emptyBox("No invoice for this student."));
+  html += '<h3 style="margin-top:18px">Payments</h3>' + (payments.length ?
+    '<div class="tableWrap"><table><thead><tr><th>Receipt</th><th>Date</th><th>Method</th><th>Reference</th><th class="num">Amount</th></tr></thead><tbody>' +
+    payments.map(function(p){
+      return "<tr><td>" + esc(p.number) + "</td><td>" + esc(fmtDate(p.date)) + "</td><td>" + esc(p.method) +
+        "</td><td>" + esc(p.reference || "") + '</td><td class="num">' + money(signedPayment(p)) + "</td></tr>";
+    }).join("") + "</tbody></table></div>" : emptyBox("No verified payment for this student."));
+  return html;
+}
+/* ---------- Reports ---------- */
+function reportData(kind){
+  if(kind === "daily"){
+    var map = {};
+    DB.payments.filter(isCounted).forEach(function(p){
+      if(!map[p.date]) map[p.date] = {date:p.date, count:0, total:0};
+      map[p.date].count++; map[p.date].total += signedPayment(p);
+    });
+    return Object.keys(map).sort().reverse().map(function(k){ return map[k]; });
+  }
+  if(kind === "class"){
+    return DB.classes.map(function(cl){
+      var invs = DB.invoices.filter(function(i){ return i.classId === cl.id; });
+      var invoiced = invs.reduce(function(s,i){ return s + invoiceCalc(i).total; }, 0);
+      var owing = invs.reduce(function(s,i){ return s + Math.max(0, invoiceCalc(i).balance); }, 0);
+      var collected = DB.payments.filter(function(p){
+        var inv = byId(DB.invoices,p.invoiceId); return isCounted(p) && inv && inv.classId === cl.id;
+      }).reduce(function(s,p){ return s + signedPayment(p); }, 0);
+      return {name:cl.name, students:DB.students.filter(function(s){ return s.classId === cl.id; }).length,
+              invoiced:invoiced, collected:collected, owing:owing};
+    });
+  }
+  if(kind === "method"){
+    var m = {};
+    DB.payments.filter(isCounted).forEach(function(p){
+      if(!m[p.method]) m[p.method] = {method:p.method, count:0, total:0};
+      m[p.method].count++; m[p.method].total += signedPayment(p);
+    });
+    return Object.keys(m).map(function(k){ return m[k]; });
+  }
+  return reminderGroups().map(function(g){
+    return {student:g.student.name, className:className(g.student.classId), parent:g.student.parentName || "",
+            phone:g.student.parentPhone || "", balance:g.balance, due:g.earliestDue};
+  });
+}
+function reportTable(kind){
+  var rows = reportData(kind);
+  if(!rows.length) return emptyBox("No data yet.");
+  if(kind === "daily") return tableHtml(["Date","Payments","Collected"], rows.map(function(r){
+    return [fmtDate(r.date), r.count, money(r.total)]; }), [2]);
+  if(kind === "class") return tableHtml(["Class","Students","Invoiced","Collected","Owing"], rows.map(function(r){
+    return [r.name, r.students, money(r.invoiced), money(r.collected), money(r.owing)]; }), [2,3,4]);
+  if(kind === "method") return tableHtml(["Method","Payments","Total"], rows.map(function(r){
+    return [r.method, r.count, money(r.total)]; }), [2]);
+  return tableHtml(["Student","Class","Parent","Phone","Balance","Due date"], rows.map(function(r){
+    return [r.student, r.className, r.parent, r.phone, money(r.balance), fmtDate(r.due)]; }), [4]);
+}
+function tableHtml(headers, rows, numCols){
+  return '<div class="tableWrap"><table><thead><tr>' + headers.map(function(h,i){
+    return '<th' + (numCols.indexOf(i) >= 0 ? ' class="num"' : "") + ">" + esc(h) + "</th>";
+  }).join("") + "</tr></thead><tbody>" + rows.map(function(r){
+    return "<tr>" + r.map(function(cell,i){
+      return '<td' + (numCols.indexOf(i) >= 0 ? ' class="num"' : "") + ">" + esc(cell) + "</td>";
+    }).join("") + "</tr>";
+  }).join("") + "</tbody></table></div>";
+}
+function viewReports(){
+  var sections = [
+    ["daily","Daily collection"],["class","Collection by class"],
+    ["method","Collection by method"],["debtors","Debtor list"]
+  ];
+  var html = pageHead("Reports", "Collection summaries with CSV export and print.");
+  html += '<div class="toolbar"><button class="btn" data-action="printReports">Print reports</button></div>';
+  html += sections.map(function(sec){
+    return '<div class="card"><div class="row between"><h3>' + esc(sec[1]) + '</h3>' +
+      '<button class="btn smallBtn secondary" data-action="exportCsv" data-id="' + sec[0] + '">Export CSV</button></div>' +
+      reportTable(sec[0]) + "</div>";
+  }).join("");
+  return html;
+}
+function csvEscape(v){
+  var s = String(v == null ? "" : v);
+  return /[",\n]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s;
+}
+function downloadFile(name, content, type){
+  var blob = new Blob([content], {type:type || "text/plain"});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url; a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 400);
+}
+function exportCsv(kind){
+  var rows = reportData(kind), headers, lines;
+  if(kind === "daily"){ headers = ["Date","Payments","Collected"];
+    lines = rows.map(function(r){ return [r.date, r.count, r.total.toFixed(2)]; }); }
+  else if(kind === "class"){ headers = ["Class","Students","Invoiced","Collected","Owing"];
+    lines = rows.map(function(r){ return [r.name, r.students, r.invoiced.toFixed(2), r.collected.toFixed(2), r.owing.toFixed(2)]; }); }
+  else if(kind === "method"){ headers = ["Method","Payments","Total"];
+    lines = rows.map(function(r){ return [r.method, r.count, r.total.toFixed(2)]; }); }
+  else { headers = ["Student","Class","Parent","Phone","Balance","Due date"];
+    lines = rows.map(function(r){ return [r.student, r.className, r.parent, r.phone, r.balance.toFixed(2), r.due || ""]; }); }
+  var csv = [headers].concat(lines).map(function(r){ return r.map(csvEscape).join(","); }).join("\n");
+  downloadFile("school fees " + kind + " report.csv", csv, "text/csv");
+  audit("Exported report", kind); saveDB();
+  toast("CSV downloaded");
+}
+
+/* ---------- Reconciliation ---------- */
+function viewReconcile(){
+  var q = UI.reconcileSearch.toLowerCase();
+  var list = DB.payments.filter(function(p){
+    if(UI.reconcileFilter === "matched" && !p.matched) return false;
+    if(UI.reconcileFilter === "unmatched" && (p.matched || p.status === "Rejected")) return false;
+    if(UI.reconcileFilter === "pending" && p.status !== "Pending verification") return false;
+    if(!q) return true;
+    return [p.number, p.reference, p.method, studentName(p.studentId)].join(" ").toLowerCase().indexOf(q) >= 0;
+  }).sort(function(a,b){ return String(b.date).localeCompare(String(a.date)); });
+  var matchedTotal = DB.payments.filter(function(p){ return p.matched && isCounted(p); })
+    .reduce(function(s,p){ return s + signedPayment(p); }, 0);
+  var unmatchedTotal = DB.payments.filter(function(p){ return !p.matched && isCounted(p); })
+    .reduce(function(s,p){ return s + signedPayment(p); }, 0);
+  var pendingCount = DB.payments.filter(function(p){ return p.status === "Pending verification"; }).length;
+  var html = pageHead("Reconciliation", "Match payments against bank alerts, POS records and Paystack records.");
+  html += '<div class="grid grid3">' + stat("Matched", money0(matchedTotal), "Checked and agreed") +
+    stat("Unmatched", money0(unmatchedTotal), "Still to check") +
+    stat("Pending verification", pendingCount, "Online payments to verify") + "</div>";
+  html += '<div class="toolbar" style="margin-top:16px"><div class="grow"><input data-search="reconcileSearch" value="' +
+    esc(UI.reconcileSearch) + '" placeholder="Search receipt, reference or student"></div>' +
+    '<select data-filter="reconcileFilter">' +
+    options([{id:"matched"},{id:"unmatched"},{id:"pending"}], UI.reconcileFilter,
+      function(x){ return x.id === "matched" ? "Matched" : x.id === "unmatched" ? "Unmatched" : "Pending verification"; },
+      "All payments") + "</select></div>";
+  html += '<div class="card"><h3>Payments to reconcile</h3>' + (list.length ?
+    '<div class="tableWrap"><table><thead><tr><th>Receipt</th><th>Student</th><th>Method</th><th>Reference</th><th class="num">Amount</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead><tbody>' +
+    list.map(function(p){
+      return "<tr><td><strong>" + esc(p.number) + "</strong></td><td>" + esc(studentName(p.studentId)) + "</td><td>" + esc(p.method) +
+        "</td><td>" + esc(p.reference || "No reference") + '</td><td class="num">' + money(signedPayment(p)) + "</td><td>" + esc(fmtDate(p.date)) +
+        "</td><td>" + paymentStatusChip(p) + (p.matched ? ' <span class="chip good">Matched</span>' : ' <span class="chip">Unmatched</span>') +
+        '</td><td><div class="actions">' +
+        (p.status === "Pending verification"
+          ? '<button class="btn smallBtn" data-action="verifyPayment" data-id="' + esc(p.id) + '">Approve</button>' +
+            '<button class="btn smallBtn danger" data-action="rejectPayment" data-id="' + esc(p.id) + '">Reject</button>' : "") +
+        (p.status !== "Rejected"
+          ? '<button class="btn smallBtn secondary" data-action="toggleMatched" data-id="' + esc(p.id) + '">' +
+            (p.matched ? "Mark unmatched" : "Mark matched") + "</button>" : "") +
+        "</div></td></tr>";
+    }).join("") + "</tbody></table></div>" : emptyBox("No payment found.")) + "</div>";
+  return html;
+}
+
+/* ---------- Settings ---------- */
+function viewSettings(){
+  var tabs = [["general","General"],["payments","Payments"],["data","Data and backup"]];
+  var html = pageHead("Settings", "School details, payments, backup and sync.");
+  html += '<div class="toolbar">' + tabs.map(function(t){
+    return '<button class="btn ' + (UI.settingsTab === t[0] ? "" : "secondary") +
+      '" data-action="settingsTab" data-id="' + t[0] + '">' + esc(t[1]) + "</button>";
+  }).join("") + "</div>";
+  if(UI.settingsTab === "payments") html += settingsPayments();
+  else if(UI.settingsTab === "data") html += settingsData();
+  else html += settingsGeneral();
+  return html;
+}
+function settingsGeneral(){
+  var st = DB.settings;
+  return '<div class="card"><h3>School details</h3><form data-form="settings"><div class="grid grid2">' +
+    field("School name", '<input name="name" required value="' + esc(st.name || "") + '" placeholder="School name">') +
+    field("Phone", '<input name="phone" value="' + esc(st.phone || "") + '" placeholder="0803 000 0000">') +
+    field("Email", '<input name="email" type="email" value="' + esc(st.email || "") + '" placeholder="school@example.com">') +
+    field("Address", '<input name="address" value="' + esc(st.address || "") + '" placeholder="School address">') +
+    field("Your role", '<select name="role" id="roleSelect">' + options(ROLES, st.role || "Proprietor") + "</select>") +
+    '</div><div class="msg info" id="roleNote">' + esc(ROLE_NOTES[st.role] || ROLE_NOTES.Proprietor) + "</div>" +
+    '<p class="muted">Bank details and Paystack settings are on the Payments screen. Tap Payments above.</p>' +
+    '<button class="btn" type="submit">Save settings</button></form></div>';
+}
+function settingsPayments(){
+  var st = DB.settings;
+  var hasKey = /^pk_(live|test)_[A-Za-z0-9]+$/.test(String(st.paystackPublicKey || "").trim());
+  var html = '<div class="card"><div class="row between"><div><h3>Payments</h3>' +
+    '<p class="muted" style="margin:0">Parents pay your school directly. Money settles to your school bank account.</p></div>' +
+    (hasKey ? '<span class="chip good">Public key saved</span>' : '<span class="chip warn">Not set up yet</span>') + "</div>";
+  html += '<h3 style="margin-top:18px">Step guide</h3><ol style="margin:8px 0 0;padding-left:22px">' +
+    "<li>Create your own Paystack account in your school name.</li>" +
+    "<li>Complete business verification on Paystack.</li>" +
+    "<li>Add your school bank account on Paystack for settlement. Parent money settles to that bank account.</li>" +
+    "<li>In Paystack, open Settings, then API Keys and Webhooks. Copy your Public Key only.</li>" +
+    "<li>Paste the public key below. Add your payment page link too if you have one. The link is optional.</li>" +
+    "<li>Tap Test connection, check the result, then tap Save payment settings.</li></ol>";
+  html += '<div class="msg error"><strong>Never paste your secret key here, or in any desktop or mobile app.</strong> ' +
+    "This app only needs your public key. Public keys start with pk_live_ or pk_test_. Secret keys start with sk_live_ or sk_test_. Keep your secret key private.</div>";
+  html += '<form data-form="paymentsSettings"><div class="grid grid2">' +
+    field("Paystack public key", '<input name="paystackPublicKey" id="paystackPublicKeyInput" autocomplete="off" value="' +
+      esc(st.paystackPublicKey || "") + '" placeholder="pk_live_ or pk_test_">') +
+    field("Payment page link (optional)", '<input name="paystackLink" id="paystackLinkInput" value="' +
+      esc(st.paystackLink || "") + '" placeholder="https://paystack.com/pay/yourschool">') +
+    field("Bank name", '<input name="bankName" value="' + esc(st.bankName || "") + '" placeholder="School bank">') +
+    field("Account number", '<input name="bankAccount" value="' + esc(st.bankAccount || "") + '" placeholder="0123456789">') +
+    field("Account name", '<input name="bankHolder" value="' + esc(st.bankHolder || "") + '" placeholder="School account name">') +
+    '</div><div id="testResult"></div>' +
+    '<div class="actions"><button class="btn secondary" type="button" data-action="testPaystack">Test connection</button>' +
+    '<button class="btn" type="submit">Save payment settings</button></div></form>';
+  html += '<div class="msg info">When a parent taps Pay online on an invoice, checkout opens with your school public key for the exact invoice balance. ' +
+    "The payment is recorded here as pending verification. The bursar approves or rejects it in Payments or Reconciliation after checking Paystack or the bank alert. " +
+    "Cash, POS and bank transfer recording still works as normal.</div></div>";
+  return html;
+}
+function validatePaystackFields(key, link){
+  key = String(key || "").trim(); link = String(link || "").trim();
+  if(/^sk_(live|test)_/.test(key)){
+    return {ok:false, message:"That is a secret key. Never paste a secret key here. Copy your public key only. It starts with pk_live_ or pk_test_."};
+  }
+  if(key && !/^pk_(live|test)_[A-Za-z0-9]+$/.test(key)){
+    return {ok:false, message:"Public key format looks wrong. It should start with pk_live_ or pk_test_, with no spaces."};
+  }
+  if(link){
+    var url;
+    try{ url = new URL(link); }catch(e){ return {ok:false, message:"Payment page link looks wrong. Paste the full link from Paystack."}; }
+    if(url.protocol !== "https:") return {ok:false, message:"Payment page link must start with https."};
+  }
+  if(!key && !link) return {ok:false, message:"Paste your public key first. The payment page link is optional."};
+  return {ok:true, message:"Format looks correct. " +
+    (key ? (key.indexOf("pk_test_") === 0 ? "This is a test key, so no real money will move. " : "This is a live key. ") : "") +
+    "Tap Save payment settings, then test with one small invoice payment."};
+}
+function settingsData(){
+  var html = '<div class="card"><h3>Activation</h3><dl class="kv">' +
+    "<dt>Status</dt><dd>Activated</dd>" +
+    "<dt>School code</dt><dd>" + esc(activation.school_code) + "</dd>" +
+    "<dt>Plan</dt><dd>" + esc(clean(activation.plan || "Active")) + "</dd>" +
+    "<dt>Expiry</dt><dd>" + esc(fmtDate(activation.expiry)) + "</dd>" +
+    "<dt>Last sync</dt><dd>" + esc(DB.lastSync ? fmtDateTime(DB.lastSync) : "Not synced yet") + "</dd></dl>" +
+    '<p class="muted">Renewal: ₦5,000 monthly or ₦50,000 yearly. Both plans are renewable.</p>' +
+    '<div class="actions"><button class="btn smallBtn secondary" data-action="buyRenew">Buy or renew a key</button>' +
+    '<button class="btn smallBtn danger" data-action="removeActivation">Remove activation</button></div></div>';
+  html += '<div class="card"><h3>Sync</h3><p class="muted">Push saves this device records to your school cloud copy. Pull replaces this device records with the cloud copy.</p>' +
+    '<div class="actions"><button class="btn" data-action="syncPush">Sync push</button>' +
+    '<button class="btn secondary" data-action="syncPull">Sync pull</button></div><div id="syncMsg"></div></div>';
+  html += '<div class="card"><h3>Backup and restore</h3>' +
+    '<div class="actions"><button class="btn secondary" data-action="backup">Download backup</button></div>' +
+    '<div class="field" style="margin-top:14px"><label>Restore from backup file</label>' +
+    '<input type="file" id="restoreFile" accept=".json,application/json"></div>' +
+    '<button class="btn plain" data-action="restore">Restore backup</button></div>';
+  html += '<div class="card"><h3>Sample and clear</h3><p class="muted">Sample data helps you learn the app. Clear removes all records for this school code on this device.</p>' +
+    '<div class="actions"><button class="btn secondary" data-action="loadSample">Load sample data</button>' +
+    '<button class="btn danger" data-action="clearData">Clear data</button></div></div>';
+  html += '<div class="card"><h3>Audit log</h3>' + (DB.audit.length ?
+    '<div class="tableWrap"><table><thead><tr><th>When</th><th>Action</th><th>Detail</th><th>Role</th></tr></thead><tbody>' +
+    DB.audit.slice(0,60).map(function(a){
+      return "<tr><td>" + esc(fmtDateTime(a.at)) + "</td><td>" + esc(a.action) + "</td><td>" + esc(a.detail) +
+        "</td><td>" + esc(a.role || "") + "</td></tr>";
+    }).join("") + "</tbody></table></div>" : emptyBox("No action recorded yet.")) + "</div>";
+  return html;
+}
+
+/* ---------- Print documents ---------- */
+function printDoc(html){
+  $("printArea").innerHTML = '<div class="printDoc">' + html + "</div>";
+  window.print();
+}
+function printHead(title, number){
+  var st = DB.settings;
+  return '<div class="head"><div><h1>' + esc(st.name || activation.school_name || "School") + "</h1>" +
+    '<p class="muted" style="margin:4px 0">' + esc(st.address || "") +
+    (st.phone ? "<br>" + esc(st.phone) : "") + (st.email ? "<br>" + esc(st.email) : "") + "</p></div>" +
+    '<div style="text-align:right"><h2>' + esc(title) + '</h2><p style="margin:4px 0"><strong>' + esc(number) + "</strong></p></div></div>";
+}
+function printInvoice(id){
+  var inv = byId(DB.invoices,id); if(!inv) return;
+  var c = invoiceCalc(inv), st = studentOf(inv.studentId) || {};
+  var html = printHead("INVOICE", inv.number);
+  html += '<div class="grid grid2"><div><h3>Bill to</h3><p style="margin:4px 0"><strong>' + esc(studentName(inv.studentId)) + "</strong><br>" +
+    esc(className(inv.classId)) + (inv.arm ? " " + esc(inv.arm) : "") +
+    (st.admissionNo ? "<br>Admission " + esc(st.admissionNo) : "") +
+    (st.parentName ? "<br>Parent: " + esc(st.parentName) : "") + "</p></div>" +
+    '<div><dl class="kv"><dt>Session</dt><dd>' + esc(inv.session || "") + "</dd><dt>Term</dt><dd>" + esc(inv.term || "") +
+    "</dd><dt>Issued</dt><dd>" + esc(fmtDate(inv.issueDate)) + "</dd><dt>Due date</dt><dd>" + esc(fmtDate(inv.dueDate)) +
+    "</dd><dt>Status</dt><dd>" + esc(c.status) + "</dd></dl></div></div>";
+  html += '<div class="tableWrap" style="margin-top:16px"><table><thead><tr><th>Item</th><th class="num">Amount</th></tr></thead><tbody>' +
+    (inv.items || []).map(function(i){
+      return "<tr><td>" + esc(i.name) + '</td><td class="num">' + money(i.amount) + "</td></tr>";
+    }).join("") + "</tbody></table></div>";
+  html += '<div class="totals" style="margin-top:14px">' + totalRow("Items total", money(c.itemsTotal)) +
+    (num(inv.arrears) ? totalRow("Arrears carried", money(inv.arrears)) : "") +
+    (num(inv.discount) ? totalRow("Discount", "(" + money(inv.discount) + ")") : "") +
+    (num(inv.scholarship) ? totalRow("Scholarship", "(" + money(inv.scholarship) + ")") : "") +
+    (num(inv.waiver) ? totalRow("Waiver", "(" + money(inv.waiver) + ")") : "") +
+    totalRow("Total", money(c.total)) + totalRow("Paid", money(c.paid)) +
+    '<div class="row grand"><span>Balance</span><span>' + money(c.balance) + "</span></div></div>";
+  if(inv.instalmentNote) html += "<p>Instalment plan: " + esc(inv.instalmentNote) + "</p>";
+  html += paymentDetailsHtml(inv);
+  html += '<p class="muted">You can also pay online from the invoice screen in the school app. Thank you.</p>';
+  printDoc(html);
+}
+function printReceipt(id){
+  var p = byId(DB.payments,id); if(!p) return;
+  var inv = byId(DB.invoices,p.invoiceId);
+  var c = inv ? invoiceCalc(inv) : null;
+  var html = printHead("RECEIPT", p.number);
+  html += '<dl class="kv"><dt>Student</dt><dd>' + esc(studentName(p.studentId)) + "</dd>" +
+    "<dt>Invoice</dt><dd>" + esc(inv ? inv.number : "") + "</dd>" +
+    "<dt>Date</dt><dd>" + esc(fmtDate(p.date)) + "</dd>" +
+    "<dt>Type</dt><dd>" + esc(p.type) + "</dd><dt>Method</dt><dd>" + esc(p.method) + "</dd>" +
+    "<dt>Reference</dt><dd>" + esc(p.reference || "No reference") + "</dd>" +
+    "<dt>Status</dt><dd>" + esc(p.status || "Verified") + "</dd>" +
+    (p.note ? "<dt>Note</dt><dd>" + esc(p.note) + "</dd>" : "") + "</dl>";
+  html += '<div class="totals" style="margin-top:16px">' +
+    '<div class="row grand"><span>Amount</span><span>' + money(signedPayment(p)) + "</span></div>" +
+    (c ? totalRow("Invoice balance now", money(c.balance)) : "") + "</div>";
+  html += '<p class="muted" style="margin-top:18px">Thank you for your payment.</p>';
+  printDoc(html);
+}
+function printStatement(studentId){
+  var st = studentOf(studentId); if(!st) return;
+  printDoc(printHead("STATEMENT", st.admissionNo || "Student statement") + statementHtml(studentId) +
+    '<p class="muted" style="margin-top:16px">Printed ' + esc(fmtDate(todayISO())) + ".</p>");
+}
+function printReports(){
+  var html = printHead("REPORTS", fmtDate(todayISO()));
+  [["daily","Daily collection"],["class","Collection by class"],["method","Collection by method"],["debtors","Debtor list"]]
+    .forEach(function(sec){ html += "<h3 style='margin-top:20px'>" + esc(sec[1]) + "</h3>" + reportTable(sec[0]); });
+  printDoc(html);
+}
+
+/* ---------- Sample data ---------- */
+function loadSample(){
+  if(DB.sampleLoaded){ toast("Sample data is already loaded."); return; }
+  if(DB.students.length && !window.confirm("Sample records will be added to your current records. Continue?")) return;
+  var cur = currentSession();
+  if(!cur){
+    cur = {id:uid(), name:"2026/2027", term:"First Term", start:offsetISO(-30), end:offsetISO(60), current:true};
+    DB.sessions.push(cur);
+  }
+  if(!DB.settings.bankName){
+    DB.settings.bankName = "Sample Bank"; DB.settings.bankAccount = "0123456789";
+    DB.settings.bankHolder = DB.settings.name || "Sample School";
+  }
+  var classA = {id:uid(), name:"Primary 1", arms:"A, B", branch:"Main branch"};
+  var classB = {id:uid(), name:"JSS 1", arms:"A, B", branch:"Main branch"};
+  DB.classes.push(classA, classB);
+  [["Tuition",45000],["Transport",12000],["Meals",15000],["Books",8000],["Exam",5000]].forEach(function(f){
+    DB.fees.push({id:uid(), classId:classA.id, name:f[0], amount:f[1], session:cur.name, term:cur.term});
+  });
+  [["Tuition",65000],["Transport",15000],["Uniform",10000],["Books",12000],["Exam",7000],["Levies",5000]].forEach(function(f){
+    DB.fees.push({id:uid(), classId:classB.id, name:f[0], amount:f[1], session:cur.name, term:cur.term});
+  });
+  var names = [
+    ["Adaeze Okafor",classA,"A","Mrs Okafor","0803 111 2222","okafor@example.com","Okafor family"],
+    ["Chinedu Okafor",classB,"A","Mrs Okafor","0803 111 2222","okafor@example.com","Okafor family"],
+    ["Fatima Bello",classA,"B","Mr Bello","0805 333 4444","bello@example.com","Bello family"],
+    ["Tunde Adeyemi",classB,"B","Mrs Adeyemi","0806 555 6666","adeyemi@example.com","Adeyemi family"],
+    ["Ngozi Eze",classA,"A","Mr Eze","0807 777 8888","eze@example.com","Eze family"],
+    ["Ibrahim Musa",classB,"A","Mrs Musa","0808 999 0000","musa@example.com","Musa family"]
+  ];
+  var students = names.map(function(n,i){
+    var st = {id:uid(), name:n[0], admissionNo:"ADM/00" + (i+1), classId:n[1].id, arm:n[2],
+      parentName:n[3], parentPhone:n[4], parentEmail:n[5], family:n[6], branch:"Main branch", status:"Active"};
+    DB.students.push(st); return st;
+  });
+  var invoices = students.map(function(st,i){
+    return createInvoice(st, {session:cur.name, term:cur.term, issueDate:offsetISO(-14),
+      dueDate:offsetISO(i % 2 ? 7 : -3), discount:i === 4 ? 5000 : 0, scholarship:0, waiver:0,
+      arrears:i === 3 ? 10000 : 0, instalmentNote:""});
+  });
+  function samplePay(inv, amount, method, date, ref){
+    DB.payments.unshift({id:uid(), number:nextNumber("receipt"), invoiceId:inv.id, studentId:inv.studentId,
+      amount:amount, method:method, type:"Payment", reference:ref, date:date, matched:true,
+      status:"Verified", note:"Sample payment"});
+  }
+  samplePay(invoices[0], invoiceCalc(invoices[0]).total, "Bank transfer", offsetISO(-2), "SAMPLE001");
+  samplePay(invoices[1], 50000, "POS", offsetISO(-1), "SAMPLE002");
+  samplePay(invoices[2], 30000, "Cash", todayISO(), "SAMPLE003");
+  samplePay(invoices[4], 20000, "Bank transfer", todayISO(), "SAMPLE004");
+  DB.sampleLoaded = true;
+  audit("Loaded sample data", students.length + " students");
+  saveDB(); render(); toast("Sample data loaded");
+}
+/* ---------- Render ---------- */
+var VIEWS = {
+  dashboard:viewDashboard, students:viewStudents, classes:viewClasses, fees:viewFees,
+  invoices:viewInvoices, payments:viewPayments, owing:viewOwing, reminders:viewReminders,
+  statements:viewStatements, reports:viewReports, reconcile:viewReconcile, settings:viewSettings
+};
+function render(){
+  $("sideNav").innerHTML = NAV.map(function(n){
+    return '<button class="' + (view === n[0] ? "active" : "") + '" data-action="go" data-view="' + n[0] + '">' + esc(n[1]) + "</button>";
+  }).join("");
+  $("brandName").textContent = DB.settings.name || activation.school_name || "School Fees";
+  var cur = currentSession();
+  $("brandSub").textContent = activation.school_code + (cur ? " · " + cur.name + " · " + cur.term : "");
+  $("planChip").innerHTML = '<span class="chip plum">' + esc(clean(activation.plan || "Active")) + "</span>" +
+    '<span class="chip">Expires ' + esc(fmtDate(activation.expiry)) + "</span>";
+  $("main").innerHTML = VIEWS[view]();
+  document.querySelectorAll("form[data-form]").forEach(function(form){
+    form.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      if(form.dataset.submitting) return;
+      form.dataset.submitting = "1";
+      var btn = form.querySelector('[type="submit"]');
+      if(btn) btn.disabled = true;
+      handleForm(form);
+      if(document.contains(form)){
+        delete form.dataset.submitting;
+        if(btn) btn.disabled = false;
+      }
+    });
+  });
+}
+function go(next){ view = next; render(); window.scrollTo(0,0); }
+
+/* ---------- Forms ---------- */
+function formValues(form){
+  var data = {}, fd = new FormData(form);
+  fd.forEach(function(v,k){ data[k] = typeof v === "string" ? v.trim() : v; });
+  return data;
+}
+function handleForm(form){
+  var kind = form.getAttribute("data-form");
+  var v = formValues(form);
+  if(kind === "student"){
+    if(UI.editStudent){
+      Object.assign(byId(DB.students, UI.editStudent), v);
+      audit("Edited student", v.name); UI.editStudent = ""; toast("Student saved");
+    } else {
+      DB.students.push(Object.assign({id:uid()}, v));
+      audit("Added student", v.name); toast("Student added");
+    }
+  }
+  else if(kind === "class"){
+    if(UI.editClass){ Object.assign(byId(DB.classes, UI.editClass), v); audit("Edited class", v.name); UI.editClass = ""; }
+    else { DB.classes.push(Object.assign({id:uid()}, v)); audit("Added class", v.name); }
+    toast("Class saved");
+  }
+  else if(kind === "session"){
+    v.current = !!form.querySelector('[name="current"]').checked;
+    if(v.current) DB.sessions.forEach(function(s){ s.current = false; });
+    if(UI.editSession){ Object.assign(byId(DB.sessions, UI.editSession), v); audit("Edited session", v.name + " " + v.term); UI.editSession = ""; }
+    else { DB.sessions.push(Object.assign({id:uid()}, v)); audit("Added session", v.name + " " + v.term); }
+    toast("Session saved");
+  }
+  else if(kind === "fee"){
+    v.amount = num(v.amount);
+    if(UI.editFee){ Object.assign(byId(DB.fees, UI.editFee), v); audit("Edited fee", v.name); UI.editFee = ""; }
+    else { DB.fees.push(Object.assign({id:uid()}, v)); audit("Added fee", v.name + " for " + className(v.classId)); }
+    toast("Fee saved");
+  }
+  else if(kind === "invoice"){
+    var created = [];
+    if(UI.invoiceMode === "class"){
+      var students = DB.students.filter(function(st){
+        return st.classId === v.classId && st.status === "Active" &&
+          (!v.arm || String(st.arm || "").toLowerCase() === v.arm.toLowerCase());
+      });
+      if(!students.length){ toast("No active student found for that class and arm."); return; }
+      students.forEach(function(st){ var inv = createInvoice(st, v); if(inv) created.push(inv); });
+      if(!created.length){ toast("Add fee items for this class, session and term first."); return; }
+      audit("Generated class invoices", created.length + " for " + className(v.classId));
+      toast(created.length + " invoice" + (created.length === 1 ? "" : "s") + " generated");
+    } else {
+      var student = byId(DB.students, v.studentId);
+      if(!student){ toast("Select a student first."); return; }
+      var one = createInvoice(student, v);
+      if(!one){ toast("Add fee items for this class, session and term first."); return; }
+      created.push(one);
+      audit("Generated invoice", one.number + " for " + student.name);
+      UI.viewInvoice = one.id;
+      toast("Invoice " + one.number + " generated");
+    }
+  }
+  else if(kind === "payment"){
+    var inv2 = byId(DB.invoices, v.invoiceId);
+    if(!inv2){ toast("Select an invoice first."); return; }
+    var amount = num(v.amount);
+    if(amount === 0){ toast("Enter an amount."); return; }
+    if(v.type !== "Adjustment" && amount < 0){ toast("Amount should be positive for this type."); return; }
+    var payRef = String(v.reference || "").trim();
+    if(payRef && paymentWithReference(payRef)){
+      toast("This reference is already recorded. One reference cannot be recorded twice.");
+      return;
+    }
+    if(v.type === "Payment" && pendingPaymentFor(inv2.id) &&
+       !window.confirm("An online payment for this invoice is pending verification. Approve or reject that one first, or record this payment anyway?")) return;
+    var balance = invoiceCalc(inv2).balance;
+    if(v.type === "Payment" && amount > balance && balance > 0 &&
+       !window.confirm("This payment is more than the balance of " + money(balance) + ". Save it anyway?")) return;
+    var payment = {id:uid(), number:nextNumber("receipt"), invoiceId:inv2.id, studentId:inv2.studentId,
+      amount:amount, method:v.method, type:v.type, reference:payRef, date:v.date || todayISO(),
+      matched:false, status:"Verified", note:v.note || ""};
+    DB.payments.unshift(payment);
+    audit("Recorded payment", payment.number + " · " + money(amount) + " · " + v.method);
+    UI.payInvoice = ""; UI.payAmount = "";
+    toast("Payment saved. Receipt " + payment.number);
+  }
+  else if(kind === "settings"){
+    Object.assign(DB.settings, v);
+    audit("Saved school settings", v.name);
+    toast("Settings saved");
+  }
+  else if(kind === "paymentsSettings"){
+    var key = String(v.paystackPublicKey || "").trim();
+    var link = String(v.paystackLink || "").trim();
+    if(key || link){
+      var check = validatePaystackFields(key, link);
+      if(!check.ok){
+        $("testResult").innerHTML = '<div class="msg error">' + esc(check.message) + "</div>";
+        if(/^sk_(live|test)_/.test(key)) $("paystackPublicKeyInput").value = "";
+        return;
+      }
+    }
+    DB.settings.paystackPublicKey = key;
+    DB.settings.paystackLink = link;
+    DB.settings.bankName = v.bankName || "";
+    DB.settings.bankAccount = v.bankAccount || "";
+    DB.settings.bankHolder = v.bankHolder || "";
+    audit("Saved payment settings", key ? "Public key and bank details" : "Bank details");
+    toast("Payment settings saved");
+  }
+  saveDB(); render();
+}
+
+/* ---------- Actions ---------- */
+document.addEventListener("click", function(ev){
+  var el = ev.target.closest("[data-action]");
+  if(!el || !activation || !DB) return;
+  var action = el.getAttribute("data-action");
+  var id = el.getAttribute("data-id") || "";
+  var kind = el.getAttribute("data-kind") || "";
+  if(action === "go") go(el.getAttribute("data-view"));
+  else if(action === "settingsTab"){ UI.settingsTab = id; render(); }
+  else if(action === "edit"){
+    if(kind === "student") UI.editStudent = id;
+    if(kind === "class") UI.editClass = id;
+    if(kind === "session") UI.editSession = id;
+    if(kind === "fee") UI.editFee = id;
+    render(); window.scrollTo(0,0);
+  }
+  else if(action === "cancelEdit"){
+    if(kind === "student") UI.editStudent = "";
+    if(kind === "class") UI.editClass = "";
+    if(kind === "session") UI.editSession = "";
+    if(kind === "fee") UI.editFee = "";
+    render();
+  }
+  else if(action === "delete") deleteRecord(kind, id);
+  else if(action === "viewInvoice"){ UI.viewInvoice = id; UI.invoiceMsg = ""; render(); window.scrollTo(0,0); }
+  else if(action === "closeInvoice"){ UI.viewInvoice = ""; UI.invoiceMsg = ""; render(); }
+  else if(action === "payOnline"){
+    if(checkoutInFlight[id]) return;
+    el.disabled = true;
+    startCheckout(id);
+  }
+  else if(action === "checkPayStatus") showPaymentStatusGuidance(id);
+  else if(action === "recordPayment"){
+    var inv = byId(DB.invoices,id);
+    UI.payInvoice = id;
+    UI.payAmount = inv ? Math.max(0, invoiceCalc(inv).balance) : "";
+    go("payments");
+  }
+  else if(action === "printInvoice") printInvoice(id);
+  else if(action === "printReceipt") printReceipt(id);
+  else if(action === "statement"){ UI.statementStudent = id; go("statements"); }
+  else if(action === "printStatement") printStatement(id);
+  else if(action === "printReports") printReports();
+  else if(action === "exportCsv") exportCsv(id);
+  else if(action === "copyReminder") copyReminder(id);
+  else if(action === "verifyPayment" || action === "rejectPayment"){
+    var p = byId(DB.payments,id); if(!p) return;
+    if(action === "verifyPayment"){
+      if(p.reference && paymentWithReference(p.reference, p.id)){
+        toast("Another payment already uses this reference. It cannot be approved twice.");
+        return;
+      }
+      if(!window.confirm("Approve this payment? Check Paystack or your bank alert first. Reference: " + (p.reference || "none"))) return;
+      p.status = "Verified"; p.matched = true;
+      if(DB.paymentAttempts[p.invoiceId] && normRef(DB.paymentAttempts[p.invoiceId].reference) === normRef(p.reference)){
+        delete DB.paymentAttempts[p.invoiceId];
+      }
+      audit("Approved online payment", p.number + " · " + (p.reference || ""));
+      toast("Payment approved");
+    } else {
+      if(!window.confirm("Reject this payment? It will not count toward the invoice balance.")) return;
+      p.status = "Rejected"; p.matched = false;
+      if(DB.paymentAttempts[p.invoiceId] && normRef(DB.paymentAttempts[p.invoiceId].reference) === normRef(p.reference)){
+        delete DB.paymentAttempts[p.invoiceId];
+      }
+      audit("Rejected online payment", p.number + " · " + (p.reference || ""));
+      toast("Payment rejected");
+    }
+    saveDB(); render();
+  }
+  else if(action === "toggleMatched"){
+    var p2 = byId(DB.payments,id); if(!p2) return;
+    p2.matched = !p2.matched;
+    audit(p2.matched ? "Marked payment matched" : "Marked payment unmatched", p2.number);
+    saveDB(); render();
+  }
+  else if(action === "testPaystack"){
+    var keyInput = $("paystackPublicKeyInput"), linkInput = $("paystackLinkInput");
+    var result = validatePaystackFields(keyInput.value, linkInput.value);
+    if(/^sk_(live|test)_/.test(String(keyInput.value).trim())) keyInput.value = "";
+    $("testResult").innerHTML = '<div class="msg ' + (result.ok ? "success" : "error") + '">' + esc(result.message) + "</div>";
+  }
+  else if(action === "syncPush") syncPush();
+  else if(action === "syncPull") syncPull();
+  else if(action === "backup"){
+    downloadFile("school fees backup.json", JSON.stringify({
+      school_code:activation.school_code, exported_at:new Date().toISOString(), data:DB
+    }, null, 2), "application/json");
+    audit("Downloaded backup", activation.school_code); saveDB(); toast("Backup downloaded");
+  }
+  else if(action === "restore") restoreBackup();
+  else if(action === "loadSample") loadSample();
+  else if(action === "clearData"){
+    if(!window.confirm("Clear all records for this school code on this device? Download a backup first if you may need them.")) return;
+    if(!window.confirm("This cannot be undone. Clear everything now?")) return;
+    DB = defaultDB();
+    DB.settings.name = activation.school_name || "";
+    audit("Cleared data", activation.school_code);
+    saveDB(); UI.viewInvoice = ""; go("dashboard"); toast("Data cleared");
+  }
+  else if(action === "buyRenew"){
+    showGate("");
+    $("schoolCode").value = activation.school_code;
+    if(DB.settings.email) $("gateEmail").value = DB.settings.email;
+    gateMessage("info", "Buy or renew below, claim your key, then activate with the new key.");
+    window.scrollTo(0,0);
+  }
+  else if(action === "removeActivation"){
+    if(!window.confirm("Remove activation from this device? Records stay saved for this school code. You will need your key to enter again.")) return;
+    localStorage.removeItem("sfp_activation");
+    var code = activation.school_code;
+    activation = null; DB = null;
+    showGate("");
+    $("schoolCode").value = code;
+    gateMessage("info", "Activation removed from this device.");
+  }
+});
+function deleteRecord(kind, id){
+  var map = {student:"students", class:"classes", session:"sessions", fee:"fees", invoice:"invoices", payment:"payments"};
+  var listName = map[kind]; if(!listName) return;
+  var record = byId(DB[listName], id); if(!record) return;
+  var label = record.name || record.number || kind;
+  var extra = kind === "invoice" ? " Its payment records will also be deleted." :
+              kind === "student" ? " Past invoices will remain in records." : "";
+  if(!window.confirm("Delete " + label + "?" + extra)) return;
+  DB[listName] = DB[listName].filter(function(x){ return x.id !== id; });
+  if(kind === "invoice") DB.payments = DB.payments.filter(function(p){ return p.invoiceId !== id; });
+  audit("Deleted " + kind, label);
+  saveDB(); render(); toast("Deleted");
+}
+function copyReminder(studentId){
+  var group = reminderGroups().find(function(g){ return g.student.id === studentId; });
+  if(!group) return;
+  var text = reminderText(group);
+  function done(){ toast("Reminder copied"); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text); done(); });
+  } else { fallbackCopy(text); done(); }
+}
+function fallbackCopy(text){
+  var area = document.createElement("textarea");
+  area.value = text; area.style.position = "fixed"; area.style.opacity = "0";
+  document.body.appendChild(area); area.select();
+  try{ document.execCommand("copy"); }catch(e){}
+  area.remove();
+}
+document.addEventListener("input", function(ev){
+  var key = ev.target.getAttribute && ev.target.getAttribute("data-search");
+  if(!key || !DB) return;
+  UI[key] = ev.target.value;
+  render();
+  var input = document.querySelector('[data-search="' + key + '"]');
+  if(input){ input.focus(); var end = input.value.length; try{ input.setSelectionRange(end,end); }catch(e){} }
+});
+document.addEventListener("change", function(ev){
+  if(ev.target.id === "roleSelect"){
+    $("roleNote").textContent = ROLE_NOTES[ev.target.value] || "";
+    return;
+  }
+  var key = ev.target.getAttribute && ev.target.getAttribute("data-filter");
+  if(!key || !DB) return;
+  UI[key] = ev.target.value;
+  if(key === "payInvoice"){
+    var inv = byId(DB.invoices, ev.target.value);
+    UI.payAmount = inv ? Math.max(0, invoiceCalc(inv).balance) : "";
+  }
+  render();
+});
+
+/* ---------- Sync, backup restore ---------- */
+function syncMessage(kind, text){
+  var box = $("syncMsg");
+  if(box) box.innerHTML = '<div class="msg ' + kind + '">' + esc(text) + "</div>";
+}
+function syncPush(){
+  syncMessage("info", "Pushing records to cloud copy.");
+  api({action:"sync_push", key:activation.key, school_code:activation.school_code, data:DB})
+    .then(function(res){
+      if(!res.ok) throw new Error(clean(res.error || "Sync push failed. Please try again."));
+      DB.lastSync = res.updated_at || new Date().toISOString();
+      audit("Sync push", fmtDateTime(DB.lastSync));
+      saveDB(); render(); toast("Sync push complete");
+    })
+    .catch(function(err){ syncMessage("error", clean(err.message)); });
+}
+function syncPull(){
+  if(!window.confirm("Pull cloud records? This replaces records on this device.")) return;
+  syncMessage("info", "Pulling records from cloud copy.");
+  api({action:"sync_pull", key:activation.key, school_code:activation.school_code})
+    .then(function(res){
+      if(!res.ok) throw new Error(clean(res.error || "Sync pull failed. Please try again."));
+      if(!res.data){ syncMessage("info", "No cloud copy yet. Use Sync push first."); return; }
+      DB = normalizeDB(res.data);
+      DB.lastSync = res.updated_at || new Date().toISOString();
+      audit("Sync pull", fmtDateTime(DB.lastSync));
+      saveDB(); render(); toast("Sync pull complete");
+    })
+    .catch(function(err){ syncMessage("error", clean(err.message)); });
+}
+function restoreBackup(){
+  var input = $("restoreFile");
+  if(!input.files || !input.files.length){ toast("Choose a backup file first."); return; }
+  var reader = new FileReader();
+  reader.onload = function(){
+    try{
+      var parsed = JSON.parse(String(reader.result));
+      var data = parsed && parsed.data ? parsed.data : parsed;
+      if(!data || !Array.isArray(data.students) || !Array.isArray(data.invoices)){
+        toast("That file does not look like a school fees backup."); return;
+      }
+      if(parsed.school_code && parsed.school_code !== activation.school_code &&
+         !window.confirm("This backup is for school code " + parsed.school_code + ". Restore it into " + activation.school_code + " anyway?")) return;
+      if(!window.confirm("Restore backup? This replaces records on this device.")) return;
+      DB = normalizeDB(data);
+      audit("Restored backup", activation.school_code);
+      saveDB(); render(); toast("Backup restored");
+    }catch(e){ toast("Could not read that backup file."); }
+  };
+  reader.readAsText(input.files[0]);
+}
+
+
+/* ---------- Register, buy and claim on the gate ---------- */
+var gateBusy = false;
+function regMessage(kind, text, extraHtml){
+  $("regMsg").innerHTML = (text ? '<div class="msg ' + kind + '">' + esc(clean(text)) + "</div>" : "") + (extraHtml || "");
+}
+function gatePayMessage(kind, text, extraHtml){
+  $("gatePayMsg").innerHTML = (text ? '<div class="msg ' + kind + '">' + esc(clean(text)) + "</div>" : "") + (extraHtml || "");
+}
+function setGateBusy(busy){
+  gateBusy = busy;
+  ["registerBtn","buyMonthlyBtn","buyYearlyBtn","claimKeyBtn","checkPaymentBtn"].forEach(function(id){
+    var el = $(id); if(el) el.disabled = busy;
+  });
+}
+function pendingActivation(){
+  try{ return JSON.parse(localStorage.getItem("sfp_pending_activation") || "null"); }
+  catch(e){ return null; }
+}
+function savePendingActivation(data){
+  if(data) localStorage.setItem("sfp_pending_activation", JSON.stringify(data));
+  else localStorage.removeItem("sfp_pending_activation");
+}
+function restorePendingGate(){
+  var pending = pendingActivation();
+  if(!pending) return;
+  if(pending.school_code && !$("schoolCode").value) $("schoolCode").value = pending.school_code;
+  if(pending.email && !$("gateEmail").value) $("gateEmail").value = pending.email;
+  if(pending.reference && !$("gateReference").value) $("gateReference").value = pending.reference;
+}
+function gateCode(){ return $("schoolCode").value.trim(); }
+function gateEmailValue(){ return $("gateEmail").value.trim() || $("regEmail").value.trim(); }
+function validEmail(email){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email); }
+function pickField(res, names){
+  if(!res || typeof res !== "object") return "";
+  for(var i = 0; i < names.length; i++){
+    if(res[names[i]]) return String(res[names[i]]);
+  }
+  var nested = res.data || res.school || res.payment || res.result;
+  if(nested && typeof nested === "object"){
+    for(var j = 0; j < names.length; j++){
+      if(nested[names[j]]) return String(nested[names[j]]);
+    }
+  }
+  return "";
+}
+function showActivationKey(key, code){
+  if(code) $("schoolCode").value = code;
+  $("activationKey").value = key;
+  savePendingActivation(null);
+  gatePayMessage("success", "Your key is ready. It is filled in above. Tap Activate to enter.",
+    '<div class="keyBox"><div class="muted">Activation key</div><div class="keyValue">' + esc(key) + "</div></div>");
+  window.scrollTo(0,0);
+}
+function paymentStatusText(res){
+  return String(pickField(res, ["status","payment_status","state"]) || "").toLowerCase();
+}
+function handleGatePaymentReply(res, code, fromClaim){
+  var key = pickField(res, ["activation_key","key","activationKey"]);
+  if(key){ showActivationKey(key, code); return true; }
+  var status = paymentStatusText(res);
+  var message = clean(pickField(res, ["message","error"]) || "");
+  if(/unpaid|not paid|failed|abandoned|cancel|not found|no payment/.test(status + " " + message.toLowerCase())){
+    savePendingActivation(null);
+    gatePayMessage("info", "No completed payment was found for this reference. It is safe to buy again. One payment gives one key, with no double deduction.");
+    return true;
+  }
+  if(/paid|success|complete/.test(status)){
+    gatePayMessage("success", fromClaim
+      ? "Payment is confirmed but the key is not ready yet. Wait a moment, then tap Claim key again. Do not pay again."
+      : "Payment is confirmed. Tap Claim key to get your key. Do not pay again.");
+    return true;
+  }
+  if(/pending|processing|waiting/.test(status)){
+    gatePayMessage("info", "Payment is still being confirmed. Wait a moment, then tap Check payment status again. Do not pay again.");
+    return true;
+  }
+  return false;
+}
+$("registerForm").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  if(gateBusy) return;
+  var schoolName = $("regSchoolName").value.trim();
+  var email = $("regEmail").value.trim();
+  var phone = $("regPhone").value.trim();
+  if(!schoolName){ regMessage("error", "Enter your school name."); return; }
+  if(!validEmail(email)){ regMessage("error", "Enter a correct school email."); return; }
+  if(phone.replace(/\D/g,"").length < 7){ regMessage("error", "Enter a correct phone number."); return; }
+  setGateBusy(true);
+  regMessage("info", "Registering your school.");
+  api({action:"register_school", school_name:schoolName, email:email, phone:phone})
+    .then(function(res){
+      var code = pickField(res, ["school_code","code","schoolCode"]);
+      if(!res.ok && !code) throw new Error(clean(res.error || res.message || "Registration failed. Check your details and try again."));
+      if(code){
+        $("schoolCode").value = code;
+        $("gateEmail").value = email;
+        regMessage("success", "School registered. Your school code is filled in above. Now buy a plan below.",
+          '<div class="codeBox"><div class="muted">School code</div><div class="keyValue">' + esc(code) + "</div></div>");
+      } else {
+        regMessage("success", res.message || "School registered. Check your email for your school code, then buy a plan below.");
+        $("gateEmail").value = email;
+      }
+      var key = pickField(res, ["activation_key","key","activationKey"]);
+      if(key) showActivationKey(key, code);
+    })
+    .catch(function(err){ regMessage("error", err.message); })
+    .then(function(){ setGateBusy(false); });
+});
+function buyActivation(plan){
+  if(gateBusy) return;
+  var code = gateCode();
+  var email = gateEmailValue();
+  if(!code){ gatePayMessage("error", "Enter your school code above first. New schools should register first."); window.scrollTo(0,0); return; }
+  if(!validEmail(email)){ gatePayMessage("error", "Enter the school email you registered with."); return; }
+  var pending = pendingActivation();
+  if(pending && pending.reference && pending.school_code === code){
+    $("gateReference").value = pending.reference;
+    if(pending.email) $("gateEmail").value = pending.email;
+    gatePayMessage("info", "A payment is already started for this school. Do not pay again. Tap Check payment status first. One payment gives one key, with no double deduction.");
+    return;
+  }
+  setGateBusy(true);
+  gatePayMessage("info", "Opening secure payment.");
+  api({action:"init_payment", school_code:code, email:email, plan:plan})
+    .then(function(res){
+      var url = pickField(res, ["authorization_url","authorizationUrl","url","checkout_url"]);
+      var reference = pickField(res, ["reference","ref","payment_reference"]);
+      if(!reference && url){
+        try{
+          var parsed = new URL(url);
+          reference = parsed.searchParams.get("reference") || parsed.searchParams.get("trxref") || "";
+        }catch(e){}
+      }
+      if(!res.ok && !url) throw new Error(clean(res.error || res.message || "Payment could not start. Check your school code and email, then try again."));
+      if(reference) $("gateReference").value = reference;
+      savePendingActivation({school_code:code, email:email, plan:plan, reference:reference, at:new Date().toISOString()});
+      if(url){
+        var opened = window.open(url, "_blank");
+        gatePayMessage("info", "Complete payment on the secure page. Keep your payment reference. If network cuts off, do not pay again. Come back here and tap Check payment status first.",
+          opened ? "" : '<p style="margin:0 0 12px"><a href="' + esc(url) + '" target="_blank" rel="noopener">Open payment page</a></p>');
+      } else {
+        gatePayMessage("info", res.message || "Payment started. Keep your payment reference, then tap Check payment status here. Do not pay again.");
+      }
+    })
+    .catch(function(err){
+      gatePayMessage("error", clean(err.message) + " If money left your account, do not pay again. Tap Check payment status first.");
+    })
+    .then(function(){ setGateBusy(false); });
+}
+$("buyMonthlyBtn").addEventListener("click", function(){ buyActivation("monthly"); });
+$("buyYearlyBtn").addEventListener("click", function(){ buyActivation("yearly"); });
+function gatePaymentFields(needEmail){
+  var code = gateCode();
+  var email = gateEmailValue();
+  var reference = $("gateReference").value.trim();
+  var pending = pendingActivation();
+  if(!code && pending && pending.school_code){ code = pending.school_code; $("schoolCode").value = code; }
+  if(!reference && pending && pending.reference){ reference = pending.reference; $("gateReference").value = reference; }
+  if(!email && pending && pending.email){ email = pending.email; $("gateEmail").value = email; }
+  if(!code){ gatePayMessage("error", "Enter your school code above first."); window.scrollTo(0,0); return null; }
+  if(needEmail && !validEmail(email)){ gatePayMessage("error", "Enter the school email you registered with."); return null; }
+  if(!reference){ gatePayMessage("error", "Paste your payment reference first. It is on your payment receipt."); return null; }
+  return {code:code, email:email, reference:reference};
+}
+$("claimKeyBtn").addEventListener("click", function(){
+  if(gateBusy) return;
+  var fields = gatePaymentFields(true);
+  if(!fields) return;
+  setGateBusy(true);
+  gatePayMessage("info", "Claiming your key.");
+  api({action:"claim_key", school_code:fields.code, email:fields.email, reference:fields.reference})
+    .then(function(res){
+      if(handleGatePaymentReply(res, fields.code, true)) return;
+      gatePayMessage(res.ok ? "info" : "error",
+        clean(res.error || res.message || "Your key is not ready yet. Tap Check payment status. Do not pay again."));
+    })
+    .catch(function(err){
+      gatePayMessage("error", clean(err.message) + " Do not pay again. Tap Check payment status first.");
+    })
+    .then(function(){ setGateBusy(false); });
+});
+$("checkPaymentBtn").addEventListener("click", function(){
+  if(gateBusy) return;
+  var fields = gatePaymentFields(false);
+  if(!fields) return;
+  setGateBusy(true);
+  gatePayMessage("info", "Checking payment status.");
+  api({action:"check_payment", school_code:fields.code, reference:fields.reference})
+    .then(function(res){
+      if(handleGatePaymentReply(res, fields.code, false)) return;
+      gatePayMessage(res.ok ? "info" : "error",
+        clean(res.error || res.message || "Status is not clear yet. Wait a moment and check again. Do not pay again."));
+    })
+    .catch(function(err){
+      gatePayMessage("error", clean(err.message) + " Do not pay again. Check payment status again when network returns.");
+    })
+    .then(function(){ setGateBusy(false); });
+});
+$("backToAppBtn").addEventListener("click", function(){
+  if(activation && DB) enterApp();
+});
+
+/* ---------- Activation ---------- */
+function storeActivation(){
+  localStorage.setItem("sfp_activation", JSON.stringify(activation));
+}
+function enterApp(){
+  $("gate").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  render();
+  if(navigator.onLine) revalidate();
+}
+function revalidate(){
+  if(!activation) return;
+  api({action:"validate", key:activation.key, school_code:activation.school_code})
+    .then(function(res){
+      if(!res.ok || String(res.status || "").toLowerCase() === "expired" || isExpired(res.expiry || activation.expiry)){
+        showGate(clean(res.error || "Your plan has expired or this key is no longer valid. Renew, then activate again."));
+        return;
+      }
+      if(res.plan) activation.plan = res.plan;
+      if(res.expiry) activation.expiry = res.expiry;
+      if(res.school_name) activation.school_name = res.school_name;
+      storeActivation();
+      if(DB) render();
+    })
+    .catch(function(){ /* Offline or server unreachable. Local use continues until expiry. */ });
+}
+window.addEventListener("online", function(){
+  if(activation && DB && !$("app").classList.contains("hidden")) revalidate();
+});
+$("activateForm").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var code = $("schoolCode").value.trim();
+  var key = $("activationKey").value.trim();
+  var btn = $("activateBtn");
+  if(!code || !key){ gateMessage("error", "Enter your school code and activation key."); return; }
+  btn.disabled = true; btn.textContent = "Activating";
+  gateMessage("", "");
+  api({action:"activate", key:key, school_code:code, device:deviceId()})
+    .then(function(res){
+      if(!res.ok){
+        gateMessage("error", res.error || "Activation failed. Check your school code and key, then try again.");
+        return;
+      }
+      activation = {key:key, school_code:code, school_name:res.school_name || "",
+                    plan:res.plan || "Active", expiry:res.expiry || ""};
+      storeActivation();
+      loadDB();
+      audit("Activated", clean(activation.plan));
+      saveDB();
+      gateMessage("success", "Activated. Opening your school.");
+      setTimeout(function(){ view = "dashboard"; enterApp(); }, 700);
+    })
+    .catch(function(err){ gateMessage("error", err.message); })
+    .then(function(){ btn.disabled = false; btn.textContent = "Activate"; });
+});
+(function init(){
+  try{ activation = JSON.parse(localStorage.getItem("sfp_activation") || "null"); }
+  catch(e){ activation = null; }
+  if(activation && activation.key && activation.school_code){
+    if(isExpired(activation.expiry)){
+      showGate("Your plan has expired. Renew, then activate again with your new key.");
+      return;
+    }
+    loadDB();
+    enterApp();
+  } else {
+    activation = null;
+    showGate("");
+  }
+})();
+</script>
+</body>
+</html>

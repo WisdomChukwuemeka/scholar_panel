@@ -31,10 +31,10 @@ footer{padding:24px 16px;color:#5b4a66;font-size:13px;text-align:center}
 <main class="wrap">
 <div class="grid">
 <div class="card"><h2>1. Download</h2><p>Download first. Your records stay separate for your school alone.</p>
-<a class="btn" href="/downloads/school-fees-desktop.zip" download onclick="logDl('desktop')">Desktop for Windows</a>
+<a class="btn" href="/downloads/school-fees-setup.exe" download onclick="logDl('desktop')">Desktop for Windows</a>
 <a class="btn alt" href="/downloads/school-fees-mobile.apk" download onclick="logDl('mobile')">Mobile app for Android</a>
 <a class="btn ghost" href="/school-fees/app.html">Open web version</a>
-<p class="small">Desktop: unzip, then open School Fees. Android: install the app file directly from here. iPhone: open the web version above, same screens, until the App Store version comes later. No Play Store or App Store download for now.</p></div>
+<p class="small">Desktop: download the Windows installer, install it, then open School Fees from your desktop. Android: install the app file directly from here. iPhone: open the web version above, same screens, until the App Store version comes later. No Play Store or App Store download for now.</p></div>
 <div class="card"><h2>2. Register school</h2>
 <label>School name</label><input id="regName" autocomplete="organization">
 <label>Email</label><input id="regEmail" type="email" autocomplete="email">
@@ -108,17 +108,21 @@ footer{padding:24px 16px;color:#5b4a66;font-size:13px;text-align:center}
 <footer>School Fees Platform. Test site on Journivo.</footer>
 <script>
 var API="https://jbwxsnozsfletudmwvdr.supabase.co/functions/v1/school-fees";
+var ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impid3hzbm96c2ZsZXR1ZG13dmRyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0NjUxMDUsImV4cCI6MjExMjA0MTEwNX0.KEDzVSUPOgLNdvXUR3qo3iCa8mFQZC8lQ2TpyhXEemE";
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function show(id,text,kind){var e=document.getElementById(id);e.className="msg "+(kind||"info");e.textContent=text}
 function val(id){return document.getElementById(id).value.trim()}
-async function api(body){var r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});var d={};try{d=await r.json()}catch(e){}d._status=r.status;return d}
+async function apiOnce(body){var r=await fetch(API,{method:"POST",mode:"cors",credentials:"omit",cache:"no-store",headers:{"Content-Type":"application/json","apikey":ANON_KEY,"Authorization":"Bearer "+ANON_KEY},body:JSON.stringify(body)});var d={};try{d=await r.json()}catch(e){}d._status=r.status;return d}
+async function api(body){for(var i=0;i<3;i++){try{return await apiOnce(body)}catch(e){if(i<2)await new Promise(function(r){setTimeout(r,1200*(i+1))})}}return {ok:false,error:"Network problem. Nothing was completed yet. Check internet and try again. If you already paid, do not pay again. Use Check payment status."}}
 function logDl(kind){api({action:"download_log",kind:kind}).catch(function(){})}
 async function registerSchool(){
+ try{
  var d=await api({action:"register_school",school_name:val("regName"),email:val("regEmail"),phone:val("regPhone")});
- if(d.ok){show("regMsg","Registered. Your school code is "+d.school_code+". Keep it safe.","ok");
+ if(d.ok){show("regMsg",(d.message||"Registered.")+" Your school code is "+d.school_code+". Keep it safe.","ok");
   document.getElementById("payCode").value=d.school_code;document.getElementById("claimCode").value=d.school_code;
   document.getElementById("payEmail").value=val("regEmail");document.getElementById("claimEmail").value=val("regEmail");
  }else show("regMsg",d.error||"Registration failed. Try again.","err");
+ }catch(e){show("regMsg","Network problem. Registration was not completed. Check internet and tap Register again.","err")}
 }
 async function pay(plan){
  show("payMsg","Opening Paystack payment. Please wait.","info");
@@ -128,7 +132,7 @@ async function pay(plan){
 }
 async function claimKey(){
  var d=await api({action:"claim_key",school_code:val("claimCode"),email:val("claimEmail"),reference:val("claimRef")});
- if(d.ok&&d.key){show("claimMsg","Payment verified. Your activation key is below. Enter it in the desktop or mobile app with your school code.","ok");
+ if(d.ok&&d.key){show("claimMsg","Payment verified. Your activation key is below"+(d.email_sent?" and has been sent to your email":"")+". Enter it in the desktop or mobile app with your school code.","ok");
   document.getElementById("keyOut").innerHTML='<div class="keybox">'+esc(d.key)+'</div><p class="small">Plan: '+esc(d.plan)+' &middot; Expires: '+esc(String(d.expiry||"").slice(0,10))+'</p>';
  }else if(d.ok){show("claimMsg",d.message||"Key already issued for this payment.","info")}
  else show("claimMsg",d.error||"Key could not be issued yet.","err");
@@ -141,7 +145,7 @@ async function checkPayment(){
 }
 async function sendInquiry(){
  var d=await api({action:"inquiry",school_name:val("inqName"),email:val("inqEmail"),phone:val("inqPhone"),message:val("inqMsg")});
- show("inqMsgOut",d.ok?"Inquiry sent. We will attend to you.":(d.error||"Inquiry failed."),d.ok?"ok":"err");
+ show("inqMsgOut",d.ok?(d.message||"Inquiry sent. We will attend to you."):(d.error||"Inquiry failed."),d.ok?"ok":"err");
 }
 function money(k){return "₦"+Number(k||0).toLocaleString("en-NG",{minimumFractionDigits:0})}
 function table(rows,cols){if(!rows||!rows.length)return "<p class=small>Nothing yet.</p>";
@@ -162,7 +166,7 @@ async function loadCreator(){
  document.getElementById("creatorStats").innerHTML='<div class="grid">'+
   [["Schools",t.schools],["Paid schools",Object.keys(paidSchools).length],["Revenue",money((t.revenue_kobo||0)/100)],["Monthly keys",monthlyKeys],["Yearly keys",yearlyKeys],["Activated keys",ks.activated],["Unused keys",ks.unused],["Suspended keys",ks.suspended],["Expired keys",ks.expired],["Invalid attempts",t.invalid_attempts],["Desktop downloads",dl.desktop],["Mobile downloads",dl.mobile],["Open inquiries",openInq],["Renewals due soon",t.renewals_due_14_days],["Test payments",t.test_payments],["Test paid schools",t.test_paid_schools],["Test amount",money((t.test_revenue_kobo||0)/100)]].map(function(x){return '<div class="card"><div class="stat">'+esc(x[1]==null?0:x[1])+'</div><p class="small">'+esc(x[0])+"</p></div>"}).join("")+"</div>";
  document.getElementById("creatorAlerts").innerHTML=table(d.renewals_due,[["School",function(r){return esc(r.school_code)}],["Plan",function(r){return esc(r.plan)}],["Expiry",function(r){return esc(String(r.expiry||"").slice(0,10))}]]);
- document.getElementById("creatorMode").textContent=(d.test_mode?"Test mode is on. No real money will move.":"Live mode is on. Real payments will be taken.")+(d.test_ready?" Test key is ready.":" Test key is not added in Supabase yet.");document.getElementById("creatorSchools").innerHTML=table(d.schools,[["School",function(r){return esc(r.name)}],["Code",function(r){return esc(r.school_code)}],["Email",function(r){return esc(r.email)}],["Phone",function(r){return esc(r.phone)}],["Joined",function(r){return esc(String(r.created_at||"").slice(0,10))}]]);
+ document.getElementById("creatorMode").textContent=(d.test_mode?"Test mode is on. No real money will move.":"Live mode is on. Real payments will be taken.")+(d.test_ready?" Test key is ready.":" Test key is not added in Supabase yet.")+(d.email_ready?" Resend email is ready.":" Resend email is not ready.");document.getElementById("creatorSchools").innerHTML=table(d.schools,[["School",function(r){return esc(r.name)}],["Code",function(r){return esc(r.school_code)}],["Email",function(r){return esc(r.email)}],["Phone",function(r){return esc(r.phone)}],["Joined",function(r){return esc(String(r.created_at||"").slice(0,10))}]]);
  document.getElementById("creatorKeys").innerHTML=table(d.keys,[["Key ending",function(r){return esc(r.key_last4)}],["School",function(r){return esc(r.school_code)}],["Plan",function(r){return esc(r.plan)}],["Status",function(r){return esc(r.status)}],["Expiry",function(r){return esc(String(r.expiry||"").slice(0,10))}],["Action",function(r){return '<button class="ghost" onclick="keyAction(\''+r.id+'\',\''+(r.status==="suspended"?"reactivate_key":"suspend_key")+'\')">'+(r.status==="suspended"?"Reactivate":"Suspend")+'</button> <button class="ghost" onclick="keyAction(\''+r.id+'\',\'resend_key\')">Resend</button>'}]]);
  document.getElementById("creatorPayments").innerHTML=table(d.payments,[["Reference",function(r){return esc(r.reference)}],["School",function(r){return esc(r.school_code)}],["Plan",function(r){return esc(r.plan)}],["Amount",function(r){return money((r.amount_kobo||0)/100)}],["Status",function(r){return esc(r.status)}],["Mode",function(r){return esc(r.mode||"live")}],["Date",function(r){return esc(String(r.created_at||"").slice(0,10))}]]);
  document.getElementById("creatorInquiries").innerHTML=table(d.inquiries,[["School",function(r){return esc(r.school_name)}],["Contact",function(r){return esc(r.email)+" "+esc(r.phone)}],["Message",function(r){return esc(r.message)}],["Status",function(r){return esc(r.status)}],["Reply",function(r){return '<input id="rep_'+r.id+'" placeholder="Write reply" value="'+esc(r.reply||"")+'"><button class="ghost" onclick="replyInquiry(\''+r.id+'\')">Save reply</button>'}]]);
@@ -177,7 +181,7 @@ async function keyAction(id,action2){
 }
 async function replyInquiry(id){
  var d=await api({action:"creator_action",creator_key:sessionStorage.getItem("sf_creator"),action2:"reply_inquiry",inquiry_id:id,reply:val("rep_"+id)});
- alert(d.ok?"Reply saved.":(d.error||"Reply failed."));if(d.ok)loadCreator();
+ alert(d.ok?(d.message||"Reply saved and sent by email."):(d.error||"Reply failed."));if(d.ok)loadCreator();
 }
 async function savePrices(){
  var m=Number(val("priceMonthly")),y=Number(val("priceYearly"));

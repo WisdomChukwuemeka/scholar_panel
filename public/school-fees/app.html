@@ -243,6 +243,7 @@ main{min-width:0}
 <script>
 "use strict";
 var API_URL = "https://jbwxsnozsfletudmwvdr.supabase.co/functions/v1/school-fees";
+var ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impid3hzbm96c2ZsZXR1ZG13dmRyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0NjUxMDUsImV4cCI6MjExMjA0MTEwNX0.KEDzVSUPOgLNdvXUR3qo3iCa8mFQZC8lQ2TpyhXEemE";
 var NAV = [
   ["dashboard","Dashboard"],["students","Students"],["classes","Classes"],["fees","Fees"],
   ["invoices","Invoices"],["payments","Payments"],["owing","Owing"],["reminders","Reminders"],
@@ -317,12 +318,13 @@ function deviceId(){
   if(!id){ id = "dev_" + uid() + uid(); localStorage.setItem("sfp_device", id); }
   return id;
 }
-function api(payload){
+function apiOnce(payload){
   var ctrl = ("AbortController" in window) ? new AbortController() : null;
   var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 20000) : null;
   return fetch(API_URL, {
     method:"POST",
-    headers:{"Content-Type":"application/json"},
+    headers:{"Content-Type":"application/json","apikey":ANON_KEY,"Authorization":"Bearer "+ANON_KEY},
+    mode:"cors", credentials:"omit", cache:"no-store",
     body:JSON.stringify(payload),
     signal: ctrl ? ctrl.signal : undefined
   }).then(function(res){
@@ -331,9 +333,22 @@ function api(payload){
   }).catch(function(err){
     if(timer) clearTimeout(timer);
     if(err && err.name === "AbortError") throw new Error("Server took too long. Check internet and try again.");
-    if(err instanceof TypeError) throw new Error("Could not reach server. Check internet and try again.");
+    if(err instanceof TypeError) throw new Error("Network problem. Your key was not checked yet. Check internet and tap Activate again.");
     throw err;
   });
+}
+function api(payload){
+  var attempt = 0;
+  function run(){
+    return apiOnce(payload).catch(function(err){
+      attempt++;
+      if(attempt < 3 && err && /Network problem|Server took too long/.test(err.message||"")){
+        return new Promise(function(r){setTimeout(r,1200*attempt)}).then(run);
+      }
+      throw err;
+    });
+  }
+  return run();
 }
 function isExpired(expiry){
   if(!expiry) return false;
@@ -1065,7 +1080,7 @@ function viewReminders(){
   var groups = reminderGroups().filter(function(g){
     return !q || g.student.name.toLowerCase().indexOf(q) >= 0;
   });
-  var html = pageHead("Reminders", "Copy a message, or open WhatsApp or email for each owing student.");
+  var html = pageHead("Reminders", "Send email through Resend, copy a message, or open WhatsApp for each owing student.");
   html += '<div class="toolbar"><div class="grow"><input data-search="reminderSearch" value="' + esc(UI.reminderSearch) +
     '" placeholder="Search student"></div></div>';
   if(!groups.length) return html + '<div class="card">' + emptyBox("No owing student to remind.") + "</div>";
@@ -1081,8 +1096,7 @@ function viewReminders(){
       '<div class="actions"><button class="btn smallBtn secondary" data-action="copyReminder" data-id="' + esc(st.id) + '">Copy text</button>' +
       (wa ? '<a class="btn smallBtn" href="https://wa.me/' + esc(wa) + "?text=" + encodeURIComponent(text) + '" target="_blank" rel="noopener">WhatsApp</a>'
           : '<span class="chip">No phone</span>') +
-      (st.parentEmail ? '<a class="btn smallBtn plain" href="mailto:' + esc(st.parentEmail) + "?subject=" + encodeURIComponent(subject) +
-          "&body=" + encodeURIComponent(text) + '">Email</a>' : '<span class="chip">No email</span>') +
+      (st.parentEmail ? '<button class="btn smallBtn plain" data-action="emailReminder" data-id="' + esc(st.id) + '">Send email</button>' : '<span class="chip">No email</span>') +
       "</div></div>";
   }).join("");
   return html;
@@ -1685,6 +1699,7 @@ document.addEventListener("click", function(ev){
   else if(action === "printReports") printReports();
   else if(action === "exportCsv") exportCsv(id);
   else if(action === "copyReminder") copyReminder(id);
+  else if(action === "emailReminder") emailReminder(id, el);
   else if(action === "verifyPayment" || action === "rejectPayment"){
     var p = byId(DB.payments,id); if(!p) return;
     if(action === "verifyPayment"){
@@ -1779,6 +1794,40 @@ function copyReminder(studentId){
     navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text); done(); });
   } else { fallbackCopy(text); done(); }
 }
+
+function queueReminder(payload){
+  try{
+    var q = JSON.parse(localStorage.getItem("sfp_reminder_queue") || "[]");
+    q.push(payload); localStorage.setItem("sfp_reminder_queue", JSON.stringify(q.slice(-50)));
+  }catch(e){}
+}
+function flushReminderQueue(){
+  var q;
+  try{ q = JSON.parse(localStorage.getItem("sfp_reminder_queue") || "[]"); }catch(e){ q = []; }
+  if(!q.length || !activation) return;
+  localStorage.removeItem("sfp_reminder_queue");
+  q.forEach(function(payload){
+    payload.key = activation.key; payload.school_code = activation.school_code;
+    api(payload).then(function(res){ if(!res || !res.ok) queueReminder(payload); })
+      .catch(function(){ queueReminder(payload); });
+  });
+}
+function emailReminder(studentId, btn){
+  var group = reminderGroups().find(function(g){ return g.student.id === studentId; });
+  if(!group || !group.student.parentEmail) return;
+  if(btn) btn.disabled = true;
+  toast("Sending reminder email");
+  api({action:"send_reminder", key:activation.key, school_code:activation.school_code,
+    parent_email:group.student.parentEmail, student_name:group.student.name,
+    school_name:DB.settings.name || activation.school_name || "Your school",
+    message:reminderText(group)})
+  .then(function(res){
+    if(res && res.ok){ audit("Sent owing reminder email", group.student.name); saveDB(); toast("Reminder email sent"); }
+    else toast(clean((res && (res.error || res.message)) || "Reminder email could not be sent"));
+  })
+  .catch(function(err){ queueReminder({action:"send_reminder",parent_email:group.student.parentEmail,student_name:group.student.name,school_name:DB.settings.name || activation.school_name || "Your school",message:reminderText(group)}); toast("Network problem. Reminder saved and will send when internet returns."); })
+  .then(function(){ if(btn) btn.disabled = false; });
+}
 function fallbackCopy(text){
   var area = document.createElement("textarea");
   area.value = text; area.style.position = "fixed"; area.style.opacity = "0";
@@ -1823,7 +1872,7 @@ function syncPush(){
       audit("Sync push", fmtDateTime(DB.lastSync));
       saveDB(); render(); toast("Sync push complete");
     })
-    .catch(function(err){ syncMessage("error", clean(err.message)); });
+    .catch(function(err){ try{localStorage.setItem("sfp_sync_pending","1")}catch(e){} syncMessage("error", clean(err.message) + " Your records are safe on this device and sync will retry when internet returns."); });
 }
 function syncPull(){
   if(!window.confirm("Pull cloud records? This replaces records on this device.")) return;
@@ -2092,11 +2141,13 @@ function revalidate(){
 }
 window.addEventListener("online", function(){
   if(activation && DB && !$("app").classList.contains("hidden")) revalidate();
+  try{ if(activation && DB && localStorage.getItem("sfp_sync_pending")){ localStorage.removeItem("sfp_sync_pending"); syncPush(); } }catch(e){}
+  flushReminderQueue();
 });
 $("activateForm").addEventListener("submit", function(ev){
   ev.preventDefault();
-  var code = $("schoolCode").value.trim();
-  var key = $("activationKey").value.trim();
+  var code = $("schoolCode").value.trim().toUpperCase();
+  var key = $("activationKey").value.trim().toUpperCase();
   var btn = $("activateBtn");
   if(!code || !key){ gateMessage("error", "Enter your school code and activation key."); return; }
   btn.disabled = true; btn.textContent = "Activating";

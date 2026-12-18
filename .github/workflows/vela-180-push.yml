@@ -1,0 +1,25 @@
+name: Vela 1.80 flyers and plan access one time push
+on:
+  push:
+    paths:
+      - .github/workflows/vela-180-push.yml
+permissions:
+  contents: write
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Guard and decode
+        run: |
+          grep -q 'Download Vela App' app/components/home.jsx
+          rm -f /tmp/bundle.zip; cat .vela180-push/part*.b64 | tr -d "[:space:]" | base64 -d > /tmp/bundle.zip
+          echo "70970867f27484979029d9acac27e8c59c3a502b2ad0c6e6659bc3a02e783d65  /tmp/bundle.zip" | sha256sum -c -
+          unzip -o /tmp/bundle.zip
+          echo "4e4dbddc26b17da850fc649e7f25e15777b961cdbcf859bd2d641bf220a4e28d  public/downloads/vela.apk" | sha256sum -c -
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm .github/workflows/vela-180-push.yml; rm -rf .vela180-push
+          git add public/downloads/vela.apk .github/workflows/vela-180-push.yml .vela180-push
+          git commit -m "Vela 1.80 flyers and plan access"; git push

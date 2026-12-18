@@ -26,7 +26,7 @@ footer{padding:24px 16px;color:#5b4a66;font-size:13px;text-align:center}
 <header><div class="wrap">
 <h1>School Fees Platform</h1>
 <p>Complete school fees records for small and big schools. Desktop works offline and online. Mobile app works on its own.</p>
-<p class="small" style="color:#e9ddff">Test site on Journivo. A full domain comes later if testing goes well.</p>
+<p class="small" style="color:#e9ddff">Test site on Journivo. A full domain comes later if testing goes well.</p><p id="modeBanner" class="small" style="color:#fff;font-weight:700">Checking payment mode.</p>
 </div></header>
 <main class="wrap">
 <div class="grid">
@@ -34,7 +34,7 @@ footer{padding:24px 16px;color:#5b4a66;font-size:13px;text-align:center}
 <a class="btn" href="/downloads/school-fees-desktop.zip" download onclick="logDl('desktop')">Desktop for Windows</a>
 <a class="btn alt" href="/downloads/school-fees-mobile.apk" download onclick="logDl('mobile')">Mobile app for Android</a>
 <a class="btn ghost" href="/school-fees/app.html">Open web version</a>
-<p class="small">Desktop: unzip, then open School Fees. Mobile: install the app file.</p></div>
+<p class="small">Desktop: unzip, then open School Fees. Android: install the app file directly from here. iPhone: open the web version above, same screens, until the App Store version comes later. No Play Store or App Store download for now.</p></div>
 <div class="card"><h2>2. Register school</h2>
 <label>School name</label><input id="regName" autocomplete="organization">
 <label>Email</label><input id="regEmail" type="email" autocomplete="email">
@@ -50,7 +50,7 @@ footer{padding:24px 16px;color:#5b4a66;font-size:13px;text-align:center}
 <button class="alt" onclick="pay('yearly')">Pay yearly</button>
 <div id="payMsg" class="msg"></div>
 <p class="small">Payment opens on Paystack. After payment, return here and claim your key below.</p>
-<p class="small">Direct Paystack pages: <a href="https://paystack.com/pay/q4p0lin5ar">monthly page</a> and <a href="https://paystack.com/pay/jfyx9lkynp">yearly page</a>. Keys from direct page payments are confirmed by the Creator after review.</p></div>
+<p class="small" id="modeNote">In Test mode, use a Paystack test card. No real money will move.</p><p class="small">Direct Paystack pages (live pages, Creator review): <a href="https://paystack.com/pay/q4p0lin5ar">monthly page</a> and <a href="https://paystack.com/pay/jfyx9lkynp">yearly page</a>. Keys from direct page payments are confirmed by the Creator after review.</p></div>
 <div class="card"><h2>4. Claim your key</h2>
 <label>School code</label><input id="claimCode">
 <label>Email used for payment</label><input id="claimEmail" type="email">
@@ -86,6 +86,7 @@ footer{padding:24px 16px;color:#5b4a66;font-size:13px;text-align:center}
 <section id="creatorPanel" class="hidden">
 <div class="card"><h2>Creator dashboard</h2><div id="creatorStats"></div></div>
 <div class="grid">
+<div class="card"><h3>Payment mode</h3><p class="small" id="creatorMode">Checking mode.</p><button onclick="setMode('test')">Use Test mode</button><button class="alt" onclick="setMode('live')">Switch to Live mode</button><div id="modeMsg" class="msg"></div><p class="small">Test payments are labelled test. They never count as real revenue or real paid schools.</p></div>
 <div class="card"><h3>Issue test key</h3>
 <label>School code</label><input id="testCode">
 <label>Plan</label><select id="testPlan"><option value="monthly">Monthly</option><option value="yearly">Yearly</option></select>
@@ -154,16 +155,16 @@ async function loadCreator(){
  sessionStorage.setItem("sf_creator",key);show("creatorMsg","Creator dashboard open.","ok");
  document.getElementById("creatorPanel").classList.remove("hidden");
  var t=d.totals||{};var ks=t.keys_by_status||{};var dl=d.downloads_by_kind||{};
- var paidSchools={};(d.payments||[]).forEach(function(p){if(p.status==="success")paidSchools[p.school_code]=1});
+ var paidSchools={};(d.payments||[]).forEach(function(p){if(p.status==="success"&&p.mode!=="test")paidSchools[p.school_code]=1});
  var monthlyKeys=(d.keys||[]).filter(function(k){return k.plan==="monthly"}).length;
  var yearlyKeys=(d.keys||[]).filter(function(k){return k.plan==="yearly"}).length;
  var openInq=(d.inquiries||[]).filter(function(i){return i.status!=="replied"}).length;
  document.getElementById("creatorStats").innerHTML='<div class="grid">'+
-  [["Schools",t.schools],["Paid schools",Object.keys(paidSchools).length],["Revenue",money((t.revenue_kobo||0)/100)],["Monthly keys",monthlyKeys],["Yearly keys",yearlyKeys],["Activated keys",ks.activated],["Unused keys",ks.unused],["Suspended keys",ks.suspended],["Expired keys",ks.expired],["Invalid attempts",t.invalid_attempts],["Desktop downloads",dl.desktop],["Mobile downloads",dl.mobile],["Open inquiries",openInq],["Renewals due soon",t.renewals_due_14_days]].map(function(x){return '<div class="card"><div class="stat">'+esc(x[1]==null?0:x[1])+'</div><p class="small">'+esc(x[0])+"</p></div>"}).join("")+"</div>";
+  [["Schools",t.schools],["Paid schools",Object.keys(paidSchools).length],["Revenue",money((t.revenue_kobo||0)/100)],["Monthly keys",monthlyKeys],["Yearly keys",yearlyKeys],["Activated keys",ks.activated],["Unused keys",ks.unused],["Suspended keys",ks.suspended],["Expired keys",ks.expired],["Invalid attempts",t.invalid_attempts],["Desktop downloads",dl.desktop],["Mobile downloads",dl.mobile],["Open inquiries",openInq],["Renewals due soon",t.renewals_due_14_days],["Test payments",t.test_payments],["Test paid schools",t.test_paid_schools],["Test amount",money((t.test_revenue_kobo||0)/100)]].map(function(x){return '<div class="card"><div class="stat">'+esc(x[1]==null?0:x[1])+'</div><p class="small">'+esc(x[0])+"</p></div>"}).join("")+"</div>";
  document.getElementById("creatorAlerts").innerHTML=table(d.renewals_due,[["School",function(r){return esc(r.school_code)}],["Plan",function(r){return esc(r.plan)}],["Expiry",function(r){return esc(String(r.expiry||"").slice(0,10))}]]);
- document.getElementById("creatorSchools").innerHTML=table(d.schools,[["School",function(r){return esc(r.name)}],["Code",function(r){return esc(r.school_code)}],["Email",function(r){return esc(r.email)}],["Phone",function(r){return esc(r.phone)}],["Joined",function(r){return esc(String(r.created_at||"").slice(0,10))}]]);
+ document.getElementById("creatorMode").textContent=(d.test_mode?"Test mode is on. No real money will move.":"Live mode is on. Real payments will be taken.")+(d.test_ready?" Test key is ready.":" Test key is not added in Supabase yet.");document.getElementById("creatorSchools").innerHTML=table(d.schools,[["School",function(r){return esc(r.name)}],["Code",function(r){return esc(r.school_code)}],["Email",function(r){return esc(r.email)}],["Phone",function(r){return esc(r.phone)}],["Joined",function(r){return esc(String(r.created_at||"").slice(0,10))}]]);
  document.getElementById("creatorKeys").innerHTML=table(d.keys,[["Key ending",function(r){return esc(r.key_last4)}],["School",function(r){return esc(r.school_code)}],["Plan",function(r){return esc(r.plan)}],["Status",function(r){return esc(r.status)}],["Expiry",function(r){return esc(String(r.expiry||"").slice(0,10))}],["Action",function(r){return '<button class="ghost" onclick="keyAction(\''+r.id+'\',\''+(r.status==="suspended"?"reactivate_key":"suspend_key")+'\')">'+(r.status==="suspended"?"Reactivate":"Suspend")+'</button> <button class="ghost" onclick="keyAction(\''+r.id+'\',\'resend_key\')">Resend</button>'}]]);
- document.getElementById("creatorPayments").innerHTML=table(d.payments,[["Reference",function(r){return esc(r.reference)}],["School",function(r){return esc(r.school_code)}],["Plan",function(r){return esc(r.plan)}],["Amount",function(r){return money((r.amount_kobo||0)/100)}],["Status",function(r){return esc(r.status)}],["Date",function(r){return esc(String(r.created_at||"").slice(0,10))}]]);
+ document.getElementById("creatorPayments").innerHTML=table(d.payments,[["Reference",function(r){return esc(r.reference)}],["School",function(r){return esc(r.school_code)}],["Plan",function(r){return esc(r.plan)}],["Amount",function(r){return money((r.amount_kobo||0)/100)}],["Status",function(r){return esc(r.status)}],["Mode",function(r){return esc(r.mode||"live")}],["Date",function(r){return esc(String(r.created_at||"").slice(0,10))}]]);
  document.getElementById("creatorInquiries").innerHTML=table(d.inquiries,[["School",function(r){return esc(r.school_name)}],["Contact",function(r){return esc(r.email)+" "+esc(r.phone)}],["Message",function(r){return esc(r.message)}],["Status",function(r){return esc(r.status)}],["Reply",function(r){return '<input id="rep_'+r.id+'" placeholder="Write reply" value="'+esc(r.reply||"")+'"><button class="ghost" onclick="replyInquiry(\''+r.id+'\')">Save reply</button>'}]]);
  document.getElementById("creatorEvents").innerHTML=table(d.events,[["When",function(r){return esc(String(r.created_at||"").replace("T"," ").slice(0,16))}],["Event",function(r){return esc(r.kind)}],["Detail",function(r){return esc(JSON.stringify(r.detail||{}))}]]);
  if(d.prices){document.getElementById("priceMonthly").value=Math.round((d.prices.monthly_kobo||500000)/100);document.getElementById("priceYearly").value=Math.round((d.prices.yearly_kobo||5000000)/100)}
@@ -185,6 +186,11 @@ async function savePrices(){
  show("priceMsg",d.ok?"Prices saved. New purchases and renewals now use the new prices.":(d.error||"Prices could not be saved."),d.ok?"ok":"err");
  if(d.ok)loadCreator();
 }
+async function setMode(mode){
+ if(!confirm(mode==="test"?"Use Test mode? No real money will move.":"Switch to Live mode? Real payments will be taken."))return;
+ var d=await api({action:"creator_action",creator_key:sessionStorage.getItem("sf_creator"),action2:"set_payment_mode",mode:mode,confirm:true});
+ show("modeMsg",d.ok?d.message:(d.error||"Mode could not be changed."),d.ok?"ok":"err");if(d.ok)loadCreator();
+}
 async function issueTest(){
  var d=await api({action:"creator_action",creator_key:sessionStorage.getItem("sf_creator"),action2:"issue_test_key",school_code:val("testCode"),plan:val("testPlan")});
  document.getElementById("testOut").innerHTML=d.ok?'<div class="keybox">'+esc(d.key)+'</div><p class="small">Test key. Expires '+esc(String(d.expiry||"").slice(0,10))+"</p>":'<div class="msg err">'+esc(d.error||"Test key failed.")+"</div>";
@@ -194,6 +200,6 @@ async function issueTest(){
  var code=localStorage.getItem("sf_code"),email=localStorage.getItem("sf_email");
  if(code){document.getElementById("claimCode").value=code;document.getElementById("payCode").value=code}
  if(email){document.getElementById("claimEmail").value=email;document.getElementById("payEmail").value=email}
-api({action:"get_prices"}).then(function(d){if(d.ok){document.getElementById("dispMonthly").textContent=money((d.monthly_kobo||500000)/100);document.getElementById("dispYearly").textContent=money((d.yearly_kobo||5000000)/100)}}).catch(function(){});
+api({action:"get_prices"}).then(function(d){if(d.ok){document.getElementById("dispMonthly").textContent=money((d.monthly_kobo||500000)/100);document.getElementById("dispYearly").textContent=money((d.yearly_kobo||5000000)/100);document.getElementById("modeBanner").textContent=d.test_mode?"Test mode. No real money will move. Use a Paystack test card.":"Live mode. Real payments.";document.getElementById("modeNote").textContent=d.test_mode?"In Test mode, use a Paystack test card. No real money will move.":"Live mode. Real payment will be taken."}}).catch(function(){});
 })();
 </script></body></html>

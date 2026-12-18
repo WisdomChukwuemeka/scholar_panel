@@ -186,7 +186,7 @@ main{min-width:0}
 
     <div class="gateSection">
       <h2>Buy activation</h2>
-      <p class="muted" style="margin:0 0 14px">Use the school code above and the email you registered with. Both plans are renewable.</p>
+      <p class="muted" style="margin:0 0 14px">Use the school code above and the email you registered with. Both plans are renewable.</p><div class="msg info" id="modeNote" style="margin:0 0 14px">Checking payment mode.</div>
       <div class="field">
         <label for="gateEmail">School email</label>
         <input id="gateEmail" name="email" type="email" autocomplete="email" placeholder="Enter school email">
@@ -2119,6 +2119,7 @@ $("activateForm").addEventListener("submit", function(ev){
     .catch(function(err){ gateMessage("error", err.message); })
     .then(function(){ btn.disabled = false; btn.textContent = "Activate"; });
 });
+api({action:"get_prices"}).then(function(d){var e=$("modeNote");if(e&&d.ok)e.textContent=d.test_mode?"Test mode. No real money will move. Use a Paystack test card. Parent test payments use a pk_test public key in Settings, Payments.":"Live mode. Real payments.";}).catch(function(){});
 (function init(){
   try{ activation = JSON.parse(localStorage.getItem("sfp_activation") || "null"); }
   catch(e){ activation = null; }

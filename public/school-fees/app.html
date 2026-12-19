@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fevia</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20240%20240%22%3E%3Crect%20width%3D%22240%22%20height%3D%22240%22%20rx%3D%2254%22%20fill%3D%22%23451232%22/%3E%3Cg%20transform%3D%22translate%2836%2C36%29%20scale%281.4%29%22%3E%3Cpath%20d%3D%22M60%2032%20C46%2022%2029%2020%2014%2025%20L14%2090%20C29%2085%2046%2087%2060%2097%20Z%22%20fill%3D%22%236d1f4e%22/%3E%3Cpath%20d%3D%22M60%2032%20C74%2022%2091%2020%20106%2025%20L106%2090%20C91%2085%2074%2087%2060%2097%20Z%22%20fill%3D%22%233730a3%22/%3E%3Cpath%20d%3D%22M60%2032%20L60%2097%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223%22%20opacity%3D%220.35%22/%3E%3Cg%20fill%3D%22%23ffffff%22%3E%3Crect%20x%3D%2227%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%2238%22%20rx%3D%224%22/%3E%3Crect%20x%3D%2227%22%20y%3D%2240%22%20width%3D%2221%22%20height%3D%228%22%20rx%3D%224%22/%3E%3Crect%20x%3D%2227%22%20y%3D%2255%22%20width%3D%2216%22%20height%3D%227.5%22%20rx%3D%223.75%22/%3E%3C/g%3E%3Cpath%20d%3D%22M71%2061%20L80%2070%20L96%2045%22%20fill%3D%22none%22%20stroke%3D%22%23e3c565%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#6d1f4e">
 <style>
 :root{
   --plum:#6d1f4e; --plum2:#57173d; --indigo:#3730a3; --indigo2:#2c2785;
@@ -531,6 +533,23 @@ html[data-theme="dark"] .pdSettled{background:#173d2a;color:#a9e8c6;border-color
 html[data-theme="dark"] .pdNote{background:#3a2c10;color:#f5d9a0;border-color:#6b5518}
 html[data-theme="dark"] .pdReminderIcon.gold{background:#453311;color:#f5c86b}
 html[data-theme="dark"] .pdHero{background:linear-gradient(135deg,#43103d,#3730a3)}
+
+/* Fevia Concept 1 logo, Open Book Tick */
+.logoMark{background:transparent!important;color:inherit}
+.feviaLogoMark{display:block;width:100%;height:100%}
+.gateLogo{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.gateLogo .logoMark{width:64px;height:64px;margin:0;flex:none}
+.gateLogo h1{margin:0}
+.brand .logoMark{width:42px;height:42px}
+.pdBrand{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-weight:800;letter-spacing:.01em}
+.pdBrand .feviaLogoMark{width:40px;height:40px;flex:none}
+.printDoc .docBrand{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.printDoc .docBrand .feviaLogoMark{width:44px;height:44px;flex:none}
+.printDoc .docBrandName{font-size:20px;font-weight:800;color:#2a0f22;line-height:1}
+.printDoc .docBrandSub{font-size:11px;color:#6f625f;margin-top:2px}
+.aboutLogo{display:flex;align-items:center;gap:14px}
+.aboutLogo .feviaLogoMark{width:56px;height:56px;flex:none}
+@media(max-width:640px){.gateLogo .logoMark{width:54px;height:54px}.brand .logoMark{width:38px;height:38px}}
 </style>
 <script>(function(){try{var a=JSON.parse(localStorage.getItem("fevia_appearance")||"{}");var t=["light","dark","system"].indexOf(a.theme)>=0?a.theme:"system";var f=["small","medium","large","xlarge"].indexOf(a.font)>=0?a.font:"medium";var dark=t==="dark"||(t==="system"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",dark?"dark":"light");document.documentElement.setAttribute("data-theme-pref",t);document.documentElement.setAttribute("data-font",f);}catch(e){document.documentElement.setAttribute("data-theme","light");document.documentElement.setAttribute("data-font","medium");}})();</script>
 </head>
@@ -538,8 +557,7 @@ html[data-theme="dark"] .pdHero{background:linear-gradient(135deg,#43103d,#3730a
 
 <section id="gate" class="gate">
   <div class="gateCard">
-    <div class="logoMark">F</div>
-    <h1>Fevia</h1>
+    <div class="gateLogo"><div class="logoMark"><svg class="feviaLogoMark" viewBox="0 0 120 120" role="img" aria-label="Fevia logo" focusable="false"><path d="M60 32 C46 22 29 20 14 25 L14 90 C29 85 46 87 60 97 Z" fill="#6d1f4e"/><path d="M60 32 C74 22 91 20 106 25 L106 90 C91 85 74 87 60 97 Z" fill="#3730a3"/><path d="M60 32 L60 97" stroke="#ffffff" stroke-width="3" opacity="0.35"/><g fill="#ffffff"><rect x="27" y="40" width="8" height="38" rx="4"/><rect x="27" y="40" width="21" height="8" rx="4"/><rect x="27" y="55" width="16" height="7.5" rx="3.75"/></g><path d="M71 61 L80 70 L96 45" fill="none" stroke="#e3c565" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h1>Fevia</h1></div>
     <p class="tagline">School fees, beautifully organised</p>
     <p class="muted" style="margin:0 0 14px">Fees, invoices and receipts for Nigerian schools.</p>
     <button class="btn indigo gateParentJump" id="parentLoginJumpBtn" type="button">Parent login</button>
@@ -629,7 +647,7 @@ html[data-theme="dark"] .pdHero{background:linear-gradient(135deg,#43103d,#3730a
     <div class="topbarInner">
       <button class="burger" id="burgerBtn" type="button" aria-label="Open menu" aria-expanded="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <div class="brand">
-        <div class="logoMark">F</div>
+        <div class="logoMark"><svg class="feviaLogoMark" viewBox="0 0 120 120" role="img" aria-label="Fevia logo" focusable="false"><path d="M60 32 C46 22 29 20 14 25 L14 90 C29 85 46 87 60 97 Z" fill="#6d1f4e"/><path d="M60 32 C74 22 91 20 106 25 L106 90 C91 85 74 87 60 97 Z" fill="#3730a3"/><path d="M60 32 L60 97" stroke="#ffffff" stroke-width="3" opacity="0.35"/><g fill="#ffffff"><rect x="27" y="40" width="8" height="38" rx="4"/><rect x="27" y="40" width="21" height="8" rx="4"/><rect x="27" y="55" width="16" height="7.5" rx="3.75"/></g><path d="M71 61 L80 70 L96 45" fill="none" stroke="#e3c565" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <div style="min-width:0">
           <div class="brandName" id="brandName">Fevia</div>
           <div class="brandSub" id="brandSub"></div>
@@ -655,6 +673,7 @@ html[data-theme="dark"] .pdHero{background:linear-gradient(135deg,#43103d,#3730a
 "use strict";
 /* Appearance: theme and font size, saved per device */
 var APPEARANCE_KEY="fevia_appearance";
+var FEVIA_LOGO_SVG = '<svg class="feviaLogoMark" viewBox="0 0 120 120" role="img" aria-label="Fevia logo" focusable="false"><path d="M60 32 C46 22 29 20 14 25 L14 90 C29 85 46 87 60 97 Z" fill="#6d1f4e"/><path d="M60 32 C74 22 91 20 106 25 L106 90 C91 85 74 87 60 97 Z" fill="#3730a3"/><path d="M60 32 L60 97" stroke="#ffffff" stroke-width="3" opacity="0.35"/><g fill="#ffffff"><rect x="27" y="40" width="8" height="38" rx="4"/><rect x="27" y="40" width="21" height="8" rx="4"/><rect x="27" y="55" width="16" height="7.5" rx="3.75"/></g><path d="M71 61 L80 70 L96 45" fill="none" stroke="#e3c565" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function getAppearance(){var a={theme:"system",font:"medium"};try{var raw=JSON.parse(localStorage.getItem(APPEARANCE_KEY)||"{}");if(["light","dark","system"].indexOf(raw.theme)>=0)a.theme=raw.theme;if(["small","medium","large","xlarge"].indexOf(raw.font)>=0)a.font=raw.font;}catch(e){}return a;}
 function applyAppearance(){var a=getAppearance();var dark=a.theme==="dark"||(a.theme==="system"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",dark?"dark":"light");document.documentElement.setAttribute("data-theme-pref",a.theme);document.documentElement.setAttribute("data-font",a.font);return a;}
 function setAppearance(patch){var a=getAppearance();Object.assign(a,patch);try{localStorage.setItem(APPEARANCE_KEY,JSON.stringify(a));}catch(e){}applyAppearance();return a;}
@@ -1317,7 +1336,7 @@ function viewParent(){
   var hour = new Date().getHours();
   var greeting = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
   var html = '<div class="pd">';
-  html += '<div class="pdHero"><div class="pdEyebrow">' + greeting + "</div>" +
+  html += '<div class="pdHero"><div class="pdBrand">' + FEVIA_LOGO_SVG + '<span>Fevia</span></div><div class="pdEyebrow">' + greeting + "</div>" +
     "<h1>Welcome back, " + pdText(parentName) + ".</h1>" +
     "<p>Your children, balances and receipts are together in one calm place. Pay from home and keep every receipt safe.</p>" +
     '<div class="pdSchool">' + pdText(DB.settings.name || "Your school") + "</div></div>";
@@ -2264,6 +2283,7 @@ function settingsGeneral(){
     '<button class="btn" type="submit">Save settings</button></form></div>' +
     appearanceCard() +
     '<div class="card"><h3>Notifications</h3><p class="muted">The bell at the top shows owing fees, payments needing approval and plan expiry. Reminder emails go through Resend. Tap Enable phone notifications and this device will receive remote push alerts for parent payments, approvals, reminders and overdue fees, even when Fevia is closed. Reminder emails also go through Resend.</p><div class="actions"><button class="btn secondary" type="button" data-action="enableNotifications">Enable phone notifications</button><button class="btn plain" type="button" data-action="testNotification">Send test notification</button></div></div>' +
+    '<div class="card"><div class="aboutLogo">' + FEVIA_LOGO_SVG + '<div><h3 style="margin:0">Fevia</h3><p class="muted" style="margin:2px 0 0">School fees, beautifully organised</p></div></div></div>' +
     '<div class="card"><h3>Account</h3><p class="muted">Log out to return to the first screen, where Parent login is. Your school records, activation and parent codes stay saved on this device.</p><button class="btn danger" type="button" data-action="schoolLogout">' + ico("logout") + 'Log out</button></div>';
 }
 function settingsPayments(){
@@ -2413,7 +2433,7 @@ function handlePrintAction(action){
 }
 function printHead(title, number){
   var st = DB.settings;
-  return '<div class="head"><div><h1>' + esc(st.name || activation.school_name || "School") + "</h1>" +
+  return '<div class="head"><div><div class="docBrand">' + FEVIA_LOGO_SVG + '<div><div class="docBrandName">Fevia</div><div class="docBrandSub">School fees, beautifully organised</div></div></div><h1>' + esc(st.name || activation.school_name || "School") + "</h1>" +
     '<p class="muted" style="margin:4px 0">' + esc(st.address || "") +
     (st.phone ? "<br>" + esc(st.phone) : "") + (st.email ? "<br>" + esc(st.email) : "") + "</p></div>" +
     '<div style="text-align:right"><h2>' + esc(title) + '</h2><p style="margin:4px 0"><strong>' + esc(number) + "</strong></p></div></div>";

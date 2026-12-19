@@ -208,6 +208,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;borde
 <div class="card"><h3 style="margin-top:0">Creator</h3><p>Private dashboard for the Creator only.</p>
 <label>Creator key</label><input id="creatorKey" type="password">
 <button class="alt" onclick="loadCreator()" style="margin-top:14px">Open Creator dashboard</button>
+<button class="ghost" onclick="enableCreatorPush()" style="margin-top:14px">Enable inquiry push on this device</button>
 <div id="creatorMsg" class="msg"></div></div>
 </div>
 
@@ -340,6 +341,24 @@ function table(rows,cols){if(!rows||!rows.length)return "<p class=small>Nothing 
  var h="<div style='overflow:auto'><table><tr>"+cols.map(function(c){return "<th>"+esc(c[0])+"</th>"}).join("")+"</tr>";
  rows.forEach(function(r){h+="<tr>"+cols.map(function(c){return "<td>"+c[1](r)+"</td>"}).join("")+"</tr>"});
  return h+"</table></div>"}
+function urlBase64ToUint8Array(b){var p="=".repeat((4-b.length%4)%4);var raw=atob((b+p).replace(/-/g,"+").replace(/_/g,"/"));var o=new Uint8Array(raw.length);for(var i=0;i<raw.length;i++)o[i]=raw.charCodeAt(i);return o}
+async function enableCreatorPush(){
+ var key=val("creatorKey")||sessionStorage.getItem("sf_creator")||"";
+ if(!key){show("creatorMsg","Enter your Creator key first, then tap Enable inquiry push.","err");return}
+ if(!("serviceWorker" in navigator)||!("PushManager" in window)){show("creatorMsg","This browser does not support web push. Use Chrome on Android or desktop.","err");return}
+ try{
+  var perm=await Notification.requestPermission();
+  if(perm!=="granted"){show("creatorMsg","Notifications not allowed on this device.","err");return}
+  var cfg=await api({action:"push_config"});
+  if(!cfg.ok||!cfg.vapid_public_key){show("creatorMsg","Push server is not ready yet.","err");return}
+  var reg=await navigator.serviceWorker.register("/school-fees/sw.js",{scope:"/school-fees/"});
+  await navigator.serviceWorker.ready;
+  var sub=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlBase64ToUint8Array(cfg.vapid_public_key)});
+  var d=await api({action:"register_push_token",role:"creator",creator_key:key,platform:"web",subscription:sub.toJSON()});
+  show("creatorMsg",d.ok?"Inquiry push is on for this device, even when the browser is closed.":(d.error||"Push could not be enabled."),d.ok?"ok":"err");
+  if(d.ok){var t=await api({action:"test_push",role:"creator",creator_key:key});if(t.ok)show("creatorMsg","Inquiry push is on. A test push was sent to this device.","ok")}
+ }catch(e){show("creatorMsg","Push could not be enabled here. Try Chrome and allow notifications.","err")}
+}
 async function loadCreator(){
  var key=val("creatorKey");show("creatorMsg","Loading dashboard.","info");
  var d=await api({action:"creator_stats",creator_key:key});

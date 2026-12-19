@@ -428,6 +428,109 @@ html[data-theme="dark"] .printPreviewBody .printDoc{background:#fff;color:#1d152
 .printDoc h1{color:#5b1746}.printDoc h2{color:#3730a3}.printDoc th{background:#faf3ee;color:#5b4238}.printDoc .muted{color:#6f625f}.printDoc .payBox{background:#fdfaf6;border-color:#e9ddd6;color:#1d1526}.printDoc .totals .row{border-bottom-color:#e9ddd6}
 html[data-theme="dark"] .printDoc th{background:#faf3ee;color:#5b4238}html[data-theme="dark"] .printDoc td{border-bottom-color:#e9ddd6;color:#1d1526}html[data-theme="dark"] .printDoc .chip{background:#eef0fa;color:#3730a3}
 .printDoc .tableWrap{background:#fff;border-color:#e9ddd6}html[data-theme="dark"] .printDoc .tableWrap{background:#fff;border-color:#e9ddd6}
+/* Parent dashboard redesign, Wisdom approved 19 Dec 2026. Presentation only. */
+.pd{max-width:980px;margin:0 auto;min-width:0}
+.pd section{scroll-margin-top:84px}
+.pdHero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--plum2),var(--plum));color:#fff;border-radius:28px;padding:26px 24px 66px}
+.pdHero:before{content:"";position:absolute;width:260px;height:260px;border:34px solid rgba(201,138,18,.22);border-radius:50%;right:-110px;top:-120px}
+.pdHero:after{content:"";position:absolute;width:150px;height:150px;background:rgba(55,48,163,.45);border-radius:50%;left:-70px;bottom:-90px}
+.pdHero>*{position:relative;z-index:2}
+.pdEyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:calc(11px*var(--fs));font-weight:800;color:#f2c66d}
+.pdHero h1{margin:8px 0 6px;color:#fff;font-size:calc(30px*var(--fs));line-height:1.15;letter-spacing:-.02em;overflow-wrap:anywhere}
+.pdHero p{margin:0;color:#f3dbe9;line-height:1.5;font-size:calc(14px*var(--fs));max-width:620px}
+.pdSchool{display:inline-flex;gap:7px;align-items:center;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);padding:7px 11px;border-radius:999px;font-size:calc(12px*var(--fs));font-weight:700;margin-top:14px;max-width:100%;overflow-wrap:anywhere}
+.pdBalance{position:relative;z-index:3;margin:-46px 18px 0;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 18px 40px rgba(74,18,52,.16)}
+.pdBalanceTop{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;min-width:0}
+.pdLabel{font-size:calc(12px*var(--fs));color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.pdAmount{font-size:calc(32px*var(--fs));font-weight:900;letter-spacing:-.03em;color:var(--indigo);margin:3px 0;overflow-wrap:anywhere;line-height:1.15}
+.pdDue{font-size:calc(13px*var(--fs));color:var(--plum);font-weight:700}
+.pdRing{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;flex:none}
+.pdRing span{width:58px;height:58px;background:var(--card);color:var(--plum);border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:calc(15px*var(--fs))}
+.pdProgress{height:9px;background:var(--soft);border-radius:99px;overflow:hidden;margin:14px 0 8px}
+.pdProgress i{display:block;height:100%;background:var(--indigo);border-radius:99px;max-width:100%}
+.pdProgress.done i{background:var(--good)}
+.pdRow{display:flex;justify-content:space-between;gap:12px;align-items:center;min-width:0}
+.pdPay{width:100%;border-radius:16px;padding:15px;font-weight:900;font-size:calc(16px*var(--fs));margin-top:14px;box-shadow:0 10px 22px rgba(109,31,78,.28);white-space:normal;text-align:center}
+.pdTrust{display:flex;gap:8px;margin-top:12px}
+.pdTrust div{flex:1;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:10px;font-size:calc(11.5px*var(--fs));line-height:1.35;color:var(--ink);font-weight:650;min-width:0}
+.pdSettled{margin-top:14px;background:#e5f4ec;color:#14713d;border:1px solid #bfe6cf;border-radius:14px;padding:12px 14px;font-weight:750;font-size:calc(14px*var(--fs))}
+.pdQuick{display:flex;gap:8px;flex-wrap:wrap;margin:16px 2px 0}
+.pdQuick .btn{flex:1 1 100px}
+.pdSection{padding:22px 2px 0}
+.pdSectionHead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:12px}
+.pdSectionHead h2{margin:0;font-size:calc(20px*var(--fs));letter-spacing:-.02em;color:var(--ink)}
+.pdLink{color:var(--indigo);font-weight:850;text-decoration:none;font-size:calc(14px*var(--fs));white-space:nowrap}
+.pdKids{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.pdKid{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:var(--shadow);min-width:0}
+.pdKidHead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.pdKidId{display:flex;gap:12px;align-items:center;min-width:0}
+.pdAvatar{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:calc(19px*var(--fs));flex:none}
+.pdAvatar.a0{background:#3730a3}.pdAvatar.a1{background:#b97d0a}.pdAvatar.a2{background:#6d1f4e}.pdAvatar.a3{background:#14713d}
+.pdKid h3{margin:0;font-size:calc(17px*var(--fs));overflow-wrap:anywhere}
+.pdKidBalance{font-weight:900;color:var(--indigo);font-size:calc(19px*var(--fs));text-align:right;white-space:nowrap;flex:none}
+.pdKidBalance.done{color:var(--good)}
+.pdKidFoot{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.pdKidFoot .btn{flex:1 1 130px;white-space:normal;text-align:center}
+.pdDetail{margin-top:14px}
+.pdDetailHead{background:#3730a3;color:#fff;border-radius:22px;padding:18px;box-shadow:var(--shadow)}
+.pdDetailHead .pdAvatar{background:#fff;color:#3730a3}
+.pdDetailHead h3{margin:0;font-size:calc(20px*var(--fs));overflow-wrap:anywhere}
+.pdDetailHead .pdSub{opacity:.88;font-size:calc(13px*var(--fs))}
+.pdDetailBalance{font-size:calc(34px*var(--fs));font-weight:900;line-height:1.15;margin:4px 0;overflow-wrap:anywhere}
+.pdDetailLabel{margin-top:18px;font-size:calc(12px*var(--fs));font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#cfccff}
+.pdGrid2{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.pdCard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:17px;margin-top:14px;box-shadow:var(--shadow);min-width:0}
+.pdCard h3{margin-top:0}
+.pdLine{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);min-width:0}
+.pdLine:last-child{border-bottom:0}
+.pdLine b{text-align:right;overflow-wrap:anywhere}
+.pdSteps{display:flex;align-items:center;margin:16px 2px 6px}
+.pdDot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--soft2);color:var(--indigo);font-weight:900;font-size:13px;flex:none}
+.pdDot.done{background:#14713d;color:#fff}.pdDot.now{background:#c98a12;color:#fff}
+.pdBar{height:5px;background:var(--soft);flex:1;min-width:8px}.pdBar.done{background:#14713d}
+.pdStepLabels{display:flex;justify-content:space-between;gap:8px;font-size:calc(12px*var(--fs));color:var(--muted)}
+.pdStepLabels span{overflow-wrap:anywhere}
+.pdNote{background:#fff8e8;border:1px solid #f3dfae;color:#6b4a00;border-radius:16px;padding:13px;font-size:calc(13px*var(--fs));line-height:1.5;margin-top:14px}
+.pdReceipts{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.pdReceipt{background:var(--card);border:1px solid var(--line);border-left:6px solid #c98a12;border-radius:20px;padding:16px;box-shadow:var(--shadow);min-width:0}
+.pdReceipt h3{margin:0;font-size:calc(16px*var(--fs));overflow-wrap:anywhere}
+.pdMoney{font-weight:900;color:var(--indigo);font-size:calc(18px*var(--fs));text-align:right;white-space:nowrap;flex:none}
+.pdActions{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
+.pdActions .btn{flex:1 1 84px;padding:10px 6px}
+.pdFamily{background:linear-gradient(135deg,#43103d,#6d1f4e);color:#fff;border-radius:20px;padding:18px;box-shadow:var(--shadow);min-width:0}
+.pdFamily h3{margin-top:0;color:#fff}
+.pdFamily p{color:#f3dbe9;line-height:1.5}
+.pdFamily .btn{width:100%;background:#c98a12;border-color:#c98a12;color:#fff;margin-top:8px;white-space:normal;text-align:center}
+.pdReminder{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:15px;margin-bottom:11px;box-shadow:var(--shadow);min-width:0}
+.pdReminderIcon{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;flex:none;background:var(--soft);color:var(--plum)}
+.pdReminderIcon.indigo{background:var(--soft2);color:var(--indigo)}
+.pdReminderIcon.gold{background:#fff3d6;color:#8a5a00}
+.pdReminder .btn{margin-top:10px}
+.pdLogout{width:100%;margin-top:18px;border-radius:16px;padding:14px;font-weight:900;font-size:calc(15px*var(--fs))}
+@media(min-width:760px){
+ .pdHero{padding:34px 36px 84px;border-radius:34px}
+ .pdHero h1{font-size:calc(40px*var(--fs));max-width:640px}
+ .pdBalance{margin:-58px 36px 0;padding:22px}
+ .pdKids{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ .pdReceipts{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .pdGrid2{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .pdGrid2 .pdCard{margin-top:14px}
+}
+@media(max-width:430px){
+ .pdHero{padding:20px 16px 60px;border-radius:24px}
+ .pdBalance{margin:-42px 8px 0;padding:16px}
+ .pdAmount{font-size:calc(27px*var(--fs))}
+ .pdRing{width:64px;height:64px}.pdRing span{width:50px;height:50px}
+ .pdTrust div{padding:8px}
+ .pdDetailBalance{font-size:calc(29px*var(--fs))}
+}
+html[data-theme="dark"] .pdBalance,html[data-theme="dark"] .pdKid,html[data-theme="dark"] .pdCard,html[data-theme="dark"] .pdReceipt,html[data-theme="dark"] .pdReminder{background:var(--card);border-color:var(--line);color:var(--ink)}
+html[data-theme="dark"] .pdReceipt{border-left-color:#c98a12}
+html[data-theme="dark"] .pdDue{color:#f0bcd8}
+html[data-theme="dark"] .pdSettled{background:#173d2a;color:#a9e8c6;border-color:#2c6b47}
+html[data-theme="dark"] .pdNote{background:#3a2c10;color:#f5d9a0;border-color:#6b5518}
+html[data-theme="dark"] .pdReminderIcon.gold{background:#453311;color:#f5c86b}
+html[data-theme="dark"] .pdHero{background:linear-gradient(135deg,#43103d,#3730a3)}
 </style>
 <script>(function(){try{var a=JSON.parse(localStorage.getItem("fevia_appearance")||"{}");var t=["light","dark","system"].indexOf(a.theme)>=0?a.theme:"system";var f=["small","medium","large","xlarge"].indexOf(a.font)>=0?a.font:"medium";var dark=t==="dark"||(t==="system"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",dark?"dark":"light");document.documentElement.setAttribute("data-theme-pref",t);document.documentElement.setAttribute("data-font",f);}catch(e){document.documentElement.setAttribute("data-theme","light");document.documentElement.setAttribute("data-font","medium");}})();</script>
 </head>
@@ -1101,33 +1204,293 @@ function syncPushQuiet(done){
     .then(function(res){ if(res.ok){ DB.lastSync=res.updated_at||new Date().toISOString(); saveDB(); } if(done)done(!!res.ok); })
     .catch(function(){ if(done)done(false); });
 }
-function viewParent(){
-  var kids=DB.students;
-  var totalOwing=kids.reduce(function(sum,st){return sum+studentBalance(st.id);},0);
-  var html='<div class="parentHero"><h1>Parent dashboard</h1><p style="margin:0;opacity:.92">'+esc(DB.settings.name||"Your school")+' · '+
-    esc((parentSession&&parentSession.parentName)||"Parent")+'</p><p style="margin:10px 0 0">Total balance: <strong>'+money(totalOwing)+'</strong></p></div>';
-  if(UI.invoiceMsg) html+='<div class="msg info">'+esc(UI.invoiceMsg)+"</div>";
-  html+='<div class="actions" style="margin-bottom:16px"><button class="btn secondary" data-action="parentRefresh">Refresh</button>'+
-    '<button class="btn plain" data-action="enableNotifications">Enable phone notifications</button>'+
-    '<button class="btn danger" data-action="parentLogout">Log out</button></div>';
-  kids.forEach(function(st){
-    var invs=DB.invoices.filter(function(i){return i.studentId===st.id;});
-    var pays=DB.payments.filter(function(pay){return pay.studentId===st.id;}).sort(function(a,b){return String(b.date).localeCompare(String(a.date));});
-    html+='<div class="card"><div class="row between"><div><h3>'+esc(st.name)+'</h3><p class="muted" style="margin:0">'+esc(className(st.classId))+(st.arm?" "+esc(st.arm):"")+'</p></div>'+
-      '<div style="text-align:right"><div class="muted">Balance</div><strong>'+money(studentBalance(st.id))+'</strong></div></div>';
-    html+='<h4>Invoices</h4>'+(invs.length?'<div class="tableWrap"><table><thead><tr><th>Invoice</th><th>Term</th><th class="num">Total</th><th class="num">Balance</th><th>Status</th><th>Actions</th></tr></thead><tbody>'+
-      invs.map(function(inv){var c=invoiceCalc(inv);return "<tr><td><strong>"+esc(inv.number)+"</strong><div class='muted'>Due "+esc(fmtDate(inv.dueDate))+"</div></td><td>"+esc((inv.session||"")+" "+(inv.term||""))+"</td><td class='num'>"+money(c.total)+"</td><td class='num'>"+money(c.balance)+"</td><td>"+statusChip(c.status)+"</td><td><div class='actions'>"+
-        payButton(inv,c,"smallBtn","Pay now")+
-        '<button class="btn smallBtn plain" data-action="printInvoice" data-id="'+esc(inv.id)+'">Invoice</button></div></td></tr>';}).join("")+"</tbody></table></div>":emptyBox("No invoice yet."));
-    html+='<h4 style="margin-top:18px">Receipts and payment history</h4>'+(pays.length?'<div class="tableWrap"><table><thead><tr><th>Receipt</th><th>Date</th><th>Method</th><th class="num">Amount</th><th>Status</th><th>Actions</th></tr></thead><tbody>'+
-      pays.map(function(pay){return "<tr><td><strong>"+esc(pay.number)+"</strong><div class='muted'>"+esc(pay.reference||"")+"</div></td><td>"+esc(fmtDate(pay.date))+"</td><td>"+esc(pay.method)+"</td><td class='num'>"+money(signedPayment(pay))+"</td><td>"+paymentStatusChip(pay)+"</td><td><button class='btn smallBtn secondary' data-action='printReceipt' data-id='"+esc(pay.id)+"'>Receipt</button></td></tr>";}).join("")+"</tbody></table></div>":emptyBox("No payment yet."));
-    html+='<div class="actions" style="margin-top:14px"><button class="btn plain" data-action="printStatement" data-id="'+esc(st.id)+'">Print statement</button></div></div>';
+function pdText(s){ return esc(clean(s)); }
+function pdInitials(name){
+  var parts = clean(name).split(" ").filter(function(x){ return x; });
+  if(!parts.length) return "F";
+  return esc((parts[0].charAt(0) + (parts.length > 1 ? parts[parts.length-1].charAt(0) : "")).toUpperCase());
+}
+function pdPct(paid, total){
+  if(total <= 0) return paid > 0 ? 100 : 0;
+  return Math.max(0, Math.min(100, Math.round(paid / total * 100)));
+}
+function pdProgress(pct){
+  return '<div class="pdProgress' + (pct >= 100 ? " done" : "") + '" role="progressbar" aria-valuenow="' + pct +
+    '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pct + '%"></i></div>';
+}
+function pdChildStats(st){
+  var invs = DB.invoices.filter(function(i){ return i.studentId === st.id; })
+    .map(function(inv){ return {inv:inv, calc:invoiceCalc(inv)}; });
+  var total = 0, paid = 0, balance = 0, overdue = false;
+  invs.forEach(function(x){
+    total += x.calc.total; paid += Math.max(0, Math.min(x.calc.paid, x.calc.total));
+    balance += Math.max(0, x.calc.balance);
+    if(x.calc.balance > 0 && x.inv.dueDate && x.inv.dueDate < todayISO()) overdue = true;
   });
-  html+=appearanceCard();
-  var notes=allNotifications().slice(0,8);
-  html+='<div class="card"><h3>Reminders and notifications</h3>'+(notes.length?notes.map(function(n){
-    return '<div style="padding:10px 0;border-bottom:1px solid var(--line)"><strong>'+esc(n.title)+'</strong><div class="muted">'+esc(n.body||"")+'</div></div>';
-  }).join(""):emptyBox("No reminder right now. Owing and overdue invoices will show here."))+"</div>";
+  var label = "No invoice yet", cls = "plum";
+  if(invs.length && balance <= 0){ label = "Paid in full"; cls = "good"; }
+  else if(invs.length && paid > 0){ label = "Part paid"; cls = "warn"; }
+  else if(overdue){ label = "Overdue"; cls = "bad"; }
+  else if(invs.length){ label = "Balance due"; cls = "warn"; }
+  return {invs:invs, total:total, paid:paid, balance:balance, label:label, cls:cls, pct:pdPct(paid,total)};
+}
+function pdClassLine(st){
+  return pdText(className(st.classId)) + (st.arm ? " · " + pdText(st.arm) + " class" : "");
+}
+function pdInvoiceDetail(st, x){
+  var inv = x.inv, c = x.calc;
+  var pays = DB.payments.filter(function(p){ return p.invoiceId === inv.id && isCounted(p); })
+    .sort(function(a,b){ return String(a.date).localeCompare(String(b.date)); });
+  var html = '<div class="pdGrid2"><div class="pdCard"><h3>What this invoice covers</h3>' +
+    '<p class="muted" style="margin-top:0">Invoice ' + pdText(inv.number) +
+    (inv.term ? " · " + pdText(inv.term) : "") + (inv.session ? " · " + pdText(inv.session) : "") +
+    "<br>Issued " + esc(fmtDate(inv.issueDate)) + " · " +
+    (inv.dueDate ? "Due " + esc(fmtDate(inv.dueDate)) : "No due date set") + "</p>";
+  (inv.items || []).forEach(function(item){
+    html += '<div class="pdLine"><span>' + pdText(item.name) + "</span><b>" + money(item.amount) + "</b></div>";
+  });
+  if(num(inv.arrears)) html += '<div class="pdLine"><span>Arrears carried</span><b>' + money(inv.arrears) + "</b></div>";
+  if(num(inv.discount)) html += '<div class="pdLine"><span>Discount</span><b>(' + money(inv.discount) + ")</b></div>";
+  if(num(inv.scholarship)) html += '<div class="pdLine"><span>Scholarship</span><b>(' + money(inv.scholarship) + ")</b></div>";
+  if(num(inv.waiver)) html += '<div class="pdLine"><span>Waiver</span><b>(' + money(inv.waiver) + ")</b></div>";
+  html += '<div class="pdLine"><span>Total</span><b>' + money(c.total) + "</b></div>" +
+    '<div class="pdLine"><span>Paid so far</span><b style="color:var(--good)">' + money(c.paid) + "</b></div>" +
+    '<div class="pdLine"><span>Balance</span><b style="color:var(--plum)">' + money(Math.max(0,c.balance)) + "</b></div></div>";
+  html += '<div class="pdCard"><h3>Instalment journey</h3>';
+  if(inv.instalmentNote) html += '<p class="muted">' + pdText(inv.instalmentNote) + "</p>";
+  if(c.balance <= 0 && c.total > 0){
+    html += '<p class="muted">This invoice is paid in full. Thank you.</p>';
+  } else if(pays.length === 1){
+    html += '<p class="muted">One payment is complete. The balance below clears this invoice.</p>';
+  } else if(pays.length > 1){
+    html += '<p class="muted">' + pays.length + " payments are complete. The balance below clears this invoice.</p>";
+  } else {
+    html += '<p class="muted">No payment yet on this invoice. Your first payment will show here.</p>';
+  }
+  if(pays.length && pays.length <= 5){
+    html += '<div class="pdSteps">';
+    pays.forEach(function(p, i){
+      if(i) html += '<div class="pdBar done"></div>';
+      html += '<div class="pdDot done" aria-hidden="true">✓</div>';
+    });
+    if(c.balance > 0) html += '<div class="pdBar"></div><div class="pdDot now">' + (pays.length + 1) + "</div>";
+    html += '</div><div class="pdStepLabels">' +
+      pays.map(function(p){ return "<span>" + money0(signedPayment(p)) + " paid</span>"; }).join("") +
+      (c.balance > 0 ? '<span><b>' + money0(c.balance) + " due</b></span>" : "") + "</div>";
+  } else if(pays.length > 5){
+    html += pdProgress(pdPct(c.paid, c.total));
+    pays.forEach(function(p){
+      html += '<div class="pdLine"><span>' + esc(fmtDate(p.date)) + "</span><b>" + money(signedPayment(p)) + " paid</b></div>";
+    });
+    if(c.balance > 0) html += '<div class="pdLine"><span>Balance due</span><b>' + money(c.balance) + "</b></div>";
+  } else {
+    html += pdProgress(pdPct(c.paid, c.total)) +
+      '<div class="pdRow muted"><span>Paid ' + money(c.paid) + "</span><span>Total " + money(c.total) + "</span></div>";
+  }
+  if(c.balance > 0) html += payButton(inv, c, "pdPay", "Pay " + money0(c.balance) + " now");
+  html += '<div class="pdActions">' +
+    '<button class="btn plain" data-action="printInvoice" data-id="' + esc(inv.id) + '">Preview invoice</button>' +
+    '<button class="btn secondary" data-action="printStatement" data-id="' + esc(st.id) + '">Print statement</button></div>';
+  html += '<div class="pdNote"><b>Before you pay again after network trouble,</b> check your payment status first. ' +
+    "One payment gives one receipt, and your balance updates after the school confirms it.</div>";
+  html += "</div></div>";
+  return html;
+}
+function viewParent(){
+  var kids = DB.students;
+  var stats = kids.map(function(st){ return {st:st, s:pdChildStats(st)}; });
+  var totalAll = 0, paidAll = 0, owingAll = 0, owingInvs = [], allInvs = [];
+  stats.forEach(function(x){
+    totalAll += x.s.total; paidAll += x.s.paid; owingAll += x.s.balance;
+    x.s.invs.forEach(function(y){
+      allInvs.push(y);
+      if(y.calc.balance > 0) owingInvs.push(y);
+    });
+  });
+  var pctAll = pdPct(paidAll, totalAll);
+  var dueInvs = owingInvs.filter(function(x){ return x.inv.dueDate; })
+    .sort(function(a,b){ return String(a.inv.dueDate).localeCompare(String(b.inv.dueDate)); });
+  var nextDue = dueInvs.length ? dueInvs[0].inv : null;
+  var termInv = nextDue || (allInvs.length ? allInvs[0].inv : null);
+  var parentName = (parentSession && parentSession.parentName) ||
+    (kids.length && kids[0].parentName) || "Parent";
+  var hour = new Date().getHours();
+  var greeting = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
+  var html = '<div class="pd">';
+  html += '<div class="pdHero"><div class="pdEyebrow">' + greeting + "</div>" +
+    "<h1>Welcome back, " + pdText(parentName) + ".</h1>" +
+    "<p>Your children, balances and receipts are together in one calm place. Pay from home and keep every receipt safe.</p>" +
+    '<div class="pdSchool">' + pdText(DB.settings.name || "Your school") + "</div></div>";
+  html += '<div class="pdBalance"><div class="pdBalanceTop"><div style="min-width:0">' +
+    '<div class="pdLabel">Total balance</div><div class="pdAmount">' + money(owingAll) + "</div>";
+  if(owingAll > 0 && nextDue){
+    html += '<div class="pdDue">' + (nextDue.dueDate < todayISO() ? "Due date passed · " : "Due ") +
+      esc(fmtDate(nextDue.dueDate)) + "</div>";
+  } else if(owingAll > 0){
+    html += '<div class="pdDue">No due date set</div>';
+  } else if(allInvs.length){
+    html += '<div class="pdDue">All fees are settled</div>';
+  } else {
+    html += '<div class="pdDue">No invoice yet</div>';
+  }
+  if(termInv && (termInv.term || termInv.session)){
+    html += '<div class="muted" style="margin-top:5px">' +
+      pdText([termInv.term, termInv.session].filter(function(x){ return x; }).join(" · ")) + "</div>";
+  }
+  html += '</div><div class="pdRing" style="background:conic-gradient(#c98a12 0 ' + pctAll +
+    '%,var(--soft) ' + pctAll + '% 100%)" aria-label="' + pctAll + ' percent paid"><span>' + pctAll + "%</span></div></div>";
+  html += pdProgress(pctAll) +
+    '<div class="pdRow muted"><span>Paid ' + money(paidAll) + "</span><span>Total " + money(totalAll) + "</span></div>";
+  if(owingAll > 0 && owingInvs.length === 1){
+    html += payButton(owingInvs[0].inv, owingInvs[0].calc, "pdPay", "Pay " + money0(owingAll) + " now");
+  } else if(owingAll > 0){
+    html += '<a class="btn pdPay" href="#pdChildren">Pay ' + money0(owingAll) + " now</a>" +
+      '<p class="muted" style="margin:8px 0 0;text-align:center">Choose the invoice below. Each invoice is paid on its own.</p>';
+  } else if(allInvs.length){
+    html += '<div class="pdSettled">Paid in full. Every receipt below is yours to print, save or share.</div>';
+  }
+  if(owingAll > 0){
+    html += '<div class="pdTrust"><div>Payment goes directly to your school.</div>' +
+      "<div>Receipt is issued for you.</div><div>No screenshot is needed.</div></div>";
+  }
+  html += "</div>";
+  if(UI.invoiceMsg) html += '<div class="msg info" style="margin-top:16px">' + esc(clean(UI.invoiceMsg)) + "</div>";
+  html += '<nav class="pdQuick" aria-label="Parent dashboard sections">' +
+    '<a class="btn plain" href="#pdChildren">Your children</a>' +
+    '<a class="btn plain" href="#pdReceipts">Receipts</a>' +
+    '<a class="btn plain" href="#pdReminders">Reminders</a>' +
+    '<button class="btn secondary" data-action="parentRefresh">Refresh records</button></nav>';
+
+  html += '<section class="pdSection" id="pdChildren"><div class="pdSectionHead"><h2>Your children</h2>' +
+    '<a class="pdLink" href="#pdReceipts">All receipts</a></div>';
+  if(!kids.length){
+    html += '<div class="pdCard" style="margin-top:0"><h3>No child record yet</h3>' +
+      '<p class="muted">Ask your school to check your access code, then tap Refresh records. ' +
+      "You will see only your own children here.</p>" +
+      '<button class="btn secondary" data-action="parentRefresh">Refresh records</button></div>';
+  } else {
+    html += '<div class="pdKids">' + stats.map(function(x, idx){
+      var st = x.st, s = x.s;
+      var owing = s.invs.filter(function(y){ return y.calc.balance > 0; });
+      var card = '<article class="pdKid"><div class="pdKidHead"><div class="pdKidId">' +
+        '<div class="pdAvatar a' + (idx % 4) + '">' + pdInitials(st.name) + "</div><div style=\"min-width:0\"><h3>" +
+        pdText(st.name) + '</h3><div class="muted">' + pdClassLine(st) + "</div></div></div>" +
+        '<span class="chip ' + s.cls + '">' + s.label + "</span></div>";
+      card += pdProgress(s.pct) +
+        '<div class="pdRow"><span class="muted">Balance</span><span class="pdKidBalance' +
+        (s.balance <= 0 && s.invs.length ? " done" : "") + '">' + money(s.balance) + "</span></div>";
+      card += '<div class="pdKidFoot">';
+      if(owing.length === 1){
+        card += payButton(owing[0].inv, owing[0].calc, "indigo", "Pay now");
+        card += '<a class="btn plain" href="#pdChild' + esc(st.id) + '">View invoice</a>';
+      } else if(owing.length > 1){
+        card += '<a class="btn indigo" href="#pdChild' + esc(st.id) + '">Pay now</a>';
+        card += '<a class="btn plain" href="#pdChild' + esc(st.id) + '">View invoices</a>';
+      } else if(s.invs.length){
+        card += '<a class="btn plain" href="#pdReceipts">View receipts</a>';
+        card += '<button class="btn secondary" data-action="printStatement" data-id="' + esc(st.id) + '">Statement</button>';
+      } else {
+        card += '<button class="btn secondary" data-action="printStatement" data-id="' + esc(st.id) + '">Statement</button>';
+      }
+      return card + "</div></article>";
+    }).join("") + "</div>";
+    stats.forEach(function(x, idx){
+      var st = x.st, s = x.s;
+      html += '<div class="pdDetail" id="pdChild' + esc(st.id) + '"><div class="pdDetailHead">' +
+        '<div class="pdKidHead"><div class="pdKidId"><div class="pdAvatar">' + pdInitials(st.name) +
+        '</div><div style="min-width:0"><h3>' + pdText(st.name) + '</h3><div class="pdSub">' +
+        pdClassLine(st) + '</div></div></div><span class="chip ' + s.cls + '">' + s.label + "</span></div>" +
+        '<div class="pdDetailLabel">Balance to pay</div><div class="pdDetailBalance">' + money(s.balance) + "</div>" +
+        '<div class="pdSub">' + (s.invs.length === 1
+          ? "Invoice " + pdText(s.invs[0].inv.number) +
+            (s.invs[0].inv.dueDate ? " · Due " + esc(fmtDate(s.invs[0].inv.dueDate)) : " · No due date set")
+          : s.invs.length + " invoices on record") + "</div></div>";
+      if(!s.invs.length){
+        html += '<div class="pdCard"><h3>No invoice yet</h3><p class="muted">When your school raises an invoice for ' +
+          pdText(st.name) + ', it will show here with the full breakdown.</p>' +
+          '<div class="pdActions"><button class="btn secondary" data-action="printStatement" data-id="' +
+          esc(st.id) + '">Print statement</button></div></div>';
+      } else {
+        s.invs.forEach(function(y){ html += pdInvoiceDetail(st, y); });
+      }
+      html += "</div>";
+    });
+  }
+  html += "</section>";
+
+  var pays = DB.payments.slice().sort(function(a,b){ return String(b.date).localeCompare(String(a.date)); });
+  var paidReceipts = pays.filter(isCounted).reduce(function(sum,p){ return sum + signedPayment(p); }, 0);
+  html += '<section class="pdSection" id="pdReceipts"><div class="pdSectionHead"><h2>Payment history</h2>' +
+    (pays.length ? '<span class="chip good">' + money0(paidReceipts) + " paid</span>" : "") + "</div>";
+  if(!pays.length){
+    html += '<div class="pdCard" style="margin-top:0"><h3>No receipt yet</h3>' +
+      '<p class="muted">When a payment is recorded for your children, the receipt will show here, ready to print, save or share.</p></div>';
+  } else {
+    html += '<div class="pdReceipts">' + pays.map(function(pay){
+      return '<article class="pdReceipt"><div class="pdRow" style="align-items:flex-start"><div style="min-width:0"><h3>Receipt ' +
+        pdText(pay.number) + '</h3><div class="muted">' + pdText(studentName(pay.studentId)) + " · " +
+        esc(fmtDate(pay.date)) + (pay.method ? " · " + pdText(pay.method) : "") + "</div></div>" +
+        '<div class="pdMoney">' + money(signedPayment(pay)) + "</div></div>" +
+        '<div style="margin-top:10px">' + paymentStatusChip(pay) +
+        (pay.type && pay.type !== "Payment" ? ' <span class="chip plum">' + pdText(pay.type) + "</span>" : "") + "</div>" +
+        '<div class="pdActions">' +
+        '<button class="btn plain" data-action="printReceipt" data-id="' + esc(pay.id) + '">Print</button>' +
+        '<button class="btn plain" data-action="printReceipt" data-id="' + esc(pay.id) + '">Save PDF</button>' +
+        '<button class="btn plain" data-action="printReceipt" data-id="' + esc(pay.id) + '">Share</button>' +
+        "</div></article>";
+    }).join("");
+    if(kids.length){
+      html += '<div class="pdFamily"><h3>Family statement</h3>' +
+        "<p>One clean statement for each child, ready to print or save.</p>" +
+        kids.map(function(st){
+          return '<button class="btn" data-action="printStatement" data-id="' + esc(st.id) + '">' +
+            (kids.length === 1 ? "Print statement" : "Statement for " + pdText(st.name)) + "</button>";
+        }).join("") + "</div>";
+    }
+    html += "</div>";
+  }
+  html += "</section>";
+
+  var notes = allNotifications().slice(0,8);
+  var dueSoon = owingInvs.filter(function(x){
+    return x.inv.dueDate && x.inv.dueDate >= todayISO() &&
+      (Date.parse(x.inv.dueDate) - Date.parse(todayISO())) <= 14 * 86400000;
+  }).sort(function(a,b){ return String(a.inv.dueDate).localeCompare(String(b.inv.dueDate)); });
+  html += '<section class="pdSection" id="pdReminders"><div class="pdSectionHead"><h2>Reminders</h2>' +
+    (notes.length ? '<span class="chip plum">' + notes.filter(function(n){ return !n.read; }).length + " new</span>" : "") +
+    "</div>";
+  dueSoon.forEach(function(x){
+    html += '<article class="pdReminder"><div class="pdReminderIcon gold">' + ico("owing") + "</div><div style=\"min-width:0\">" +
+      "<b>Balance due soon</b><div class=\"muted\">" + pdText(studentName(x.inv.studentId)) + " has " +
+      money(x.calc.balance) + " due on " + esc(fmtDate(x.inv.dueDate)) + ".</div>" +
+      payButton(x.inv, x.calc, "indigo", "Pay now") + "</div></article>";
+  });
+  if(notes.length){
+    html += notes.map(function(n){
+      var overdueNote = /overdue/i.test(n.title || "");
+      var approvedNote = /approved|receipt/i.test(n.title || "");
+      return '<article class="pdReminder"><div class="pdReminderIcon' + (overdueNote ? " gold" : approvedNote ? " indigo" : "") + '">' +
+        ico(overdueNote ? "owing" : approvedNote ? "check" : "reminders") + "</div><div style=\"min-width:0\"><b>" +
+        pdText(n.title) + '</b><div class="muted">' + esc(clean(n.body || "")) + "</div>" +
+        (n.at ? '<div class="muted" style="margin-top:4px">' + esc(fmtDateTime(n.at)) + "</div>" : "") +
+        "</div></article>";
+    }).join("");
+  } else if(!dueSoon.length){
+    html += '<div class="pdCard" style="margin-top:0"><h3>No reminder right now</h3>' +
+      '<p class="muted">Due dates and payment updates will show here and in the bell at the top.</p></div>';
+  }
+  html += '<article class="pdReminder"><div class="pdReminderIcon">' + ico("reminders") + "</div>" +
+    '<div style="flex:1;min-width:0"><b>Phone notifications</b>' +
+    '<div class="muted">Get payment and due date alerts on this phone.</div>' +
+    '<button class="btn indigo" data-action="enableNotifications" style="width:100%">Enable phone notifications</button></div></article>';
+  html += "</section>";
+
+  html += '<div class="pdGrid2" style="margin-top:14px"><div>' + appearanceCard() + "</div>" +
+    '<div class="pdCard" style="margin-top:0"><h3>Your access</h3>' +
+    '<p class="muted">You see only your own children. Your school controls your access code and can refresh your records at any time.</p>' +
+    '<button class="btn plain" data-action="parentRefresh" style="width:100%">Refresh records</button></div></div>';
+  html += '<button class="btn danger pdLogout" data-action="parentLogout">Log out</button>';
+  html += "</div>";
   return html;
 }
 function enterParent(data, session){

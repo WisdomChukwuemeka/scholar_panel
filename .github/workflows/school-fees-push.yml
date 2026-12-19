@@ -24,5 +24,5 @@ jobs:
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           rm .github/workflows/school-fees-push.yml; rm -rf .schoolfees-push
           rm -f public/downloads/school-fees-desktop.zip
-          git add public/school-fees public/downloads/school-fees-setup.exe public/downloads/school-fees-mobile.apk public/downloads/school-fees-desktop.zip .github/workflows/school-fees-push.yml .schoolfees-push
+          git add public/school-fees public/downloads/school-fees-setup.exe public/downloads/school-fees-mobile.apk .github/workflows/school-fees-push.yml .schoolfees-push
           git commit -m "Fevia Windows installer full build and test page"; git push

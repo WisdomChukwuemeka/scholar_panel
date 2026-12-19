@@ -1383,7 +1383,7 @@ function viewReconcile(){
 
 /* ---------- Settings ---------- */
 function viewSettings(){
-  var tabs = [["general","General","settings"],["payments","Payments","payments"],["data","Backup","backup"],["legal","Legal","statements"]];
+  var tabs = [["general","General","settings"],["payments","Payments","payments"],["data","Backup","backup"],["legal","Legal","statements"],["guide","Guide","statements"]];
   var html = pageHead("Settings", "School details, payments, backup and sync.");
   html += '<div class="toolbar">' + tabs.map(function(t){
     return '<button class="btn ' + (UI.settingsTab === t[0] ? "" : "secondary") +
@@ -1392,9 +1392,11 @@ function viewSettings(){
   if(UI.settingsTab === "payments") html += settingsPayments();
   else if(UI.settingsTab === "data") html += settingsData();
   else if(UI.settingsTab === "legal") html += settingsLegal();
+  else if(UI.settingsTab === "guide") html += settingsGuide();
   else html += settingsGeneral();
   return html;
 }
+function settingsGuide(){return '<div class="card"><h3>Fevia Guide</h3><p class="muted">Offline help, screen guide and legal pages are inside this app.</p><p><a class="btn" href="help.html">Open offline guide</a></p><img src="images/hero-school.jpg" alt="Nigerian school" style="max-width:100%;border-radius:14px"><img src="guide/preview-06.png" alt="Fevia dashboard guide" style="max-width:100%;border-radius:14px;margin-top:12px"></div>';}
 function settingsLegal(){return '<div class="card"><h3>Legal</h3><h2>Terms of Use</h2><p>Fevia helps schools record fees, invoices, payments and receipts. Use it lawfully, keep your school code and activation key safe, and enter only records you have the right to process. You are responsible for your staff access, your records and your backups.</p><h2>Terms and Conditions</h2><p>Activation is monthly or yearly and renewable. A key works only for the school it was issued to. Parent fees are paid to the school through the school Paystack account. We do not collect parent fees into our account. If payment network fails, check payment status before paying again. We work to keep the service available, but internet, Paystack, email and hosting services can fail outside our control.</p><h2>Privacy Policy</h2><p>We collect school name, contact email, phone, activation and payment records, support messages and, when a school uses sync, school records the school chooses to sync. We use this data to provide activation, payments, receipts, reminders, support and security. We share data only with processors needed to run the service: Paystack for payments, Resend for email and Supabase for database and hosting. We do not sell personal data.</p><p>Security: access controls, hashed activation keys and protected server endpoints protect data. Retention: records stay while the school account is active and as needed for payment, tax, dispute and security records, then are deleted or anonymised. Rights: under Nigeria NDPA and, where it applies, EU GDPR, you may ask for access, correction, deletion, restriction, portability and objection, and you may complain to the Nigeria Data Protection Commission or your EU authority. Contact scippra@gmail.com.</p><p>Children data: schools are responsible for lawful basis, parent notice and consent where required for student records they enter. Schools must enter only what is needed for fees and school administration.</p><h2>Cookie Policy</h2><p>We use essential local storage for activation, saved key, records on your device and cookie choice. Optional analytics cookies run only if you accept. You can reject optional cookies and still use the platform. Change your choice any time in cookie settings.</p><p>Contact: scippra@gmail.com</p></div>';}
 function settingsGeneral(){
   var st = DB.settings;

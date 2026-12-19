@@ -409,6 +409,16 @@ html[data-theme="dark"] .seg button.on{background:#a83278;color:#fff}
 html[data-theme="dark"] .fontPreview{background:#1d1429}
 html[data-theme="dark"] #cookieBanner{background:var(--card)!important;border-color:var(--line)!important;color:var(--ink)}
 html[data-theme="dark"] #cookieBanner p{color:var(--muted)!important}
+/* Log out and parent access discoverability, Wisdom 19 Dec 2026 */
+nav.side .sideDivider{height:1px;background:rgba(255,255,255,.22);margin:12px 6px}
+nav.side button.sideLogout{margin-top:2px;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28)}
+nav.side button.sideLogout:hover{background:rgba(255,255,255,.24)}
+nav.side button.sideLogout .ico{color:#fff}
+.parentAccessCard{border:2px solid var(--indigo)}
+.parentAccessCard h3{color:var(--indigo)}
+.gateParentJump{width:100%;margin:0 0 18px}
+html[data-theme="dark"] nav.side button.sideLogout{background:rgba(255,255,255,.16);color:#fff}
+html[data-theme="dark"] .parentAccessCard{border-color:#8b85e8}
 /* Print preview: dark chrome, document itself stays white and readable */
 html[data-theme="dark"] .printPreviewCard{background:#241830}
 html[data-theme="dark"] .printPreviewBody{background:#17101f}
@@ -428,7 +438,8 @@ html[data-theme="dark"] .printDoc th{background:#faf3ee;color:#5b4238}html[data-
     <div class="logoMark">F</div>
     <h1>Fevia</h1>
     <p class="tagline">School fees, beautifully organised</p>
-    <p class="muted" style="margin:0 0 18px">Fees, invoices and receipts for Nigerian schools.</p>
+    <p class="muted" style="margin:0 0 14px">Fees, invoices and receipts for Nigerian schools.</p>
+    <button class="btn indigo gateParentJump" id="parentLoginJumpBtn" type="button">Parent login</button>
     <form id="activateForm">
       <div class="field">
         <label for="schoolCode">School code</label>
@@ -465,7 +476,7 @@ html[data-theme="dark"] .printDoc th{background:#faf3ee;color:#5b4238}html[data-
       </form>
     </div>
 
-    <div class="gateSection">
+    <div class="gateSection" id="parentLoginSection">
       <h2>Parent login</h2>
       <p class="muted" style="margin:0 0 14px">Parents: enter the school code, your phone or email, and the parent access code from your school. You will see only your children.</p>
       <form id="parentForm">
@@ -583,7 +594,8 @@ var ICONS={
  plus:'<path d="M12 5v14M5 12h14"/>', print:'<path d="M6 9V3h12v6M6 18H4V9h16v9h-2M6 14h12v7H6z"/>',
  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
  check:'<path d="m4 12 5 5L20 6"/>', key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14 9l2 2"/>',
- download:'<path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/>'
+ download:'<path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/>',
+ logout:'<path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3M16 17l5-5-5-5M21 12H9"/>'
 };
 function ico(name){return '<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24">'+(ICONS[name]||ICONS.dashboard)+'</svg></span>';}
 var FEE_NAMES = ["Tuition","Transport","Meals","Boarding","Uniform","Books","Exam","Lesson","Excursion","Levies"];
@@ -1016,6 +1028,7 @@ function viewStudents(){
       .join(" ").toLowerCase().indexOf(q) >= 0;
   }).sort(function(a,b){ return a.name.localeCompare(b.name); });
   var html = pageHead("Students", DB.students.length + " student records.");
+  html += parentAccessCard();
   html += '<div class="card"><h3>' + (edit ? "Edit student" : "Add student") + '</h3>' +
     '<form data-form="student"><div class="grid grid3">' +
     field("Full name", '<input name="name" required value="' + esc(s.name || "") + '" placeholder="Student full name">') +
@@ -1031,7 +1044,6 @@ function viewStudents(){
     '</div><div class="actions"><button class="btn" type="submit">' + (edit ? "Save changes" : "Add student") + "</button>" +
     (edit ? '<button class="btn secondary" type="button" data-action="cancelEdit" data-kind="student">Cancel</button>' : "") +
     "</div></form></div>";
-  html += parentAccessCard();
   html += '<div class="toolbar"><div class="grow"><input data-search="studentSearch" value="' + esc(UI.studentSearch) +
     '" placeholder="Search name, parent, phone or family"></div>' +
     '<select data-filter="studentClass">' + options(DB.classes, UI.studentClass, function(c){ return c.name; }, "All classes") + "</select></div>";
@@ -1063,7 +1075,7 @@ function studentBalance(studentId){
 /* ---------- Parent access and dashboard ---------- */
 function parentAccessCard(){
   var codes = (DB.parentAccess || []).slice().reverse();
-  var html = '<div class="card"><h3>Parent dashboard access</h3>' +
+  var html = '<div class="card parentAccessCard" id="parentAccessCard"><h3>Parent dashboard access</h3>' +
     '<p class="muted">Generate one access code for a family. The parent signs in with your school code, their phone or email, and this code. They see only their children, invoices, receipts and payment history. Generating or revoking a code also pushes records to the cloud copy so the parent can sign in on another phone.</p>' +
     '<form data-form="parentAccess"><div class="grid grid2">' +
     field("Student or family", '<select name="studentId" required>' + options(DB.students, "", function(st){ return st.name + " · " + (st.parentName || "Parent") + " · " + (st.parentPhone || st.parentEmail || "No contact"); }, "Select student") + "</select>") +
@@ -1888,7 +1900,8 @@ function settingsGeneral(){
     '<p class="muted">Bank details and Paystack settings are on the Payments screen. Tap Payments above.</p>' +
     '<button class="btn" type="submit">Save settings</button></form></div>' +
     appearanceCard() +
-    '<div class="card"><h3>Notifications</h3><p class="muted">The bell at the top shows owing fees, payments needing approval and plan expiry. Reminder emails go through Resend. Tap Enable phone notifications and this device will receive remote push alerts for parent payments, approvals, reminders and overdue fees, even when Fevia is closed. Reminder emails also go through Resend.</p><div class="actions"><button class="btn secondary" type="button" data-action="enableNotifications">Enable phone notifications</button><button class="btn plain" type="button" data-action="testNotification">Send test notification</button></div></div>';
+    '<div class="card"><h3>Notifications</h3><p class="muted">The bell at the top shows owing fees, payments needing approval and plan expiry. Reminder emails go through Resend. Tap Enable phone notifications and this device will receive remote push alerts for parent payments, approvals, reminders and overdue fees, even when Fevia is closed. Reminder emails also go through Resend.</p><div class="actions"><button class="btn secondary" type="button" data-action="enableNotifications">Enable phone notifications</button><button class="btn plain" type="button" data-action="testNotification">Send test notification</button></div></div>' +
+    '<div class="card"><h3>Account</h3><p class="muted">Log out to return to the first screen, where Parent login is. Your school records, activation and parent codes stay saved on this device.</p><button class="btn danger" type="button" data-action="schoolLogout">' + ico("logout") + 'Log out</button></div>';
 }
 function settingsPayments(){
   var st = DB.settings;
@@ -2160,7 +2173,8 @@ var VIEWS = {
 };
 function render(){
   if(parentMode){
-    $("sideNav").innerHTML = '<button class="active" data-action="go" data-view="parent">' + ico("parents") + '<span>Parent dashboard</span></button>';
+    $("sideNav").innerHTML = '<button class="active" data-action="go" data-view="parent">' + ico("parents") + '<span>Parent dashboard</span></button>' +
+      '<div class="sideDivider"></div><button class="sideLogout" data-action="parentLogout">' + ico("logout") + '<span>Log out</span></button>';
     $("brandName").textContent = DB.settings.name || "Fevia";
     $("brandSub").textContent = "Parent dashboard · " + activation.school_code;
     $("planChip").innerHTML = '<span class="chip plum">Parent</span>';
@@ -2170,7 +2184,7 @@ function render(){
   }
   $("sideNav").innerHTML = NAV.map(function(n){
     return '<button class="' + (view === n[0] ? "active" : "") + '" data-action="go" data-view="' + n[0] + '">' + ico(n[0]==='dashboard'?'home':n[0]) + '<span>' + esc(n[1]) + "</span></button>";
-  }).join("");
+  }).join("") + '<div class="sideDivider"></div><button class="sideLogout" data-action="schoolLogout">' + ico("logout") + '<span>Log out</span></button>';
   $("brandName").textContent = DB.settings.name || activation.school_name || "Fevia";
   var cur = currentSession();
   $("brandSub").textContent = activation.school_code + (cur ? " · " + cur.name + " · " + cur.term : "");
@@ -2411,10 +2425,30 @@ document.addEventListener("click", function(ev){
     ra.revoked=true; audit("Revoked parent code", ra.family||""); saveDB(); render();
     syncPushQuiet(function(ok){ toast(ok?"Parent code revoked everywhere.":"Revoked here. Tap Sync push when internet returns."); });
   }
+  else if(action === "schoolLogout"){
+    if(!window.confirm("Log out of Fevia on this device? Your school records, activation and parent codes stay saved. You can tap Back to app to return, or use Parent login.")) return;
+    try{ saveDB(); localStorage.setItem("sfp_logged_out","1"); }catch(e){}
+    setNav(false);
+    showGate("");
+    if(activation && activation.school_code) $("parentSchoolCode").value = activation.school_code;
+    gateMessage("info", "You are logged out. Tap Parent login at the top, or tap Back to app to return to your school.");
+    window.scrollTo({top:0,behavior:'smooth'});
+    toast("Logged out");
+  }
   else if(action === "parentLogout"){
     try{localStorage.removeItem("sfp_parent_session");}catch(e){}
     parentMode=false; parentSession=null; activation=null; DB=null;
-    $("app").classList.add("hidden"); $("gate").classList.remove("hidden");
+    try{
+      var savedActivation = JSON.parse(localStorage.getItem("sfp_activation") || "null");
+      if(savedActivation && savedActivation.key && savedActivation.school_code && !isExpired(savedActivation.expiry)){
+        activation = savedActivation; loadDB();
+        localStorage.setItem("sfp_logged_out","1");
+      }
+    }catch(e){}
+    setNav(false);
+    showGate("");
+    gateMessage("info", activation ? "Parent logged out. Tap Back to app to return to your school, or use Parent login again." : "Parent logged out.");
+    window.scrollTo({top:0,behavior:'smooth'});
     toast("Parent logged out");
   }
   else if(action === "parentRefresh"){
@@ -2517,7 +2551,7 @@ document.addEventListener("click", function(ev){
   }
   else if(action === "removeActivation"){
     if(!window.confirm("Remove activation from this device? Records stay saved for this school code. You will need your key to enter again.")) return;
-    localStorage.removeItem("sfp_activation");
+    localStorage.removeItem("sfp_activation"); try{localStorage.removeItem("sfp_logged_out");}catch(e){}
     var code = activation.school_code;
     activation = null; DB = null;
     showGate("");
@@ -2900,12 +2934,18 @@ $("checkPaymentBtn").addEventListener("click", function(){
 $("backToAppBtn").addEventListener("click", function(){
   if(activation && DB) enterApp();
 });
+$("parentLoginJumpBtn").addEventListener("click", function(){
+  var section = $("parentLoginSection");
+  if(section) section.scrollIntoView({behavior:"smooth", block:"start"});
+  setTimeout(function(){ var first = $("parentSchoolCode"); if(first) first.focus({preventScroll:true}); }, 450);
+});
 
 /* ---------- Activation ---------- */
 function storeActivation(){
   localStorage.setItem("sfp_activation", JSON.stringify(activation));
 }
 function enterApp(){
+  try{localStorage.removeItem("sfp_logged_out");}catch(e){}
   $("gate").classList.add("hidden");
   $("app").classList.remove("hidden");
   render();
@@ -2969,7 +3009,15 @@ api({action:"get_prices"}).then(function(d){var e=$("modeNote");if(e&&d.ok)e.tex
       return;
     }
     loadDB();
-    enterApp();
+    var loggedOut = false;
+    try{ loggedOut = localStorage.getItem("sfp_logged_out") === "1"; }catch(e){}
+    if(loggedOut){
+      showGate("");
+      if(activation.school_code) $("parentSchoolCode").value = activation.school_code;
+      gateMessage("info", "You are logged out. Tap Parent login at the top, or tap Back to app to return to your school.");
+    } else {
+      enterApp();
+    }
   } else {
     activation = null;
     showGate("");
